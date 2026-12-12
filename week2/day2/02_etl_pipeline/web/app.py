@@ -100,13 +100,14 @@ if "etl_report" in st.session_state and DB_PATH.exists():
         st.dataframe(city_df, use_container_width=True, hide_index=True)
 
     with tab_having:
-        # Interactive slider passes a safe parameterized value into `HAVING COUNT(o.order_id) >= ?`
-        min_orders = st.slider(
+        # Horizontal selector passes a safe parameterized value into `HAVING COUNT(o.order_id) >= ?`
+        # (Uses radio buttons instead of slider because sliders inside hidden st.tabs fail to measure width.)
+        min_orders = st.radio(
             "Minimum Orders (`HAVING COUNT(o.order_id) >= ?`)",
-            min_value=0,
-            max_value=3,
-            value=0,
-            help="Slide from 0 to 2 to filter out inactive/single-order customers using SQL HAVING.",
+            options=[0, 1, 2, 3],
+            index=0,
+            horizontal=True,
+            help="Click 0, 1, 2, or 3 to filter out inactive/single-order customers using SQL HAVING.",
         )
         spending_df = query_customer_spending(DB_PATH, min_orders=min_orders)
         st.caption(
