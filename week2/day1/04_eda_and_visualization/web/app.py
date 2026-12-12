@@ -12,7 +12,6 @@ Upload youtube_trending.csv to inspect category summaries and live
 Matplotlib/Seaborn charts in the browser.
 """
 
-import time
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
@@ -34,14 +33,11 @@ if uploaded_file is None:
     st.info("Upload `youtube_trending.csv` above to run EDA summaries and render charts.")
     st.stop()
 
-# Show a collapsible live progress box while loading the CSV and computing derived columns
-with st.status("Loading dataset & computing EDA summaries...", expanded=True) as status:
-    st.write("Parsing CSV and calculating engagement metrics...")
-    time.sleep(0.3)  # Brief pause for live classroom demo visibility
-    videos_df = pd.read_csv(uploaded_file)
-    # Derived engagement metric: what percentage of viewers liked each video?
-    videos_df["like_rate_pct"] = (videos_df["likes"] / videos_df["views"] * 100).round(2)
-    status.update(label=f"Loaded {len(videos_df)} videos!", state="complete", expanded=False)
+# Load uploaded CSV into a Pandas DataFrame and compute engagement rate
+videos_df = pd.read_csv(uploaded_file)
+# Derived engagement metric: what percentage of viewers liked each video?
+videos_df["like_rate_pct"] = (videos_df["likes"] / videos_df["views"] * 100).round(2)
+st.success(f"Loaded **{len(videos_df)} videos** across **{videos_df['category'].nunique()} categories** from `{uploaded_file.name}`.")
 
 # Interactive switch so students can compare a misleading cut-off axis vs an honest 0-based axis
 use_honest_axis = st.toggle("Start Bar Chart Y-Axis at 0 (Honest Scale)", value=False)

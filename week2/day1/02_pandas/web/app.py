@@ -13,7 +13,6 @@ Clean separation of concerns:
 - NumPy/Pandas similarity logic lives in 02_pandas/web/phone_finder.py
 """
 
-import time
 import pandas as pd
 import streamlit as st
 
@@ -31,12 +30,8 @@ if uploaded is None:
     st.info("Upload `phones_raw.csv` above to launch the Smart Phone Finder.")
     st.stop()
 
-with st.status("Loading catalog...", expanded=True) as status:
-    st.write("Parsing CSV into a Pandas DataFrame...")
-    time.sleep(0.3)
-    df = pd.read_csv(uploaded)
-    st.write(f"Loaded {len(df)} phones x {len(df.columns)} columns.")
-    status.update(label="Catalog ready!", state="complete", expanded=False)
+df = pd.read_csv(uploaded)
+st.success(f"Loaded **{len(df)} phones** ({len(df.columns)} columns) from `{uploaded.name}`.")
 
 col1, col2, col3 = st.columns([1, 1, 1])
 with col1:
