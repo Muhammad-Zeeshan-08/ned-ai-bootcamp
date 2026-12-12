@@ -30,8 +30,8 @@ DB_PATH = CLEAN_DIR / "store.db"
 st.set_page_config(page_title="Store ETL & SQL Explorer", layout="wide")
 st.title("Store ETL Pipeline & SQL Explorer")
 st.caption(
-    "Scenario: An online electronics store gets daily CRM (`customers.csv`) and messy checkout (`orders_raw.csv`) exports. "
-    "Automate clean revenue-by-city reporting and find inactive customers without manual Excel edits or double-counting."
+    "Scenario: An online store has a customer list (`customers.csv`) and messy daily orders (`orders_raw.csv`). "
+    "Automate clean revenue-by-city reports and spot customers with zero orders without manual Excel edits or double-counting."
 )
 
 # Load untouched raw CSVs from data/raw/
