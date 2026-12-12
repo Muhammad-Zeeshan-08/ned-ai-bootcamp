@@ -15,7 +15,10 @@ import streamlit as st
 
 st.set_page_config(page_title="YouTube Trending EDA", layout="wide")
 st.title("YouTube Trending Videos EDA")
-st.caption("Mini Application: Upload a YouTube CSV, compare honest vs truncated axes, and inspect 3 chart types live.")
+st.caption(
+    "Scenario: A digital media agency needs honest charts and engagement metrics to advise Pakistani "
+    "creators on which categories and upload hours perform best — fixing a misleading truncated bar chart."
+)
 
 # File uploader returns None until the user picks a CSV; st.stop() pauses rendering until then.
 uploaded_file = st.file_uploader(

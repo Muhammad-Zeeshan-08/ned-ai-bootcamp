@@ -30,8 +30,8 @@ DB_PATH = CLEAN_DIR / "store.db"
 st.set_page_config(page_title="Store ETL & SQL Explorer", layout="wide")
 st.title("Store ETL Pipeline & SQL Explorer")
 st.caption(
-    "Mini Application: Inspect untouched raw CSVs, run a repeatable Pandas -> SQLite ETL pipeline, "
-    "and explore INNER JOIN, LEFT JOIN, and HAVING live."
+    "Scenario: An online electronics store gets daily CRM (`customers.csv`) and messy checkout (`orders_raw.csv`) exports. "
+    "Automate clean revenue-by-city reporting and find inactive customers without manual Excel edits or double-counting."
 )
 
 # Load untouched raw CSVs from data/raw/

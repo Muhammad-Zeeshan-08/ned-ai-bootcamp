@@ -3,17 +3,21 @@ Week 2, Day 1 — Class 2 Mini Application: Food Delivery Orders Cleaner CLI
 =======================================================================
 Run: python week2/day1/03_data_cleaning/03_mini_orders_cleaner.py
 
-What this starter script already does:
-1. Loads data/delivery_orders_raw.csv (200 messy rows).
-2. Removes exact duplicate rows.
-3. Parses mixed date formats and coerces order_total_pkr to numeric.
-4. Prints a before/after data-quality summary.
+REAL-WORLD PROBLEM STATEMENT:
+- A food delivery ops team (like Foodpanda) receives daily order CSV exports across
+  Karachi, Lahore, and Islamabad. Right now their finance dashboard reports inflated
+  revenue because the raw CSV contains duplicate orders, inconsistent city codes
+  ("khi", "KHI", " karachi "), broken prices ("N/A", -450, 999,999), and invalid ratings
+  (9.0). Worse, a previous script used blind `df.dropna()` and accidentally deleted 84
+  valid unrated orders!
+- Business goal: Build an auditable cleaning script that produces a trustworthy dataset
+  plus a before/after audit report (`quality_report.json`) without losing valid revenue.
 
-Notice the remaining issues printed at the bottom!
-In Lab 2 (lab2_orders_cleaner.md), students fix:
-- Messy city abbreviations ("khi", "lhr", "isb")
-- Negative and extreme outlier prices (IQR + domain rule)
-- Out-of-range ratings (e.g. 9.0) WITHOUT silently dropping unrated orders!
+WHAT THIS STARTER ALREADY DOES (AND WHAT YOU FINISH IN LAB 2):
+- Starter: removes exact duplicates, parses mixed dates, drops non-numeric prices, and
+  prints the exact remaining issues at the bottom.
+- Lab 2 (`lab2_orders_cleaner.md`): normalize city codes, drop negative + IQR outlier
+  prices, and fix invalid ratings (`9.0` -> `pd.NA`) while keeping all 84 unrated orders!
 """
 
 from pathlib import Path

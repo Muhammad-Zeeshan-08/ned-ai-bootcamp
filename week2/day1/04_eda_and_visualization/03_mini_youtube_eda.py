@@ -3,15 +3,18 @@ Week 2, Day 1 — Class 3 Mini Application: YouTube Trending EDA Starter
 ===================================================================
 Run: python week2/day1/04_eda_and_visualization/03_mini_youtube_eda.py
 
-What this starter script does:
-1. Prints a category engagement summary table.
-2. Generates a DELIBERATELY MISLEADING bar chart (truncated y-axis + missing labels)
-   so you can see how charts can distort differences.
+REAL-WORLD PROBLEM STATEMENT:
+- A Pakistani digital media agency wants to advise creators on which YouTube categories
+  to invest in, what video length works best, and what time of day to publish.
+- A junior analyst shared a truncated bar chart (y-axis starting at 120,000) that made
+  Education look almost dead compared to Cricket — even though Education has the highest
+  viewer like rate (8.7%)!
+- Business goal: Audit and fix the misleading chart, plot Views vs Likes and Views by
+  Upload Hour, and write 3 evidence-based recommendations backed by exact numbers.
 
-In Lab 3 (lab3_youtube_eda.md), students:
-- Fix the misleading bar chart (start y-axis at 0 + clear title/labels)
-- Add 2 more chart types (Scatter plot + Line chart)
-- Write 3 evidence-based findings supported by exact numbers
+WHAT TO EXPECT:
+- Starter prints the category summary table and saves the intentionally misleading chart
+  (`outputs/starter_misleading_bar.png`) for you to fix and expand in Lab 3 (`lab3_youtube_eda.md`).
 """
 
 from pathlib import Path

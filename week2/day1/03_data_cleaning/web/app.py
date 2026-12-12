@@ -17,7 +17,10 @@ from orders_cleaner import starter_clean
 
 st.set_page_config(page_title="Orders Data Cleaner", layout="wide")
 st.title("Food Delivery Orders Cleaner")
-st.caption("Mini Application: Upload a messy orders CSV, watch the cleaning pipeline run step by step, and inspect the audit report.")
+st.caption(
+    "Scenario: A delivery ops team receives daily CSVs with duplicate orders, messy city codes, and "
+    "fake prices (`-450`, `999,999`) corrupting finance reports. Clean & audit them without losing valid unrated orders."
+)
 
 uploaded = st.file_uploader("Upload messy orders CSV (e.g., 03_data_cleaning/data/delivery_orders_raw.csv)", type=["csv"])
 if uploaded is None:

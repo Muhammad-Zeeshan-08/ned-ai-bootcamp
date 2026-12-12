@@ -16,7 +16,10 @@ from phone_finder import find_similar_phones
 
 st.set_page_config(page_title="Smart Phone Finder", layout="wide")
 st.title("Smart Phone Finder (NumPy Cosine Similarity)")
-st.caption("Mini Application: Upload a phones CSV catalog and find the closest alternative phones.")
+st.caption(
+    "Scenario: A Pakistani phone retailer (like PriceOye) needs a 'Similar Phones' widget so shoppers "
+    "viewing an expensive or out-of-stock phone instantly see the closest alternatives by specs & price."
+)
 
 uploaded = st.file_uploader("Upload phones CSV (e.g., 02_pandas/data/phones_raw.csv)", type=["csv"])
 if uploaded is None:

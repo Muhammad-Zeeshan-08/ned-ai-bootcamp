@@ -7,13 +7,17 @@ Run interactively:
 Run quick non-interactive demo:
   python week2/day1/02_pandas/03_mini_phone_finder.py --demo
 
-How it works:
-1. Loads phones_raw.csv with Pandas.
-2. Builds a normalized NumPy feature matrix from numeric specs:
-   [price_pkr, ram_gb, storage_gb, battery_mah, camera_mp]
-3. Uses 3-line NumPy cosine similarity to rank the closest alternative phones.
+REAL-WORLD PROBLEM STATEMENT:
+- A Pakistani phone retailer (like PriceOye) wants a "Similar Phones" widget on every
+  product page: when a shopper views an expensive or out-of-stock phone (e.g., Samsung S24),
+  the app should automatically recommend the closest alternatives by specs and price
+  instead of showing random phones.
 
-This exact NumPy similarity engine powers Sunday's NextWatch app!
+HOW WE SOLVE IT & WHAT TO EXPECT:
+1. Load `phones_raw.csv` with Pandas.
+2. Normalize numeric specs [price_pkr, ram_gb, storage_gb, battery_mah, camera_mp] to 0..1.
+3. Rank the Top N closest phones with 3-line NumPy cosine similarity (shown as a 0-100% match).
+   (This exact engine powers Sunday's NextWatch movie recommender!)
 """
 
 import sys

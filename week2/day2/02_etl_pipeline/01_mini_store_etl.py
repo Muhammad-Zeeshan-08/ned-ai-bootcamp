@@ -3,10 +3,14 @@ Week 2, Day 2 — Class 4 Mini Application: Repeatable Store ETL CLI
 ===================================================================
 Run: python week2/day2/02_etl_pipeline/01_mini_store_etl.py
 
-GOAL (WHAT WE ARE ACHIEVING):
-- Take raw store CSVs (`customers.csv` + messy `orders_raw.csv` with a duplicate order
-  and a negative price), clean them without modifying `data/raw/`, save the clean tables
-  into SQLite, and calculate total orders & revenue per city using SQL.
+REAL-WORLD PROBLEM STATEMENT:
+- An online electronics store receives two separate daily exports: `customers.csv` from
+  its CRM and `orders_raw.csv` from checkout (which contains a duplicate synced order
+  `O101` and a broken negative refund row `-500`).
+- Management wants an automated daily script that produces accurate revenue by city
+  (and in Lab 4, identifies registered customers who have never ordered for a marketing
+  re-engagement campaign) WITHOUT manual Excel edits and WITHOUT double-counting orders
+  if the job is accidentally run twice!
 
 WHAT IS AN ETL PIPELINE?
 - E = EXTRACT:   read untouched source files from data/raw/
