@@ -78,10 +78,10 @@ st.subheader("Charts")
 use_honest_axis = st.toggle("Start Bar Chart Y-Axis at 0 (Honest Scale)", value=False)
 if not use_honest_axis:
     st.warning(
-        "**Misleading Y-Axis (cut off at 120,000 instead of 0)!** "
-        "Cricket (~434k views) is really only **~3x** bigger than Education (~143k views), "
-        "but cutting off the bottom 120,000 makes Cricket's bar look **~14x** taller! "
-        "Toggle the switch above ON to see the honest comparison."
+        "**Demo of a Misleading Chart (Bad Practice):** This starter bar chart intentionally starts its "
+        "y-axis at **120,000** (zoomed in right below Education's 143k) instead of **0** to show how "
+        "charts can lie. In reality Cricket (~434k) is only **~3x** bigger than Education (~143k), "
+        "but zooming in makes Cricket look **~14x** taller! Flip the switch ON to fix the y-axis back to 0."
     )
 
 # Split the page into 3 equal side-by-side columns (one chart per column)
