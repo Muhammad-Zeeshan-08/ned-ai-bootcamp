@@ -114,6 +114,7 @@ with bar_col:
     fig.tight_layout()
     st.pyplot(fig)   # Render Matplotlib figure inside Streamlit
     plt.close(fig)   # Free memory after rendering
+    st.caption("**How to read:** Each bar is the average views for that category. Taller bar = more views (only honest when the y-axis starts at `0`).")
 
 with scatter_col:
     st.markdown("**2. Scatter Plot: Views vs Likes**")
@@ -122,9 +123,11 @@ with scatter_col:
     ax.set_title("Views vs Likes")
     ax.set_xlabel("Views")
     ax.set_ylabel("Likes")
+    ax.legend(title="Category")
     fig.tight_layout()
     st.pyplot(fig)
     plt.close(fig)
+    st.caption("**How to read:** Each dot is 1 video. Further right = more views; higher up = more likes; color = Category.")
 
 with line_col:
     st.markdown("**3. Line Chart: Avg Views by Upload Hour**")
@@ -132,12 +135,13 @@ with line_col:
     fig, ax = plt.subplots(figsize=(5.5, 4))
     sns.lineplot(data=avg_views_by_hour, x="upload_hour", y="views", marker="o", linewidth=2.5, ax=ax)
     ax.set_title("Avg Views by Upload Hour (24h)")
-    ax.set_xlabel("Upload Hour")
+    ax.set_xlabel("Upload Hour (9=9AM, 18=6PM, 22=10PM)")
     ax.set_ylabel("Avg Views")
     ax.set_ylim(0, avg_views_by_hour["views"].max() * 1.15)
     fig.tight_layout()
     st.pyplot(fig)
     plt.close(fig)
+    st.caption("**How to read:** Follow the line left to right across the day. Higher dots in the evening (18-22 = 6PM-10PM) show higher average views.")
 
 st.divider()
 with st.expander("Lab 3 Exercise: EDA & Visualization Tasks", expanded=True):
