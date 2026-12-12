@@ -3,6 +3,11 @@ Week 2, Day 1 — Class 3 Web App: YouTube Trending EDA Explorer (Streamlit)
 ==========================================================================
 Run: streamlit run week2/day1/04_eda_and_visualization/web/app.py
 
+REAL-WORLD PROBLEM STATEMENT:
+- A digital media agency needs honest charts and engagement metrics to advise Pakistani
+  creators on which YouTube categories and upload hours perform best, after a junior
+  analyst shared a misleading truncated bar chart making Education look dead.
+
 Upload youtube_trending.csv to inspect category summaries and live
 Matplotlib/Seaborn charts in the browser.
 """
@@ -38,10 +43,15 @@ with st.status("Loading dataset & computing EDA summaries...", expanded=True) as
     videos_df["like_rate_pct"] = (videos_df["likes"] / videos_df["views"] * 100).round(2)
     status.update(label=f"Loaded {len(videos_df)} videos!", state="complete", expanded=False)
 
-# Interactive switch so students can compare a misleading truncated axis vs an honest 0-based axis
+# Interactive switch so students can compare a misleading cut-off axis vs an honest 0-based axis
 use_honest_axis = st.toggle("Start Bar Chart Y-Axis at 0 (Honest Scale)", value=False)
 if not use_honest_axis:
-    st.warning("Truncated Y-Axis Active! Notice how Education looks tiny compared to Cricket when the axis starts at 120,000.")
+    st.warning(
+        "**Misleading Y-Axis (cut off at 120,000 instead of 0)!** "
+        "Cricket (~434k views) is really only **~3x** bigger than Education (~143k views), "
+        "but cutting off the bottom 120,000 makes Cricket's bar look **~14x** taller! "
+        "Toggle the switch above ON to see the honest comparison."
+    )
 
 # Group videos by category and calculate 4 summary metrics per category
 category_summary = (
@@ -133,7 +143,7 @@ with line_col:
     plt.close(fig)
 
 st.divider()
-with st.expander("Lab 3 Exercise: EDA & Visualization Tasks", expanded=False):
+with st.expander("Lab 3 Exercise: EDA & Visualization Tasks", expanded=True):
     st.markdown(
         """
 1. **Spot the Misleading Chart:** Toggle **Start Bar Chart Y-Axis at 0** off and on, then explain in 1 sentence how truncating the axis distorts Education vs Cricket.
@@ -142,3 +152,36 @@ with st.expander("Lab 3 Exercise: EDA & Visualization Tasks", expanded=False):
 4. **Write 3 Evidence-Based Findings:** Add a `st.markdown(...)` findings box citing exact numbers from the summary table (without claiming unproven causation).
         """
     )
+
+# =============================================================================
+# STUDENT LAB 3 WORKSPACE (Fill in the TODOs below!)
+# =============================================================================
+
+# TODO (Lab 3 - Task 2): Add a 4th chart below (Histogram of duration_min OR Box Plot of views by category)
+# Hint (Histogram):
+#   st.subheader("4. Video Duration Distribution")
+#   fig, ax = plt.subplots(figsize=(7, 4))
+#   sns.histplot(data=videos_df, x="duration_min", bins=12, kde=True, ax=ax)
+#   ax.set_title("Distribution of Video Duration (Minutes)")
+#   ax.set_xlabel("Duration (minutes)")
+#   ax.set_ylabel("Number of Videos")
+#   fig.tight_layout()
+#   st.pyplot(fig)
+#   plt.close(fig)
+
+# TODO (Lab 3 - Task 3): Add a Category multiselect filter for the Scatter Plot
+# Hint:
+#   all_categories = sorted(videos_df["category"].unique().tolist())
+#   chosen_categories = st.multiselect("Filter Scatter Plot Categories", all_categories, default=all_categories)
+#   filtered_videos = videos_df[videos_df["category"].isin(chosen_categories)]
+
+# TODO (Lab 3 - Task 4): Write 3 evidence-based findings citing exact numbers from the table above
+# Hint:
+#   st.subheader("Key Evidence-Based Findings")
+#   st.markdown(
+#       """
+#       1. **Highest Views:** Cricket leads with median views of ... (replace with exact number).
+#       2. **Highest Engagement:** Education has the highest average like rate at ...%.
+#       3. **Upload Timing / Correlation:** ... (remember: correlation does not prove causation!).
+#       """
+#   )

@@ -3,6 +3,11 @@ Week 2, Day 1 — Class 1 Web App: Smart Phone Finder (Streamlit)
 ===============================================================
 Run: streamlit run week2/day1/02_pandas/web/app.py
 
+REAL-WORLD PROBLEM STATEMENT:
+- A Pakistani phone retailer (like PriceOye) wants a "Similar Phones" widget on every
+  product page: when a shopper views an expensive or out-of-stock phone (e.g., Samsung S24),
+  the app recommends the closest alternatives by specs & price using NumPy cosine similarity.
+
 Clean separation of concerns:
 - UI lives here (02_pandas/web/app.py)
 - NumPy/Pandas similarity logic lives in 02_pandas/web/phone_finder.py
@@ -96,7 +101,7 @@ else:
         )
 
 st.divider()
-with st.expander("Lab 1 Exercise: Features to Add to This App", expanded=False):
+with st.expander("Lab 1 Exercise: Features to Add to This App", expanded=True):
     st.markdown(
         """
 1. **Data Quality Check:** Add a small summary showing `df.shape` and missing values (`df.isna().sum()`) so users spot the missing rating on `Infinix Zero 30` and the extra whitespace in `" Samsung "`.
@@ -105,3 +110,33 @@ with st.expander("Lab 1 Exercise: Features to Add to This App", expanded=False):
 4. **Bonus (JSON Merge):** Load `02_pandas/data/brands.json`, strip whitespace from `brand`, and show `Official PTA Warranty` in the table.
         """
     )
+
+# =============================================================================
+# STUDENT LAB 1 WORKSPACE (Fill in the TODOs below!)
+# =============================================================================
+
+# TODO (Lab 1 - Task 1): Show a Data Quality summary box (shape, missing values, unique brands)
+# Hint:
+#   st.subheader("Data Quality Check")
+#   st.write(f"Rows: {df.shape[0]} | Columns: {df.shape[1]}")
+#   st.write("Missing values per column:", df.isna().sum()[df.isna().sum() > 0].to_dict())
+#   st.write("Raw brand values:", df["brand"].unique().tolist())
+
+# TODO (Lab 1 - Task 2): Add a derived `price_usd` column to `display_df` above
+# Hint:
+#   similar["price_usd"] = (similar["price_pkr"] / 280.0).round(0).astype(int)
+#   Then include "price_usd" in display_df and rename it to "Price (USD)".
+
+# TODO (Lab 1 - Task 3): Add a Brand dropdown filter above the results
+# Hint:
+#   brands_list = ["All"] + sorted(df["brand"].astype(str).str.strip().unique().tolist())
+#   selected_brand = st.selectbox("Filter by Brand", brands_list)
+#   if selected_brand != "All":
+#       similar = similar[similar["brand"].astype(str).str.strip() == selected_brand]
+
+# TODO (Lab 1 - Task 4 Bonus): Merge `02_pandas/data/brands.json` for Official PTA Warranty
+# Hint:
+#   from pathlib import Path
+#   brands_df = pd.read_json(Path(__file__).parent.parent / "data" / "brands.json")
+#   similar["brand"] = similar["brand"].astype(str).str.strip()
+#   similar = pd.merge(similar, brands_df, on="brand", how="left")

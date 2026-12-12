@@ -35,5 +35,38 @@ def starter_clean(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     # Step 5: Strip outer whitespace on city (NOTE: does NOT map KHI/LHR/ISB yet — Lab 2 Task 1!)
     clean["city"] = clean["city"].str.strip()
 
+    # =========================================================================
+    # STUDENT LAB 2 WORKSPACE (Fill in the TODOs below, then re-run the app!)
+    # =========================================================================
+
+    # TODO (Lab 2 - Task 1): Normalize messy city abbreviations into 3 clean names
+    # Hint:
+    #   city_map = {
+    #       "karachi": "Karachi", "khi": "Karachi",
+    #       "lahore": "Lahore",   "lhr": "Lahore",
+    #       "islamabad": "Islamabad", "isb": "Islamabad",
+    #   }
+    #   clean["city"] = clean["city"].str.lower().map(city_map)
+
+    # TODO (Lab 2 - Task 2): Drop negative prices (<= 0) and extreme IQR outliers (> Q3 + 1.5 * IQR)
+    # Hint:
+    #   negative_count = int((clean["order_total_pkr"] <= 0).sum())
+    #   clean = clean[clean["order_total_pkr"] > 0]
+    #   report["negative_totals_dropped"] = negative_count
+    #
+    #   q1 = clean["order_total_pkr"].quantile(0.25)
+    #   q3 = clean["order_total_pkr"].quantile(0.75)
+    #   upper_limit = q3 + 1.5 * (q3 - q1)
+    #   outlier_count = int((clean["order_total_pkr"] > upper_limit).sum())
+    #   clean = clean[clean["order_total_pkr"] <= upper_limit]
+    #   report["outlier_totals_dropped"] = outlier_count
+
+    # TODO (Lab 2 - Task 3): Fix out-of-range ratings (< 1.0 or > 5.0) WITHOUT dropping unrated orders
+    # Hint:
+    #   ratings = clean["delivery_rating"]
+    #   invalid_mask = ratings.notna() & ((ratings < 1.0) | (ratings > 5.0))
+    #   clean.loc[invalid_mask, "delivery_rating"] = pd.NA
+    #   report["invalid_ratings_nulled"] = int(invalid_mask.sum())
+
     report["clean_rows"] = len(clean)
     return clean, report

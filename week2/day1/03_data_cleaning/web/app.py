@@ -3,6 +3,11 @@ Week 2, Day 1 — Class 2 Web App: Food Delivery Orders Cleaner (Streamlit)
 =========================================================================
 Run: streamlit run week2/day1/03_data_cleaning/web/app.py
 
+REAL-WORLD PROBLEM STATEMENT:
+- A food delivery ops team receives daily CSV exports across 3 cities with duplicate orders,
+  messy city codes ("khi", "KHI", " karachi "), broken prices ("N/A", -450, 999,999), and
+  unrated orders. Clean and audit the data without silently deleting valid unrated orders.
+
 Clean separation of concerns:
 - UI lives here (03_data_cleaning/web/app.py)
 - Pandas cleaning logic lives in 03_data_cleaning/web/orders_cleaner.py
@@ -134,7 +139,7 @@ else:
     st.info("Click **Run Cleaning Pipeline** above to watch the step-by-step cleaning log and quality report.")
 
 st.divider()
-with st.expander("Lab 2 Exercise: Cleaning Rules to Fix in orders_cleaner.py", expanded=False):
+with st.expander("Lab 2 Exercise: Cleaning Rules to Fix in orders_cleaner.py", expanded=True):
     st.markdown(
         """
 Edit `03_data_cleaning/web/orders_cleaner.py` and re-run the pipeline until the yellow warning turns **green**:

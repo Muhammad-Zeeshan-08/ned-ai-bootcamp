@@ -49,8 +49,10 @@ def main() -> None:
     )
     print("\nCategory engagement summary:\n" + category_summary.to_string())
 
-    # Starter chart WITH INTENTIONAL BAD PRACTICE:
-    # Starting the y-axis at 120,000 instead of 0 exaggerates small differences between categories!
+    # Starter chart WITH INTENTIONAL BAD PRACTICE ("cut-off / truncated y-axis"):
+    # Cricket (~434k avg views) is really only ~3x bigger than Education (~143k avg views).
+    # Starting the y-axis at 120,000 instead of 0 chops off the bottom of every bar:
+    #   Visible bar heights become (434k - 120k) = 314k vs (143k - 120k) = 23k -> ~14x taller!
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.bar(category_summary.index, category_summary["avg_views"], color="#3b82f6")
 

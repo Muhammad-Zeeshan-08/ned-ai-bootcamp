@@ -3,6 +3,12 @@ Week 2, Day 2 — Class 4 Web App: Repeatable Store ETL & SQL Explorer (Streamli
 =================================================================================
 Run: streamlit run week2/day2/02_etl_pipeline/web/app.py
 
+REAL-WORLD PROBLEM STATEMENT:
+- An online store has a registered customer list (`customers.csv`) and messy daily order
+  records (`orders_raw.csv`, containing duplicate `O101` and an invalid `-500` price).
+- The store owner wants an automated daily report showing accurate revenue per city and
+  registered customers with zero orders — without manual Excel work or double-counting.
+
 Clean separation of concerns:
 - UI lives here (02_etl_pipeline/web/app.py)
 - Pure Pandas + SQLite ETL & SQL queries live in 02_etl_pipeline/web/store_etl.py
@@ -133,13 +139,38 @@ else:
     st.info("Click **Run Repeatable ETL Pipeline** above to clean `orders_raw.csv`, load SQLite, and unlock the SQL Explorer.")
 
 st.divider()
-with st.expander("Lab 4 Exercise: Extend Store ETL & SQL Queries", expanded=False):
+with st.expander("Lab 4 Exercise: Extend Store ETL & SQL Queries", expanded=True):
     st.markdown(
         """
-Follow `week2/day2/02_etl_pipeline/lab4_sql_etl.md`:
-1. Copy `01_mini_store_etl.py` to `my_labs/lab4_store_etl.py`.
-2. Add a `LEFT JOIN` query to find zero-order customers (`WHERE o.order_id IS NULL`).
-3. Add a parameterized `HAVING COUNT(o.order_id) >= ?` query for repeat customers (`min_orders=2`).
-4. Save `quality_report.json` in `data/cleaned/` and verify running the script twice produces identical counts.
+Follow `week2/day2/02_etl_pipeline/lab4_sql_etl.md` (or extend this web app below):
+1. **City Filter:** Add a city dropdown (`All`, `Karachi`, `Lahore`, `Islamabad`) that filters the Customer Spending query with a parameterized `WHERE c.city = ?`.
+2. **Top-Selling Items Tab:** Add a 4th tab querying `SELECT item, COUNT(*) AS qty, SUM(amount_pkr) AS revenue_pkr FROM orders GROUP BY item ORDER BY revenue_pkr DESC`.
+3. **Save `quality_report.json` to disk:** Write `report` automatically to `data/cleaned/quality_report.json` inside `store_etl.py`.
+4. **Verify Repeatability:** Click **Run Repeatable ETL Pipeline** twice in a row and confirm SQLite row counts stay identical (`10` clean orders).
         """
     )
+
+# =============================================================================
+# STUDENT LAB 4 WORKSPACE (Fill in the TODOs below!)
+# =============================================================================
+
+# TODO (Lab 4 - Task 1): Add a City dropdown filter for the Customer Spending tab
+# Hint:
+#   city_choice = st.selectbox("Filter by City", ["All", "Karachi", "Lahore", "Islamabad"])
+#   if city_choice != "All":
+#       spending_df = spending_df[spending_df["city"] == city_choice]
+
+# TODO (Lab 4 - Task 2): Add a "Top-Selling Items" summary table using SQLite
+# Hint:
+#   with sqlite3.connect(DB_PATH) as conn:
+#       top_items_df = pd.read_sql_query(
+#           "SELECT item, COUNT(*) AS orders, SUM(amount_pkr) AS revenue_pkr "
+#           "FROM orders GROUP BY item ORDER BY revenue_pkr DESC;",
+#           conn,
+#       )
+#   st.dataframe(top_items_df, use_container_width=True, hide_index=True)
+
+# TODO (Lab 4 - Task 3): Save `quality_report.json` to `data/cleaned/quality_report.json` in `store_etl.py`
+# Hint (in store_etl.py):
+#   import json
+#   (db_path.parent / "quality_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
