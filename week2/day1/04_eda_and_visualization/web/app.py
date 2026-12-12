@@ -39,16 +39,6 @@ videos_df = pd.read_csv(uploaded_file)
 videos_df["like_rate_pct"] = (videos_df["likes"] / videos_df["views"] * 100).round(2)
 st.success(f"Loaded **{len(videos_df)} videos** across **{videos_df['category'].nunique()} categories** from `{uploaded_file.name}`.")
 
-# Interactive switch so students can compare a misleading cut-off axis vs an honest 0-based axis
-use_honest_axis = st.toggle("Start Bar Chart Y-Axis at 0 (Honest Scale)", value=False)
-if not use_honest_axis:
-    st.warning(
-        "**Misleading Y-Axis (cut off at 120,000 instead of 0)!** "
-        "Cricket (~434k views) is really only **~3x** bigger than Education (~143k views), "
-        "but cutting off the bottom 120,000 makes Cricket's bar look **~14x** taller! "
-        "Toggle the switch above ON to see the honest comparison."
-    )
-
 # Group videos by category and calculate 4 summary metrics per category
 category_summary = (
     videos_df.groupby("category", as_index=False)
@@ -82,6 +72,17 @@ st.dataframe(
         "Avg Like Rate": st.column_config.NumberColumn("Avg Like Rate", format="%.1f%%"),
     },
 )
+
+st.subheader("Charts")
+# Interactive switch right above the charts so students see the Bar Chart update immediately
+use_honest_axis = st.toggle("Start Bar Chart Y-Axis at 0 (Honest Scale)", value=False)
+if not use_honest_axis:
+    st.warning(
+        "**Misleading Y-Axis (cut off at 120,000 instead of 0)!** "
+        "Cricket (~434k views) is really only **~3x** bigger than Education (~143k views), "
+        "but cutting off the bottom 120,000 makes Cricket's bar look **~14x** taller! "
+        "Toggle the switch above ON to see the honest comparison."
+    )
 
 # Split the page into 3 equal side-by-side columns (one chart per column)
 sns.set_theme(style="whitegrid")
