@@ -87,26 +87,32 @@ if "etl_report" in st.session_state and DB_PATH.exists():
     st.divider()
     st.subheader("Interactive SQLite Explorer (`store.db`)")
 
-    # 3 tabs corresponding directly to Class 4 SQL join & aggregation concepts
-    tab_city, tab_having, tab_inactive = st.tabs([
-        "1. City Revenue (INNER JOIN)",
-        "2. Customer Spending (LEFT JOIN + HAVING)",
-        "3. Inactive Customers (IS NULL)",
-    ])
+    # Use a stateful horizontal radio bar instead of st.tabs so interacting with filters
+    # inside a view NEVER resets back to view 1 on Streamlit reruns.
+    sql_view = st.radio(
+        "Choose a SQL Query to Run:",
+        options=[
+            "1. City Revenue (INNER JOIN)",
+            "2. Customer Spending (LEFT JOIN + HAVING)",
+            "3. Inactive Customers (IS NULL)",
+        ],
+        horizontal=True,
+        key="sql_explorer_view",
+    )
 
-    with tab_city:
+    if sql_view == "1. City Revenue (INNER JOIN)":
         city_df = query_city_revenue(DB_PATH)
         st.caption("`INNER JOIN` + `GROUP BY c.city`: aggregates clean order count and total PKR revenue per city.")
         st.dataframe(city_df, use_container_width=True, hide_index=True)
 
-    with tab_having:
+    elif sql_view == "2. Customer Spending (LEFT JOIN + HAVING)":
         # Horizontal selector passes a safe parameterized value into `HAVING COUNT(o.order_id) >= ?`
-        # (Uses radio buttons instead of slider because sliders inside hidden st.tabs fail to measure width.)
         min_orders = st.radio(
             "Minimum Orders (`HAVING COUNT(o.order_id) >= ?`)",
             options=[0, 1, 2, 3],
             index=0,
             horizontal=True,
+            key="min_orders_having",
             help="Click 0, 1, 2, or 3 to filter out inactive/single-order customers using SQL HAVING.",
         )
         spending_df = query_customer_spending(DB_PATH, min_orders=min_orders)
@@ -116,7 +122,7 @@ if "etl_report" in st.session_state and DB_PATH.exists():
         )
         st.dataframe(spending_df, use_container_width=True, hide_index=True)
 
-    with tab_inactive:
+    else:
         inactive_df = query_inactive_customers(DB_PATH)
         st.caption("`LEFT JOIN ... WHERE o.order_id IS NULL`: finds customers in the LEFT table with zero orders.")
         st.dataframe(inactive_df, use_container_width=True, hide_index=True)
