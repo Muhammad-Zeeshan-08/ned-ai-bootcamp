@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ML Playground · Week 3</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <strong><span class="logo">↗</span> ML Playground</strong>
+        <div class="days" aria-label="Course day">
+          <a href="#foundations">Day 1</a><a href="#features">Day 2</a>
+        </div>
+        <nav aria-label="Chapters">
+          <a href="#foundations">01 · ML foundations</a
+          ><a href="#regression">02 · Linear regression</a
+          ><a href="#logistic">03 · Logistic regression</a
+          ><a href="#trees">04 · Decision trees</a
+          ><a href="#evaluation">05 · Model evaluation</a
+          ><a href="#forest">06 · Random forest</a
+          ><a href="#features">07 · Feature engineering</a
+          ><a href="#clustering">08 · K-Means</a
+          ><a href="#tuning">09 · Model tuning</a
+          ><a href="#pipelines">10 · Pipelines</a
+          ><a href="#inference">11 · Inference</a
+          ><a href="#inspection">12 · Model audit</a>
+        </nav>
+        <button id="theme" aria-label="Switch theme">◐</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="steps"></div>
+      <section>
+        <article id="story"></article>
+        <aside>
+          <div class="bar">
+            <b id="label"></b><button id="reset">↺ Reset</button>
+          </div>
+          <div id="visual"></div>
+          <div id="controls"></div>
+          <div id="out" aria-live="polite"></div>
+        </aside>
+      </section>
+      <footer>
+        <button id="back">← Back</button
+        ><button id="next" class="primary"></button>
+      </footer>
+    </main>
+    <script src="experiments.js"></script>
+    <script src="logistic.js"></script>
+    <script src="trees.js"></script>
+    <script src="evaluation.js"></script>
+    <script src="forest-data.js"></script>
+    <script src="forest.js"></script>
+    <script src="features.js"></script>
+    <script src="clustering.js"></script>
+    <script src="tuning.js"></script>
+    <script src="pipelines.js"></script>
+    <script src="inference.js"></script>
+    <script src="inspection.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

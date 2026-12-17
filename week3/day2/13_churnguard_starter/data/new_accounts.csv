@@ -1,0 +1,4 @@
+tenure_months,monthly_pkr,contract,autopay,tickets,previous_gb,current_gb
+4,3600,Monthly,No,5,70,18
+60,1200,Two-year,Yes,0,30,40
+12,,Annual,Yes,1,22,15

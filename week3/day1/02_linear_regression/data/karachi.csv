@@ -1,0 +1,21 @@
+listing_id,area_name,sqft,bedrooms,price_m,split
+H101,DHA Phase 6,1850,3,42.0,train
+H102,DHA Phase 6,2700,4,68.0,test
+H103,DHA Phase 6,4500,5,95.0,train
+H104,DHA Phase 6,1250,2,28.0,validation
+H105,Clifton,2100,3,52.0,validation
+H106,Clifton,1150,2,24.0,train
+H107,Clifton,3200,4,85.0,train
+H108,Clifton,1750,3,39.0,test
+H109,PECHS,1800,3,36.0,train
+H110,PECHS,2600,4,62.0,train
+H111,PECHS,1100,2,19.0,test
+H112,PECHS,1650,3,31.0,validation
+H113,Gulshan-e-Iqbal,1550,3,23.0,train
+H114,Gulshan-e-Iqbal,950,2,13.0,train
+H115,Gulshan-e-Iqbal,2400,4,45.0,validation
+H116,Gulshan-e-Iqbal,1450,3,20.0,test
+H117,North Nazimabad,1000,2,14.0,train
+H118,North Nazimabad,1600,3,25.0,test
+H119,North Nazimabad,2300,4,41.0,validation
+H120,North Nazimabad,3100,5,59.0,train
