@@ -9,7 +9,7 @@ Every basics script follows the Week 2 format: read the top docstring for contex
 | Section | Focus | Mini-Project & Lab | Core Numbers to Verify |
 | --- | --- | --- | --- |
 | [01 · ML Foundations](01_ml_foundations/README.md) | Written rule vs learned model, parameters (`w`, `b`), `.fit()`, splits, baselines, checkout leakage | **Leakage Detective** (`lab1_leakage_and_baseline.md`) | Pizza: `w = 2.0`, `b = 10.0`; Orders: baseline MAE `5.37 min` vs linear MAE `3.67 min` |
-| [02 · Linear Regression](02_linear_regression/README.md) | Multi-feature `w1*x1 + ... + b`, MAE/MSE/RMSE/R^2, signed residuals on used cars | **CarPrice** CLI + Streamlit UI (`lab2_car_price.md`) | Validation MAE: `5.89` (baseline) -> `3.52` (2 features) -> `2.03 lakh` (3 features) |
+| [02 · Linear Regression](02_linear_regression/README.md) | Multi-feature `w1*x1 + ... + b`, Week 2 cleaning + zero-leakage median fill, MAE/MSE/RMSE/R² | **Student Score Predictor** CLI + Streamlit UI (`lab2_student_score.md`) | 20 raw -> 16 clean rows; Dummy MAE `18.00` vs Linear MAE `0.46` |
 | [03 · Logistic Regression](03_logistic_regression/README.md) | Probabilities, `model.classes_`, `stratify=y`, accuracy trap, confusion matrix, thresholds | **DeliveryCheck** (`lab3_delivery_check.md`) | Cutoff `0.50`: `51/2/4/3`; Cutoff `0.35`: `51/2/1/6` (`TN/FP/FN/TP`) |
 | [04 · Trees & Random Forests](04_trees_and_random_forest/README.md) | `export_text()`, `max_depth` train vs val F1, Random Forest averaging, 5-fold CV preview | **DecisionLab** + Blank-File Check (`lab4_decision_lab.md`) | Depth `1` (`0.00/0.00`), `3` (`0.65/0.46`), `None` (`1.00/0.42`); Logistic val F1 `0.50` |
 

@@ -48,8 +48,8 @@ TARGET_COL = "delivery_mins"
 
 def split_orders(orders: pd.DataFrame):
     """Split orders once into 60% train, 20% validation, and 20% sealed test."""
-    pool, test_df = train_test_split(orders, test_size=0.20, random_state=42)
-    train_df, val_df = train_test_split(pool, test_size=0.25, random_state=42)
+    pool_df, test_df = train_test_split(orders, test_size=0.20, random_state=42)
+    train_df, val_df = train_test_split(pool_df, test_size=0.25, random_state=42)
     return train_df, val_df, test_df
 
 
@@ -94,14 +94,25 @@ def print_worst_miss(val_with_errors: pd.DataFrame) -> None:
           f"(vs {int(worst_row['estimated_prep_mins'])} min estimated at checkout)")
 
 
+def ask_yes_no(prompt: str) -> int:
+    """Accept yes/y/1 or no/n/0 and return 1 or 0 without crashing on text input."""
+    while True:
+        answer = input(prompt).strip().lower()
+        if answer in ("1", "y", "yes"):
+            return 1
+        if answer in ("0", "n", "no"):
+            return 0
+        print("  Please enter yes/no (or 1/0).")
+
+
 def prompt_checkout_estimate(model: LinearRegression) -> None:
     """Ask the user for 5 checkout clues and predict the wait time using the honest model."""
     print("\n=== Estimate Wait Time for a New Checkout Order ===")
     distance_km = float(input("  Delivery distance in km (e.g. 4.5): ").strip())
     item_count = int(input("  Number of items (e.g. 2): ").strip())
     estimated_prep_mins = float(input("  Estimated kitchen prep mins (e.g. 10): ").strip())
-    is_rainy = int(input("  Is it raining? (1 = yes, 0 = no): ").strip())
-    is_peak_hour = int(input("  Is it peak dinner/lunch hour? (1 = yes, 0 = no): ").strip())
+    is_rainy = ask_yes_no("  Is it raining? (yes/no or 1/0): ")
+    is_peak_hour = ask_yes_no("  Is it peak dinner/lunch hour? (yes/no or 1/0): ")
 
     # Wrap inputs in a 1-row DataFrame so column names match what LinearRegression saw in .fit().
     new_order = pd.DataFrame([{

@@ -1,6 +1,6 @@
 """
-Week 3, Day 1, Class 1: ML Workflow, Splits, Baselines & Checkout Leakage
-=========================================================================
+Week 3, Day 1, Chapter 1: Splits (80/20 & 60/20/20), Baselines & Leakage
+========================================================================
 First-time setup (install packages once in your active .venv):
   pip install -r week3/requirements.txt
 
@@ -8,155 +8,124 @@ Run ONE focused demo at a time (uncomment the next demo inside main()):
   python week3/day1/01_ml_foundations/02_splits_baselines_and_leakage.py
 
 WHAT WE ARE TRYING TO DO HERE:
-- Scale up from 3 pizza orders to 300 realistic QuickBite orders (`data/delivery_late.csv`).
-- Fix the exact PREDICTION MOMENT: immediately after checkout.
-- Follow the Universal 5-Step ML Template:
-    1. Frame the problem, inspect schema/duplicates, separate safe features (X) from target (y)
-    2. Split into train, validation, and reserved test rows BEFORE fitting anything
-    3. Define a simple baseline (DummyRegressor) and a candidate model (LinearRegression)
-    4. Fit on training rows only -> model.fit(X_train, y_train)
-    5. Compare on validation rows -> model.predict(X_val), leaving test sealed
-- Expose DATA LEAKAGE by seeing what happens if `actual_prep_mins` (known only AFTER
-  cooking finishes) accidentally slips into the model.
+- Use a tiny, readable 10-student exam table so you can SEE every single row in your terminal!
+- Demo 1: Compare an 80/20 train/test split (8 train / 2 test) vs a 60/20/20 split (6 / 2 / 2).
+- Demo 2: Beat a simple DummyRegressor(median) baseline with LinearRegression.
+- Demo 3: Catch DATA LEAKAGE when a post-exam column (`passed_exam`) sneaks into X.
 """
 
-from pathlib import Path
 import pandas as pd
 from sklearn.dummy import DummyRegressor
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import train_test_split
 
-DATA_PATH = Path(__file__).parent / "data" / "delivery_late.csv"
-
-# Safe checkout features: all 5 columns are known the moment the customer clicks "Place Order".
-SAFE_FEATURES = [
-    "distance_km",
-    "item_count",
-    "estimated_prep_mins",
-    "is_rainy",
-    "is_peak_hour",
-]
-TARGET_COL = "delivery_mins"
-
-
-def load_and_split_orders():
-    """Load orders and split once into 180 train / 60 validation / 60 sealed test rows."""
-    orders = pd.read_csv(DATA_PATH)
-    # Experiment settings (control how we evaluate, NOT learned by the model):
-    # - test_size=0.20 holds out 20% (60 rows) as a sealed final test set.
-    # - random_state=42 fixes the shuffle so everyone gets the exact same split.
-    pool, test_df = train_test_split(orders, test_size=0.20, random_state=42)
-    # Split the remaining 240 rows: 25% of 240 = 60 validation rows, 180 training rows.
-    train_df, val_df = train_test_split(pool, test_size=0.25, random_state=42)
-    return orders, train_df, val_df, test_df
+# Real-world scenario: A teacher wants to predict each student's final exam score (out of 100)
+# BEFORE exam day to spot who needs extra help early.
+# - hours_studied:  total hours studied before the exam (known before exam -> safe feature)
+# - practice_tests: number of mock tests completed before the exam (known before exam -> safe feature)
+# - exam_score:     actual final exam marks out of 100 (this is target y)
+# - passed_exam:    1 if exam_score >= 60 (passing marks = 60), else 0 (only known AFTER grading -> DATA LEAKAGE!)
+STUDENTS = pd.DataFrame([
+    {"student_id": 1,  "hours_studied": 1, "practice_tests": 0, "passed_exam": 0, "exam_score": 42},
+    {"student_id": 2,  "hours_studied": 2, "practice_tests": 1, "passed_exam": 0, "exam_score": 50},
+    {"student_id": 3,  "hours_studied": 3, "practice_tests": 1, "passed_exam": 0, "exam_score": 56},
+    {"student_id": 4,  "hours_studied": 4, "practice_tests": 2, "passed_exam": 1, "exam_score": 65},
+    {"student_id": 5,  "hours_studied": 5, "practice_tests": 2, "passed_exam": 1, "exam_score": 71},
+    {"student_id": 6,  "hours_studied": 6, "practice_tests": 3, "passed_exam": 1, "exam_score": 78},
+    {"student_id": 7,  "hours_studied": 7, "practice_tests": 3, "passed_exam": 1, "exam_score": 83},
+    {"student_id": 8,  "hours_studied": 8, "practice_tests": 4, "passed_exam": 1, "exam_score": 89},
+    {"student_id": 9,  "hours_studied": 9, "practice_tests": 4, "passed_exam": 1, "exam_score": 93},
+    {"student_id": 10, "hours_studied": 5, "practice_tests": 1, "passed_exam": 1, "exam_score": 66},
+])
+SAFE_FEATURES = ["hours_studied", "practice_tests"]
+TARGET_COL = "exam_score"
 
 
-def demo_1_inspect_and_separate_x_y() -> None:
-    """Inspect schema, missing values, and duplicates BEFORE splitting, then build X and y."""
-    print("=== Demo 1: Inspect Data & Separate Safe Features (X) from Target (y) ===")
-    orders = pd.read_csv(DATA_PATH)
+def demo_1_80_20_and_60_20_20_splits() -> None:
+    """Show which exact students land in Train, Validation (mock exam), and Test (final exam)."""
+    print("=== Demo 1: 80/20 Split vs 60/20/20 Split (10 Students) ===")
+    # How train_test_split works (think of shuffling a deck of 10 playing cards):
+    # - test_size=0.20 deals 20% (2 rows) randomly into test; the remaining 80% (8 rows) go into train.
+    # - random_state=42 picks a fixed "shuffle recipe" (valid range: 0 to 4,294,967,295; default None = new shuffle each run).
+    # - Why lock the shuffle? So every run (and every model you compare) gets graded on the EXACT same rows!
+    train_80_df, test_20_df = train_test_split(STUDENTS, test_size=0.20, random_state=42)
+    print(f"80/20 split   -> train={len(train_80_df)} rows, test={len(test_20_df)} rows (use when testing 1 model, no tuning)")
 
-    # Schema inspection and exact duplicate checks are safe to do before splitting.
-    print(f"Dataset shape (rows, cols): {orders.shape}")
-    print(f"Exact duplicate rows:       {int(orders.duplicated().sum())}")
-    print("\nMissing values per column:\n" + orders.isna().sum().to_string())
-    print("\nFirst 2 orders (transposed so every column name is easy to read):")
-    print(orders.head(2).T.to_string())
+    # 60/20/20 split (both validation and test check unseen rows, but have different jobs):
+    #   - Train (6 rows):      practice sheet that teaches the model.
+    #   - Validation (2 rows): mock exam used to compare models & pick the winner.
+    #   - Test (2 rows):       final exam kept "sealed" (untouched) until ALL choices are final, opened ONCE.
+    # scikit-learn's train_test_split can only cut a table into 2 pieces at a time.
+    # To make 3 slices (Train / Validation / Test), we make 2 cuts:
+    #   Cut 1 (test_size=0.20): 20% of 10 = 2 students -> Test (leaves 8 in `remaining`).
+    #   Cut 2 (test_size=0.25): 25% of those 8 = 2 students -> Validation (leaves 6 in `train`).
+    remaining_df, test_df = train_test_split(STUDENTS, test_size=0.20, random_state=42)
+    train_df, val_df = train_test_split(remaining_df, test_size=0.25, random_state=42)
+    print(f"60/20/20 split -> train={len(train_df)}, validation={len(val_df)}, sealed test={len(test_df)}")
 
-    # Double brackets / list of columns keeps X as a 2D DataFrame (required by scikit-learn).
-    # Single brackets gives y as a 1D Series (one numeric answer per order).
-    X = orders[SAFE_FEATURES]
-    y = orders[TARGET_COL]
-    print(f"\nX shape (2D table):  {X.shape} -> columns: {X.columns.tolist()}")
-    print(f"y shape (1D column): {y.shape} -> target:  {TARGET_COL}")
-    print("\nColumns deliberately EXCLUDED from X:")
-    print("  - order_id:         record key / identifier (not a delivery pattern)")
-    print("  - actual_prep_mins: FUTURE LEAKAGE (only known after the kitchen finishes cooking)")
-    print("  - is_late:          FUTURE LEAKAGE (computed from the answer delivery_mins > 30)")
-
-
-def demo_2_train_val_test_split() -> None:
-    """Verify the 3-way split (train / validation / reserved test) and confirm zero overlap."""
-    print("=== Demo 2: Train / Validation / Reserved Test Split ===")
-    orders, train_df, val_df, test_df = load_and_split_orders()
-
-    print(f"Total orders:      {len(orders)}")
-    print(f"  Training rows:   {len(train_df)} (60% -> teaches model parameters)")
-    print(f"  Validation rows: {len(val_df)}  (20% -> compares baseline vs candidate models)")
-    print(f"  Test rows:       {len(test_df)}  (20% -> SEALED until all decisions are locked)")
-
-    # Double-check that no order_id appears in more than one split.
-    train_ids = set(train_df["order_id"])
-    val_ids = set(val_df["order_id"])
-    test_ids = set(test_df["order_id"])
-    print(f"\nOverlap train & val:  {len(train_ids & val_ids)}")
-    print(f"Overlap train & test: {len(train_ids & test_ids)}")
-    print(f"Overlap val & test:   {len(val_ids & test_ids)}")
+    cols = ["student_id", "hours_studied", "practice_tests", "exam_score"]
+    # index=False hides Pandas' left-side row numbers so you only see the real columns.
+    print("\n1) TRAIN (6 students -> model learns from these):")
+    print(train_df[cols].to_string(index=False))
+    print("\n2) VALIDATION (2 students -> mock exam to compare models):")
+    print(val_df[cols].to_string(index=False))
+    print("\n3) SEALED TEST (2 students -> final exam, opened ONCE at the very end):")
+    print(test_df[cols].to_string(index=False))
 
 
-def demo_3_dummy_baseline_vs_linear() -> None:
-    """Compare a no-features median baseline against a 5-feature LinearRegression on validation."""
-    print("=== Demo 3: Meaningful Baseline (DummyRegressor) vs LinearRegression ===")
-    _, train_df, val_df, _ = load_and_split_orders()
-
+def demo_2_baseline_vs_linear() -> None:
+    """Compare a no-features median baseline against LinearRegression on the same 2 unseen students."""
+    print("=== Demo 2: Why We Need a Baseline (DummyRegressor vs LinearRegression) ===")
+    # Split 80/20 (8 training students, 2 unseen test students).
+    train_df, test_df = train_test_split(STUDENTS, test_size=0.20, random_state=42)
     X_train, y_train = train_df[SAFE_FEATURES], train_df[TARGET_COL]
-    X_val, y_val = val_df[SAFE_FEATURES], val_df[TARGET_COL]
+    X_test, y_test = test_df[SAFE_FEATURES], test_df[TARGET_COL]
 
-    # Step 3 & 4 (Baseline): DummyRegressor(strategy="median") ignores every feature and
-    # predicts the exact middle (median) training wait time for every order.
-    baseline = DummyRegressor(strategy="median")
-    baseline.fit(X_train, y_train)
-    baseline_preds = baseline.predict(X_val)
-    baseline_mae = mean_absolute_error(y_val, baseline_preds)
+    # Why DummyRegressor? Before trusting LinearRegression, we need a simple benchmark to beat!
+    # DummyRegressor(strategy="median") ignores hours_studied and practice_tests completely
+    # and guesses the exact same middle training score for EVERY student.
+    baseline = DummyRegressor(strategy="median").fit(X_train, y_train)
+    base_preds = baseline.predict(X_test)
+    base_mae = mean_absolute_error(y_test, base_preds)
 
-    # Step 3 & 4 (Candidate): LinearRegression learns 5 weights + 1 bias = 6 parameters.
-    linear_model = LinearRegression()
-    linear_model.fit(X_train, y_train)
-    linear_preds = linear_model.predict(X_val)
-    linear_mae = mean_absolute_error(y_val, linear_preds)
+    # Candidate: LinearRegression actually uses hours_studied and practice_tests to predict each student.
+    model = LinearRegression().fit(X_train, y_train)
+    lin_preds = model.predict(X_test)
+    lin_mae = mean_absolute_error(y_test, lin_preds)
 
-    # Step 5: Compare both on identical validation rows using Mean Absolute Error (MAE in minutes).
-    print(f"Median baseline always guesses: {baseline_preds[0]:.1f} min -> Validation MAE = {baseline_mae:.2f} min")
-    print(f"5-feature LinearRegression      -> Validation MAE = {linear_mae:.2f} min")
-    print(f"Improvement over baseline:      {baseline_mae - linear_mae:.2f} minutes closer on average")
+    # Print each unseen student side-by-side so you can SEE why LinearRegression wins:
+    comparison = test_df[["student_id", "hours_studied", "practice_tests", "exam_score"]].copy()
+    comparison["dummy_guess"] = base_preds.round(1)
+    comparison["linear_guess"] = lin_preds.round(1)
+    print(comparison.to_string(index=False))
 
-    print("\nLearned parameters inside LinearRegression (5 weights + 1 bias = 6 parameters):")
-    for feature_name, weight in zip(SAFE_FEATURES, linear_model.coef_):
-        print(f"  {feature_name:<22}: {weight:+.2f} min per unit")
-    print(f"  {'bias (intercept_)':<22}: {linear_model.intercept_:+.2f} min")
+    print(f"\nMedian baseline MAE:   {base_mae:.2f} points (ignores all features -> off by ~21.5 marks!)")
+    print(f"LinearRegression MAE:  {lin_mae:.2f} points (uses study hours & mock tests -> off by ~2 marks!)")
 
 
-def demo_4_checkout_leakage_trap() -> None:
-    """Show how including a post-checkout column (`actual_prep_mins`) creates a dishonest score."""
-    print("=== Demo 4: The Checkout Leakage Trap (`actual_prep_mins`) ===")
-    _, train_df, val_df, _ = load_and_split_orders()
+def demo_3_leakage_trap() -> None:
+    """Show why `passed_exam` (known only AFTER grading) is future leakage."""
+    print("=== Demo 3: Data Leakage (`passed_exam` Peeks at the Future) ===")
+    y = STUDENTS[TARGET_COL]
+    honest_X = STUDENTS[SAFE_FEATURES]
+    leaky_X = STUDENTS[SAFE_FEATURES + ["passed_exam"]]
 
-    # Honest features (all available at checkout).
-    honest_model = LinearRegression()
-    honest_model.fit(train_df[SAFE_FEATURES], train_df[TARGET_COL])
-    honest_mae = mean_absolute_error(val_df[TARGET_COL], honest_model.predict(val_df[SAFE_FEATURES]))
+    Xh_tr, Xh_val, y_tr, y_val = train_test_split(honest_X, y, test_size=0.20, random_state=42)
+    Xl_tr, Xl_val, _, _ = train_test_split(leaky_X, y, test_size=0.20, random_state=42)
 
-    # Leaky features: accidentally include `actual_prep_mins`, which is only recorded
-    # AFTER the pizza leaves the kitchen (too late for checkout!).
-    leaky_features = SAFE_FEATURES + ["actual_prep_mins"]
-    leaky_model = LinearRegression()
-    leaky_model.fit(train_df[leaky_features], train_df[TARGET_COL])
-    leaky_mae = mean_absolute_error(val_df[TARGET_COL], leaky_model.predict(val_df[leaky_features]))
+    honest_mae = mean_absolute_error(y_val, LinearRegression().fit(Xh_tr, y_tr).predict(Xh_val))
+    leaky_mae = mean_absolute_error(y_val, LinearRegression().fit(Xl_tr, y_tr).predict(Xl_val))
 
-    print(f"Honest checkout model MAE: {honest_mae:.2f} min (works live at checkout)")
-    print(f"Leaky model MAE:           {leaky_mae:.2f} min (looks better ONLY because it peeked ahead!)")
-    print("\nWhy the leaky model fails in production:")
-    print("  At checkout time, `actual_prep_mins` does not exist yet.")
-    print("  A model that relies on a future column crashes or guesses garbage on live orders.")
+    print(f"Honest model MAE (before exam):   {honest_mae:.2f} points")
+    print(f"Leaky model MAE  (+passed_exam):  {leaky_mae:.2f} points (cheating with a future column!)")
 
 
 def main() -> None:
     # Uncomment ONE demo at a time during class so terminal output stays clear:
-    demo_1_inspect_and_separate_x_y()
-    # demo_2_train_val_test_split()
-    # demo_3_dummy_baseline_vs_linear()
-    # demo_4_checkout_leakage_trap()
+    # demo_1_80_20_and_60_20_20_splits()
+    demo_2_baseline_vs_linear()
+    # demo_3_leakage_trap()
 
 
 if __name__ == "__main__":

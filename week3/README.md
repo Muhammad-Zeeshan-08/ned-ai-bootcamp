@@ -4,7 +4,7 @@ In Week 2 you could ask “Which homes look like this one?” Now cover the pric
 
 Open the [ML Playground](../playground/ml/index.html) locally in a browser. The interactive lessons work offline. Each numbered folder below is **one chapter with one mini project**. The screens in each explorer are small steps inside that chapter.
 
-**Start here** · [Five-class teaching map and curriculum audit](MODULE_3_AUDIT.md) · [Class 2 companion notebook](Module_3_Companion.ipynb) · [ChurnGuard project brief](day2/CLASS-5-PROJECT-BRIEF.md)
+**Start here** · [Five-class teaching map and curriculum audit](MODULE_3_AUDIT.md) · [Day 1 Saturday](day1/README.md) · [Day 2 Sunday](day2/README.md) · [DeliveryIQ Starter](day2/08_deliveryiq_starter/README.md)
 
 ## Weekend teaching route
 
@@ -13,35 +13,25 @@ Use one short experiment per class. Each chapter has a complete app for practice
 | Day | Live activity | What students should explain |
 | --- | --- | --- |
 | [Day 1 · Saturday](day1/README.md) | Sections 01 to 04 · QuickBite pizza fit, Leakage Detective, CarPrice, DeliveryCheck, DecisionLab | How parameters are learned, how to prevent leakage, and how to compare models honestly on validation |
-| [Day 2 · Sunday](day2/README.md) | Chapters 07–12 · Change units, group shoppers, rotate validation folds, serve and audit a pipeline | Why scaling matters and how to choose settings without looking at test answers |
-
-The original Module 3 plan puts feature engineering, clustering and tuning in Class 3. This two-day route moves that block to Sunday to shorten Saturday. Leave room on Sunday for reproducibility, inference and the TA project. Chapter 11 connects the fitted pipeline to a FastAPI service and Streamlit. Chapter 12 checks how the model behaves on new homes.
+| [Day 2 · Sunday](day2/README.md) | Sections 05 to 08 · Preprocessing, Pipelines, K-Means, Joblib, Responsible ML & DeliveryIQ | Why scaling/pipelines prevent leakage and how to ship & audit a saved model |
 
 ## Day 1 · Learn and evaluate
 
 | Section | Start with | Mini-Project |
 | --- | --- | --- |
-| [01 · ML foundations](day1/01_ml_foundations/README.md) | Written fee rule vs 2-parameter pizza model, `.fit()`, splits, baselines and checkout leakage | Leakage Detective |
-| [02 · Linear regression](day1/02_linear_regression/README.md) | Multi-feature `w*x + b`, MAE/MSE/RMSE/R^2 and signed residuals on Pakistani used cars | CarPrice (CLI + Streamlit) |
-| [03 · Logistic regression](day1/03_logistic_regression/README.md) | Stratified splits, `classes_`, probabilities, accuracy trap, confusion matrix and thresholds | DeliveryCheck |
+| [01 · ML foundations](day1/01_ml_foundations/README.md) | 2-parameter pizza model, `.fit()`, 80/20 & 60/20/20 splits, baselines and leakage | Leakage Detective |
+| [02 · Linear regression](day1/02_linear_regression/README.md) | Multi-feature `w*x + b`, messy CSV cleaning, zero-leakage median fill & MAE/MSE/RMSE/R² | Student Score Predictor (CLI + Streamlit) |
+| [03 · Logistic regression](day1/03_logistic_regression/README.md) | Stratified splits, `classes_`, probabilities, accuracy trap, confusion matrix and cutoffs | DeliveryCheck |
 | [04 · Trees and random forests](day1/04_trees_and_random_forest/README.md) | `export_text()`, `max_depth` underfitting/overfitting, forest averaging and CV preview | DecisionLab + Exit Check |
 
-## Day 2 · Prepare and improve
+## Day 2 · Prepare, ship & audit
 
-| Chapter | Start with | Practice project |
+| Section | Start with | Deliverable |
 | --- | --- | --- |
-| [07 · Feature engineering and scaling](day2/07_feature_engineering/README.md) | Select and create clues, encode names and compare Min-Max with standardization | FeatureLab |
-| [08 · K-Means clustering](day2/08_kmeans/README.md) | Group shoppers by hand, move centres and use scaling, elbow and silhouette to compare choices | ShopperIQ |
-| [09 · Cross-validation and model tuning](day2/09_model_tuning/README.md) | Compare GridSearchCV and RandomizedSearchCV on matching folds | Model Tuner |
-| [10 · ColumnTransformer and Pipeline](day2/10_pipelines/README.md) | Prepare mixed columns and reuse the same steps on new rows | Pipeline Studio |
-| [11 · Training and inference](day2/11_model_inference/README.md) | Save and load a fitted pipeline with Joblib and validate prediction requests | PricePoint |
-| [12 · Reproducibility and responsible use](day2/12_model_inspector/README.md) | Shuffle features, inspect group errors, distinguish two kinds of drift and document limitations | Model Inspector |
-
-## Module project · ChurnGuard
-
-[Student starter and step-by-step guide](day2/13_churnguard_starter/README.md) · [TA brief and rubric](day2/CLASS-5-PROJECT-BRIEF.md)
-
-Connect the 12 chapters in one telecom support dashboard. Students compare models on synthetic accounts, select a review threshold and defend their decisions using unseen examples.
+| [05 · Features, pipelines & tuning](day2/05_features_pipelines_and_tuning/README.md) | `SimpleImputer`, `OneHotEncoder`, `StandardScaler`, `ColumnTransformer`, `Pipeline`, `GridSearchCV` | Lab 5 Pipeline |
+| [06 · K-Means clustering](day2/06_kmeans_clustering/README.md) | Unsupervised learning (no `y`), scaling sensitivity, Elbow & Silhouette | Lab 6 Shopper Segments |
+| [07 · Inference & responsible ML](day2/07_inference_and_responsible_ml/README.md) | `joblib` save/load, Pydantic validation, permutation importance, fairness, PII & drift | Lab 7 Audit & Model Card |
+| [08 · DeliveryIQ starter](day2/08_deliveryiq_starter/README.md) | 150-minute Class 5 TA Sprint: 4-file repo (`pipeline.py`, `train.py`, `predict.py`, `app.py`) | DeliveryIQ App |
 
 ## Set up once
 
@@ -54,20 +44,6 @@ python -m pip install -r week3/requirements.txt
 ```
 
 On Windows PowerShell use `py -3.12 -m venv week3/.venv` and `week3\.venv\Scripts\Activate.ps1` for the first two commands. Then run the same install command.
-
-## Run the Class 2 notebook
-
-Use the [companion notebook](Module_3_Companion.ipynb) after the regression and evaluation activities. It includes a copy of the 20 PlotPrice listings, worked outputs and a student response section. Use a new copy for each class.
-
-- **Local JupyterLab** · In the activated Week 3 environment, run the commands below from the repository root. Pick the Python 3 kernel. Use **Shift + Enter** one cell at a time or restart the kernel and run all cells to check your work.
-- **Colab** · Upload just the notebook to [Google Colab](https://colab.research.google.com/). Select a Python runtime. The data is embedded. Save your own copy and download the completed notebook for submission.
-
-```bash
-python -m pip install -r week3/requirements-notebook.txt
-python -m jupyterlab week3/Module_3_Companion.ipynb
-```
-
-The notebook packages are optional for the Streamlit projects. A full run creates two charts and a worked error analysis. The final markdown cell is for your own interpretation.
 
 ## How to learn each chapter
 

@@ -12,7 +12,7 @@
 ## Files in This Folder
 - `01_first_model_and_parameters.py`: 3 step-by-step demos (written rule vs pizza orders, 2D `X` shape & `.fit()`, noisy rainy orders).
 - `02_splits_baselines_and_leakage.py`: 4 step-by-step demos (schema check, train/val/test split, median baseline vs linear model, `actual_prep_mins` leakage trap).
-- `03_mini_leakage_detective.py`: Interactive + `--demo` CLI comparing baseline, honest, and leaky models.
+- `03_mini_leakage_detective.py`: Interactive + `--demo` CLI comparing baseline, honest, and leaky models on QuickBite orders.
 - `lab1_leakage_and_baseline.md`: 30-minute hands-on lab.
 - `data/delivery_late.csv`: 300 fictional QuickBite completed orders (exact match to Saturday slides).
 - `data/print_jobs.csv`: 100 fictional print-shop jobs for the end-of-day blank-file check.

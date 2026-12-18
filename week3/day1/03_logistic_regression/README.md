@@ -1,33 +1,30 @@
-# Section 03: Logistic Regression & Classification Metrics (DeliveryCheck)
+# Chapter 3: Logistic Regression & Classification
 
-**Domain:** QuickBite late-delivery warnings (`delivery_mins > 30` is late `1`; `<= 30` is on time `0`)
-**Mini-Project:** DeliveryCheck CLI
-
-## Learning Objectives
-1. Explain why a straight line fails for yes/no targets and how Logistic Regression outputs probabilities in `[0, 1]`.
-2. Use `stratify=y` so imbalanced classes stay balanced across train, validation, and test splits.
-3. Verify `model.classes_` before slicing `.predict_proba(X)[:, 1]`.
-4. Spot the **accuracy trap** with `DummyClassifier`, read a 2x2 confusion matrix (`TN, FP, FN, TP`), compute **Precision / Recall / F1**, and tune decision thresholds on validation rows only.
+Predict Yes/No outcomes (`0` or `1`), read probabilities with `model.classes_` + `predict_proba()`, tune decision cutoffs without retraining, and evaluate classifiers with Confusion Matrix, Precision, Recall, and F1.
 
 ## Files in This Folder
-- `01_logistic_regression_basics.py`: 3 demos (class imbalance & `stratify=y`, `.classes_` & `.predict_proba()`, custom thresholds).
-- `02_metrics_and_thresholds.py`: 3 demos (accuracy trap, confusion matrix + P/R/F1, threshold sweep & FP/FN row audit).
-- `03_mini_delivery_check.py`: Interactive + `--demo` DeliveryCheck CLI.
-- `lab3_delivery_check.md`: 20-minute hands-on lab.
-- `data/delivery_late.csv`: 300 fictional QuickBite orders (exact match to Saturday slides).
 
-## Quick Run Commands (from repo root)
+| File | What it does |
+| --- | --- |
+| `01_logistic_and_metrics.py` | 2 focused demos (run one at a time): Demo 1 = 16 students Pass/Fail + cutoffs + new student prediction; Demo 2 = 10 emails Accuracy Trap + Confusion Matrix + Precision/Recall/F1. |
+| `02_mini_student_pass_fail.py` | End-to-end CLI mini-project (`--demo` or interactive): loads `student_pass_fail.csv`, compares DummyClassifier vs LogisticRegression, compares cutoffs, and predicts any student you enter. |
+| `data/student_pass_fail.csv` | The 16-student dataset (`hours`, `attendance`, `passed`) used by both the CLI mini-project and Streamlit web app. |
+| `web/app.py` | Interactive Streamlit web app: upload `student_pass_fail.csv`, predict Pass/Fail for any student, and slide the decision cutoff live. |
+| `lab3_pass_fail.md` | Short 15-minute hands-on practice tasks. |
+
+## Quick Run Commands
+
 ```bash
-# First-time setup (install Week 3 packages into your active .venv)
+# First-time setup (once in your active .venv):
 pip install -r week3/requirements.txt
 
-# Uncomment one demo at a time inside main()
-python week3/day1/03_logistic_regression/01_logistic_regression_basics.py
-python week3/day1/03_logistic_regression/02_metrics_and_thresholds.py
+# 1. Run the class demos (uncomment Demo 1 or Demo 2 in main()):
+python week3/day1/03_logistic_regression/01_logistic_and_metrics.py
 
-# Run the DeliveryCheck CLI
-python week3/day1/03_logistic_regression/03_mini_delivery_check.py --demo
-python week3/day1/03_logistic_regression/03_mini_delivery_check.py
+# 2. Run the CLI mini-project (quick demo or interactive):
+python week3/day1/03_logistic_regression/02_mini_student_pass_fail.py --demo
+python week3/day1/03_logistic_regression/02_mini_student_pass_fail.py
+
+# 3. Launch the Streamlit Pass/Fail web app (upload data/student_pass_fail.csv):
+streamlit run week3/day1/03_logistic_regression/web/app.py
 ```
-
-**Next:** Compare Logistic Regression head-to-head against Decision Trees and Random Forests in [Section 04: DecisionLab](../04_trees_and_random_forest/README.md).
