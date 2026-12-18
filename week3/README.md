@@ -12,7 +12,7 @@ Use one short experiment per class. Each chapter has a complete app for practice
 
 | Day | Live activity | What students should explain |
 | --- | --- | --- |
-| [Day 1 · Saturday](day1/README.md) | Sections 01 to 04 · QuickBite pizza fit, Leakage Detective, CarPrice, DeliveryCheck, DecisionLab | How parameters are learned, how to prevent leakage, and how to compare models honestly on validation |
+| [Day 1 · Saturday](day1/README.md) | Sections 01 to 04 · Pizza fit, Leakage Detective, Student Score Predictor, Student Pass/Fail, Loan Approval | How parameters are learned, how to prevent leakage, and how to compare models honestly on validation |
 | [Day 2 · Sunday](day2/README.md) | Sections 05 to 08 · Preprocessing, Pipelines, K-Means, Joblib, Responsible ML & DeliveryIQ | Why scaling/pipelines prevent leakage and how to ship & audit a saved model |
 
 ## Day 1 · Learn and evaluate
@@ -21,8 +21,8 @@ Use one short experiment per class. Each chapter has a complete app for practice
 | --- | --- | --- |
 | [01 · ML foundations](day1/01_ml_foundations/README.md) | 2-parameter pizza model, `.fit()`, 80/20 & 60/20/20 splits, baselines and leakage | Leakage Detective |
 | [02 · Linear regression](day1/02_linear_regression/README.md) | Multi-feature `w*x + b`, messy CSV cleaning, zero-leakage median fill & MAE/MSE/RMSE/R² | Student Score Predictor (CLI + Streamlit) |
-| [03 · Logistic regression](day1/03_logistic_regression/README.md) | Stratified splits, `classes_`, probabilities, accuracy trap, confusion matrix and cutoffs | DeliveryCheck |
-| [04 · Trees and random forests](day1/04_trees_and_random_forest/README.md) | `export_text()`, `max_depth` underfitting/overfitting, forest averaging and CV preview | DecisionLab + Exit Check |
+| [03 · Logistic regression](day1/03_logistic_regression/README.md) | Stratified splits, `classes_`, probabilities, accuracy trap, confusion matrix and cutoffs | Student Pass/Fail (CLI + Streamlit) |
+| [04 · Trees and random forests](day1/04_trees_and_random_forest/README.md) | `export_text()`, `max_depth` underfitting/overfitting, Random Forest voting and 4-model comparison | Loan Approval (Streamlit) + Exit Check |
 
 ## Day 2 · Prepare, ship & audit
 
@@ -52,7 +52,7 @@ On Windows PowerShell use `py -3.12 -m venv week3/.venv` and `week3\.venv\Script
 3. Build your version in a new file named `my_app.py` inside the chapter. Start with one working calculation. Add one control and one check at a time. The lab includes checkpoints. Use the provided app as a worked reference.
 4. For Chapter 11 start the [FastAPI service](day2/11_model_inference/README.md) first. For Chapter 12 run `python 01_prepare.py` first. Then run `python -m streamlit run my_app.py` from the chapter folder. Press Ctrl+C to stop. Use the [portfolio guide](../PORTFOLIO.md) to document your own change and a failure case.
 
-From the repository root, run `python -m pytest -q week3/day1 week3/day2` to check the reference calculations and all twelve apps.
+From the repository root, run `python -m pytest -q week3/day2/08_deliveryiq_starter/tests` to verify the Class 5 starter tests.
 
 ## Why the numbers change
 

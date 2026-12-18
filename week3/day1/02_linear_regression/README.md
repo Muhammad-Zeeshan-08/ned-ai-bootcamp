@@ -4,12 +4,12 @@
 **Mini-Project:** Student Exam Score Predictor CLI + Streamlit Web App
 
 ## Learning Objectives
-1. Scale from 1 feature (`2` parameters) to 4 features (`5` parameters: 4 weights + 1 bias).
+1. Scale from 1 feature (`2` parameters) to 3 features (`4` parameters: 3 weights + 1 bias).
 2. Clean a messy 20-row CSV (Week 2 skills) and fill missing inputs using **training medians only** after the 80/20 split (zero leakage).
 3. Compute and interpret **MAE**, **MSE**, **RMSE**, and **R²**.
 
 ## Files in This Folder
-- `01_linear_regression_basics.py`: 2 demos (fit & read 5 learned parameters, predict a new student).
+- `01_linear_regression_basics.py`: 2 demos (fit & read 4 learned parameters, predict a new student).
 - `02_regression_metrics_and_errors.py`: MAE, MSE, RMSE, and R² on 3 students + why MSE catches large misses.
 - `03_mini_student_score.py`: End-to-end CLI (`--demo` + interactive) on `data/student_performance_messy.csv`.
 - `web/app.py`: Streamlit web UI for the Student Exam Score Predictor.
@@ -30,4 +30,4 @@ python week3/day1/02_linear_regression/03_mini_student_score.py --demo
 streamlit run week3/day1/02_linear_regression/web/app.py
 ```
 
-**Next:** Switch from predicting a number to predicting a Yes/No warning in [Section 03: DeliveryCheck](../03_logistic_regression/README.md).
+**Next:** Switch from predicting a number to predicting Yes/No in [Section 03: Logistic Regression (Student Pass/Fail)](../03_logistic_regression/README.md).
