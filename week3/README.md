@@ -12,21 +12,19 @@ Use one short experiment per class. Each chapter has a complete app for practice
 
 | Day | Live activity | What students should explain |
 | --- | --- | --- |
-| [Day 1 · Saturday](day1/README.md) | Chapters 01–06 · Build a baseline, predict a price, then compare a tree and a forest | How to choose a metric and spot underfitting or overfitting on new examples |
+| [Day 1 · Saturday](day1/README.md) | Sections 01 to 04 · QuickBite pizza fit, Leakage Detective, CarPrice, DeliveryCheck, DecisionLab | How parameters are learned, how to prevent leakage, and how to compare models honestly on validation |
 | [Day 2 · Sunday](day2/README.md) | Chapters 07–12 · Change units, group shoppers, rotate validation folds, serve and audit a pipeline | Why scaling matters and how to choose settings without looking at test answers |
 
 The original Module 3 plan puts feature engineering, clustering and tuning in Class 3. This two-day route moves that block to Sunday to shorten Saturday. Leave room on Sunday for reproducibility, inference and the TA project. Chapter 11 connects the fitted pipeline to a FastAPI service and Streamlit. Chapter 12 checks how the model behaves on new homes.
 
 ## Day 1 · Learn and evaluate
 
-| Chapter | Start with | Practice project |
+| Section | Start with | Mini-Project |
 | --- | --- | --- |
-| [01 · ML foundations](day1/01_ml_foundations/README.md) | Place ML within AI, guess a price, separate clues from answers and check a rule fairly | Leakage Detective |
-| [02 · Linear regression](day1/02_linear_regression/README.md) | Move a line, explain MAE, MSE, RMSE and R² and let the computer adjust it | PlotPrice |
-| [03 · Logistic regression](day1/03_logistic_regression/README.md) | Label past homes, compare a line with a probability curve and choose a calling strategy | BudgetCheck |
-| [04 · Decision trees](day1/04_decision_trees/README.md) | Build a rental checklist, learn splits and trace a prediction | LoanLens |
-| [05 · Model evaluation](day1/05_model_evaluation/README.md) | Count mistakes, measure precision and recall, and compare models with F1 | Model Arena |
-| [06 · Random forest](day1/06_random_forest/README.md) | Sample homes, vary clues and compare voting with averaging | HomeVote |
+| [01 · ML foundations](day1/01_ml_foundations/README.md) | Written fee rule vs 2-parameter pizza model, `.fit()`, splits, baselines and checkout leakage | Leakage Detective |
+| [02 · Linear regression](day1/02_linear_regression/README.md) | Multi-feature `w*x + b`, MAE/MSE/RMSE/R^2 and signed residuals on Pakistani used cars | CarPrice (CLI + Streamlit) |
+| [03 · Logistic regression](day1/03_logistic_regression/README.md) | Stratified splits, `classes_`, probabilities, accuracy trap, confusion matrix and thresholds | DeliveryCheck |
+| [04 · Trees and random forests](day1/04_trees_and_random_forest/README.md) | `export_text()`, `max_depth` underfitting/overfitting, forest averaging and CV preview | DecisionLab + Exit Check |
 
 ## Day 2 · Prepare and improve
 

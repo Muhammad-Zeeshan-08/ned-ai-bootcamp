@@ -93,8 +93,8 @@ def demo_2_groupby_and_having() -> None:
 
 def main() -> None:
     # Uncomment ONE demo at a time during class:
-    demo_1_select_where_order()
-    # demo_2_groupby_and_having()
+    # demo_1_select_where_order()
+    demo_2_groupby_and_having()
 
 
 main()
