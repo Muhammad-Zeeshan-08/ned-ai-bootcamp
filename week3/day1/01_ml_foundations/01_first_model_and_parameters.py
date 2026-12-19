@@ -82,8 +82,8 @@ def demo_2_noisy_orders() -> None:
 
 def main() -> None:
     # Uncomment ONE demo at a time during class so terminal output stays clear:
-    # demo_1_first_fit()
-    demo_2_noisy_orders()
+    demo_1_first_fit()
+    # demo_2_noisy_orders()
 
 
 if __name__ == "__main__":
