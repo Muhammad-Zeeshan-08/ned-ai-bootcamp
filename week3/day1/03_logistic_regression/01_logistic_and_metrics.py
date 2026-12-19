@@ -156,7 +156,7 @@ def demo_2_accuracy_trap_and_confusion_matrix() -> None:
 
 def main() -> None:
     # Uncomment ONE demo at a time during class so terminal output stays clear:
-    # demo_1_logistic_and_thresholds()
+    demo_1_logistic_and_thresholds()
     demo_2_accuracy_trap_and_confusion_matrix()
 
 
