@@ -34,11 +34,11 @@
       }
       #symbols .active {
         background: var(--violet);
-        color: white;
+        color: var(--paper);
       }
       #meaning {
         padding: 12px;
-        background: white;
+        background: var(--paper);
         border-radius: 12px;
       }
       #actions {
@@ -46,7 +46,7 @@
       }
       #plot text {
         paint-order: stroke;
-        stroke: white;
+        stroke: var(--paper);
         stroke-width: 4px;
       }
       #plot {
@@ -63,13 +63,32 @@
           font-size: 17px;
         }
       }
+      #steps {
+        display: flex;
+        flex-wrap: nowrap;
+      }
+      #steps button {
+        min-width: 0;
+      }
+      @media (max-width: 550px) {
+        #steps button {
+          font-size: 12px;
+        }
+        #steps button span {
+          display: none;
+        }
+        header .wrap a {
+          font-size: 14px;
+        }
+      }
     </style>
   </head>
   <body>
     <header>
       <div class="wrap">
         <strong><span class="logo">↗</span> ML Playground</strong
-        ><small>DELIVERY LAB</small>
+        ><a href="index.html#foundations-3">← Foundations</a
+        ><button id="theme" aria-label="Switch theme">◐</button>
       </div>
     </header>
     <main class="wrap">
@@ -86,6 +105,10 @@
             <p id="require"></p>
             <pre id="code"></pre>
           </details>
+          <a
+            href="../../week3/day1/01_ml_foundations/01_first_model_and_parameters.py"
+            >Python example ↗</a
+          >
         </article>
         <aside>
           <div class="bar">
@@ -113,6 +136,22 @@
     </main>
     <script>
       const $ = (id) => document.getElementById(id);
+      function setTheme(dark) {
+        document.documentElement.classList.toggle("dark", dark);
+        $("theme").setAttribute("aria-pressed", dark);
+      }
+      try {
+        setTheme(localStorage.getItem("ml-theme") === "dark");
+      } catch {
+        setTheme(false);
+      }
+      $("theme").onclick = () => {
+        const dark = !document.documentElement.classList.contains("dark");
+        setTheme(dark);
+        try {
+          localStorage.setItem("ml-theme", dark ? "dark" : "light");
+        } catch {}
+      };
       const steps = [
         [
           "Start",
@@ -124,7 +163,7 @@
         ],
         [
           "Slope",
-          "What does one more kilometre cost?",
+          "How much time does another kilometre add?",
           "At 3 km we wait 16 minutes. At 4 km we wait 18. One extra kilometre adds 2 minutes. That change for one extra unit of input is called the <b>slope</b>.",
           "We multiply distance by 2 to get travel time. The number multiplying an input is its <b>coefficient</b>. In machine learning we also call it a <b>weight</b> because it controls how strongly that input affects the prediction. For this line, all three names point to the same 2 minutes per km.",
           "Slow the rider down to 3 minutes per km. Watch the step between 3 and 4 km grow. What stays fixed at the kitchen door?",
@@ -227,9 +266,9 @@
             : '<b style="color:var(--green)">● Actual</b>　<b style="color:var(--orange)">┊ Miss</b>');
         $("controls").innerHTML =
           (i === 0 || i === 2 ? slider("distance", "Distance", 6, x) : "") +
-          (i >= 3 ? slider("start", "Starting time", 14, b, 0.01) : "") +
+          (i >= 3 ? slider("start", "Starting time", 14, b, 0.5) : "") +
           (i === 1 || i >= 3
-            ? slider("rate", "Minutes per km", 3, w, 0.01)
+            ? slider("rate", "Minutes per km", 5, w, 0.5)
             : "");
         $("controls").oninput = (e) => {
           if (e.target.id === "distance") x = +e.target.value;
@@ -259,39 +298,46 @@
         draw(true);
       }
       const X = (d) => 45 + 68 * d,
-        Y = (t) => 282 - 7.8 * t,
+        Y = (t) => 282 - (stage === 0 || stage === 2 ? 9 : 5.4) * t,
         fmt = (v) => Number(v.toFixed(3));
-      const label = (x, y, t, color = "#525b78") =>
+      const label = (x, y, t, color = "var(--sub)") =>
         `<text x="${x}" y="${y}" text-anchor="middle" fill="${color}">${t}</text>`;
       const dot = (d, t, color) =>
-        `<circle cx="${X(d)}" cy="${Y(t)}" r="6" fill="${color}" stroke="white" stroke-width="2"/>`;
-      const line = (d, t, u, v, color = "#dee3ee", width = 1) =>
+        `<circle cx="${X(d)}" cy="${Y(t)}" r="6" fill="${color}" stroke="var(--paper)" stroke-width="2"/>`;
+      const line = (d, t, u, v, color = "var(--edge)", width = 1) =>
         `<line x1="${X(d)}" y1="${Y(t)}" x2="${X(u)}" y2="${Y(v)}" stroke="${color}" stroke-width="${width}"/>`;
       function draw(auto = false) {
         const y = w * x + b;
         let svg = label(66, 19, "Minutes");
-        for (let n = 0; n <= 30; n += 5)
+        const top = stage === 0 || stage === 2 ? 25 : 45;
+        for (let n = 0; n <= top; n += 5)
           svg += line(0, n, 6, n) + label(22, Y(n) + 5, n);
         for (let j = 0; j <= 6; j++)
-          svg += line(j, 0, j, 32) + label(X(j), 302, j);
+          svg += line(j, 0, j, top) + label(X(j), 302, j);
         svg +=
           label(248, 322, "Distance (km)") +
-          line(0, b, 6, 6 * w + b, "#6040df", 4);
+          line(0, b, 6, 6 * w + b, "var(--violet)", 4);
         if (stage < 3) {
-          svg += dot(0, b, "#cb471f");
+          svg += dot(0, b, "var(--orange)");
           if (stage === 1)
             svg +=
-              line(3, 3 * w + b, 4, 3 * w + b, "#007f71", 3) +
-              line(4, 3 * w + b, 4, y, "#007f71", 3) +
-              dot(3, 3 * w + b, "#007f71");
-          if (x > 0) svg += dot(x, y, "#6040df");
-          svg += label(X(x), Y(y) - 14, fmt(y) + " min", "#5030be");
+              line(3, 3 * w + b, 4, 3 * w + b, "var(--green)", 3) +
+              line(4, 3 * w + b, 4, y, "var(--green)", 3) +
+              dot(3, 3 * w + b, "var(--green)");
+          if (x > 0) svg += dot(x, y, "var(--violet)");
+          svg += label(X(x), Y(y) - 14, fmt(y) + " min", "var(--violet)");
         } else {
           for (const [d, t] of rows)
-            svg += line(d, t, d, w * d + b, "#cb471f", 3);
+            svg += line(d, t, d, w * d + b, "var(--orange)", 3);
           for (const [d, t] of rows)
             svg +=
-              dot(d, t, "#007f71") + label(X(d) + 20, Y(t) + 5, t, "#006454");
+              dot(d, t, "var(--green)") +
+              label(
+                X(d) + (stage === 4 && (t === 18 || t === 16) ? -21 : 21),
+                Y(t) + 5,
+                t,
+                "var(--green)",
+              );
         }
         $("plot").innerHTML = svg;
         for (const [id, val, unit] of [
@@ -306,13 +352,13 @@
             : `Time ≈ ${fmt(w)} × distance + ${fmt(b)}`;
         $("timing").innerHTML =
           stage < 3
-            ? `<i style="background:#cb471f;width:${(100 * b) / 28}%"></i><i style="background:#007f71;width:${(100 * w * x) / 28}%"></i>`
+            ? `<i style="background:var(--orange);width:${(100 * b) / 40}%"></i><i style="background:var(--green);width:${(100 * w * x) / 40}%"></i>`
             : "";
         const mse =
           rows.reduce((s, [d, t]) => s + (w * d + b - t) ** 2, 0) / rows.length;
         $("parts").innerHTML =
           stage < 3
-            ? `<b style="color:#ae401c">Kitchen · 10 min</b><b style="color:#006e60">Travel · ${fmt(w * x)} min</b>`
+            ? `<b style="color:var(--orange)">Kitchen · 10 min</b><b style="color:var(--green)">Travel · ${fmt(w * x)} min</b>`
             : `<b>MSE · ${fmt(mse)} min²</b><span>4 km · ${fmt(y)} min</span>`;
         $("out").textContent = [
           x === 0
@@ -321,7 +367,7 @@
           `From 3 to 4 km the time changes from ${fmt(3 * w + b)} to ${fmt(y)} minutes. The difference is ${fmt(w)} minutes.`,
           `ŷ = ${w} × ${x} + ${b}. We can estimate the time before we know y.`,
           mse < 1e-10
-            ? "You’ve fitted your first model! It has two parameters. The B in 4B means billion. A 4B neural network has about four billion parameter values arranged in layers."
+            ? "You’ve fitted your first model! It has two parameters. A large language model labelled 4B has about four billion learned parameters. B means billion."
             : "Each extra 2 km adds 4 minutes. What rate does that give for 1 km?",
           (auto ? "Best fit for these five orders. " : "") +
             `At 3 km the line predicts ${fmt(3 * w + b)} minutes. Actual deliveries took 16 and 19 minutes.`,

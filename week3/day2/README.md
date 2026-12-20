@@ -2,6 +2,8 @@
 
 Every basics script follows the Week 2 format: read the top docstring for setup + context, then uncomment **one `demo_*()` function at a time** inside `main()`.
 
+Open the [Day 2 playground](../../playground/ml/index.html#features) to explore the examples before running the scripts.
+
 ## Sunday Flow (4 Focused Sections)
 
 | Section | Focus | Scripts, Web Apps & Labs |

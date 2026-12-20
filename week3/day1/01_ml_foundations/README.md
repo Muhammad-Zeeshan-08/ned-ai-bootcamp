@@ -10,8 +10,8 @@
 4. Follow the Universal 5-Step ML Template (inspect -> split -> baseline -> fit -> validate) and catch checkout data leakage.
 
 ## Files in This Folder
-- `01_first_model_and_parameters.py`: 3 step-by-step demos (written rule vs pizza orders, 2D `X` shape & `.fit()`, noisy rainy orders).
-- `02_splits_baselines_and_leakage.py`: 4 step-by-step demos (schema check, train/val/test split, median baseline vs linear model, `actual_prep_mins` leakage trap).
+- `01_first_model_and_parameters.py` fits the [three quiet orders and five noisy orders](../../../playground/ml/delivery.html) in two demos.
+- `02_splits_baselines_and_leakage.py` splits ten student rows, compares a median with linear regression and shows how a pass flag leaks the result.
 - `03_mini_leakage_detective.py`: Interactive + `--demo` CLI comparing baseline, honest, and leaky models on QuickBite orders.
 - `lab1_leakage_and_baseline.md`: 30-minute hands-on lab.
 - `data/delivery_late.csv`: 300 fictional QuickBite completed orders (exact match to Saturday slides).
@@ -31,4 +31,4 @@ python week3/day1/01_ml_foundations/03_mini_leakage_detective.py --demo
 python week3/day1/01_ml_foundations/03_mini_leakage_detective.py
 ```
 
-**Next:** Transfer Linear Regression to a brand-new domain (Pakistani used cars) in [Section 02: CarPrice](../02_linear_regression/README.md).
+Next, predict an exam score using three inputs in [Chapter 2 · Student Score Predictor](../02_linear_regression/README.md).
