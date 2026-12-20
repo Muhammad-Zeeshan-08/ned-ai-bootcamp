@@ -4,7 +4,7 @@ Three completed deliveries took 12, 16 and 20 minutes for 1, 3 and 5 km. How lon
 
 Open the [ML Playground](../playground/ml/index.html) locally in a browser. The interactive lessons work offline. Each numbered folder below is **one chapter with one mini project**. The screens in each explorer are small steps inside that chapter.
 
-**Start here** · [Playground lesson map](../playground/ml/README.md) · [Day 1 Saturday](day1/README.md) · [Day 2 Sunday](day2/README.md) · [DeliveryIQ Starter](day2/08_deliveryiq_starter/README.md)
+**Start here** · [Playground lesson map](../playground/ml/README.md) · [Day 1 Saturday](day1/README.md) · [Day 2 Sunday](day2/README.md) · [DeliveryIQ Starter](day2/08_deliveryiq_starter/README.md) · [Week 3 Assignment](ASSIGNMENT.md)
 
 ## Weekend teaching route
 
