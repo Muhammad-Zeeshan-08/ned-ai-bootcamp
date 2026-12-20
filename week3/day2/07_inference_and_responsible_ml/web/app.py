@@ -91,3 +91,8 @@ else:
 
 with st.expander("View Safe (PII-Removed) Audit Dataset"):
     st.dataframe(safe_df, width="stretch", hide_index=True)
+
+model_card_path = Path(__file__).resolve().parent.parent / "MODEL_CARD.md"
+if model_card_path.exists():
+    with st.expander("View Sample Model Card (MODEL_CARD.md)"):
+        st.markdown(model_card_path.read_text(encoding="utf-8"))

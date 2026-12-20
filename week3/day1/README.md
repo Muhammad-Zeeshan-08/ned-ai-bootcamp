@@ -36,6 +36,4 @@ python week3/day1/03_logistic_regression/02_mini_student_pass_fail.py --demo
 python week3/day1/04_trees_and_random_forest/01_trees_and_forests.py
 ```
 
-Looking for the earlier Karachi housing practice chapters (`PlotPrice`, `BudgetCheck`, `LoanLens`, `HomeVote`)? They are preserved in [bonus_practice/day1_housing_archive](../bonus_practice/day1_housing_archive/).
-
 [Continue to Day 2 (Sunday)](../day2/README.md)

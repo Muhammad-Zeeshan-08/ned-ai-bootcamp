@@ -16,8 +16,12 @@ WHAT PROBLEM WE ARE SOLVING & WHAT WE ARE TRYING TO ACHIEVE:
                             columns down the text path, then glues the results back together.
     2. Pipeline          -> chains preprocessing + model into ONE object so `.fit()` ALWAYS fits
                             preprocessing on training rows only (zero leakage!).
-    3. GridSearchCV      -> an automatic loop that tests every combination of model settings
-                            (hyperparameters) across K folds and picks the best combo.
+    3. GridSearchCV      -> an automatic `for` loop for testing model configs (e.g. trying
+                            max_depth = [1, 2, 3, None] x min_samples_leaf = [1, 2] = 8 configs)
+                            across 4 mini-exams (Cross-Validation) so you don't edit & re-run by hand!
+- Simple one-liner to remember:
+    * Cross-Validation = grade a model across 4 mini-exams instead of 1 lucky split.
+    * GridSearchCV     = automatic `for` loop that tests every config on those 4 mini-exams and returns the winner.
 - Demo 1: Chain `ColumnTransformer` + `LogisticRegression` in ONE `Pipeline` and score with 4-fold CV.
 - Demo 2: Use `GridSearchCV` to test `max_depth` and `min_samples_leaf` automatically inside the Pipeline.
 """
@@ -67,7 +71,10 @@ RANDOM_STATE = 42
 
 def make_preprocessor() -> ColumnTransformer:
     """Route numeric columns through median+scaling and text columns through most_frequent+one-hot."""
-    # Path 1 (for numeric columns): fill blanks with median, then scale to mean=0/std=1.
+    # Path 1 (for numeric columns): each tuple is ("step_name", transformer_object).
+    #   - ("impute", SimpleImputer(...)): fills blank numbers with the training median.
+    #   - ("scale", StandardScaler()):    puts income_k (~50..130) and credit (~540..770) on the
+    #                                     same 0-centered ruler so bigger numbers don't dominate!
     num_pipe = Pipeline([
         ("impute", SimpleImputer(strategy="median")),
         ("scale", StandardScaler()),
@@ -153,6 +160,10 @@ def demo_2_gridsearch_tuning() -> None:
         "model__min_samples_leaf": [1, 2],     # x 2 leaf options = 8 total combos
     }
 
+    # One-liner: Cross-Validation grades a model across 4 mini-exams instead of 1 lucky split.
+    # GridSearchCV is just an automatic `for` loop that tests every setting combo on those
+    # 4 mini-exams and hands you the winner.
+    #
     # WHY DO WE NEED GridSearchCV?
     #   Instead of manually writing nested `for` loops to test max_depth and min_samples_leaf one by one,
     #   GridSearchCV automates the entire experiment and picks the winning combination fairly!
@@ -179,8 +190,8 @@ def demo_2_gridsearch_tuning() -> None:
 
 def main() -> None:
     # Uncomment ONE demo at a time during class so terminal output stays clear:
-    demo_1_columntransformer_and_pipeline()
-    # demo_2_gridsearch_tuning()
+    # demo_1_columntransformer_and_pipeline()
+    demo_2_gridsearch_tuning()
 
 
 if __name__ == "__main__":

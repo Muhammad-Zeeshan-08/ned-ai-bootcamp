@@ -15,5 +15,3 @@ Every basics script follows the Week 2 format: read the top docstring for setup 
 ```bash
 python -m pytest -q week3/day2/08_deliveryiq_starter/tests
 ```
-
-Earlier Day 2 housing chapters are archived in [bonus_practice/day2_housing_archive](../bonus_practice/day2_housing_archive/).
