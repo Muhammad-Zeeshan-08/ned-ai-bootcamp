@@ -27,9 +27,9 @@ WHAT PROBLEM WE ARE SOLVING & WHAT WE ARE TRYING TO ACHIEVE:
     2. Random Forest  = A committee of MANY (e.g. 50) different Decision Trees that vote together.
 
 - Demo 1: Train ONE Decision Tree on 16 loan applicants, print the exact `if / else` rules it
-          learned (`export_text()`), see what `max_depth` controls (how many nested `if`s),
-          and predict a brand-new applicant.
-- Demo 2: Train a Random Forest (50 trees) and compare all 4 classifiers (Dummy, Logistic,
+          learned (`export_text()`), and predict a brand-new applicant.
+- Demo 2: Test different `max_depth` limits (`1`, `2`, `None`) and compare Train F1 vs Validation F1.
+- Demo 3: Train a Random Forest (50 trees) and compare all 4 classifiers (Dummy, Logistic,
           Decision Tree, Random Forest) on the exact same train/validation split.
 """
 
@@ -130,19 +130,6 @@ def demo_1_decision_tree_flowchart() -> None:
     print("Flowchart rules learned automatically by DecisionTree(max_depth=2):")
     raw_rules = export_text(tree, feature_names=FEATURES, class_names=["REJECTED (0)", "APPROVED (1)"])
     print_pretty_tree(raw_rules)
-    print()
-
-    # Compare different max_depth limits (1 question vs 2 questions vs unlimited questions):
-    # Always check BOTH Train F1 and Validation F1!
-    #   - Both low                -> Underfitting (too simple)
-    #   - Train 1.00, Val drops   -> Overfitting  (memorized training rows)
-    print("Comparing max_depth (number of nested if/else levels allowed):")
-    for depth in [1, 2, None]:
-        candidate_tree = DecisionTreeClassifier(max_depth=depth, random_state=RANDOM_STATE)
-        candidate_tree.fit(X_train, y_train)
-        train_f1 = f1_score(y_train, candidate_tree.predict(X_train), zero_division=0)
-        val_f1 = f1_score(y_val, candidate_tree.predict(X_val), zero_division=0)
-        print(f"  max_depth={str(depth):<4} -> Train F1={train_f1:.2f} | Validation F1={val_f1:.2f}")
 
     # Predict for a BRAND-NEW applicant walking into the bank.
     # Approval rule:
@@ -155,9 +142,9 @@ def demo_1_decision_tree_flowchart() -> None:
     print(f"New applicant (income=85k, credit=710) -> P(approved)={tree_approve_prob:.0%} -> DecisionTree says: {decision}")
 
 
-def demo_2_random_forest_and_model_comparison() -> None:
-    """Compare Dummy, LogisticRegression, DecisionTree (1 tree), and RandomForest (50 trees)."""
-    print("=== Demo 2: Random Forest (Committee of 50 Trees) & Fair Comparison ===")
+def demo_2_max_depth_check() -> None:
+    """Compare max_depth = 1, 2, None to see how tree depth affects Train vs Validation F1."""
+    print("=== Demo 2: Comparing max_depth (Number of Nested if/else Levels) ===")
 
     X = APPLICANTS[FEATURES]
     y = APPLICANTS[TARGET]
@@ -165,7 +152,32 @@ def demo_2_random_forest_and_model_comparison() -> None:
         X, y, test_size=TEST_SIZE, random_state=RANDOM_STATE, stratify=y
     )
 
-    # Notice how scikit-learn lets us swap 4 completely different algorithms with the EXACT same
+    # Always check BOTH Train F1 and Validation F1!
+    #   - Both low                -> Underfitting (too simple)
+    #   - Train 1.00, Val drops   -> Overfitting  (memorized training rows)
+    for depth in [1, 2, None]:
+        tree = DecisionTreeClassifier(max_depth=depth, random_state=RANDOM_STATE)
+        tree.fit(X_train, y_train)
+        train_f1 = f1_score(y_train, tree.predict(X_train), zero_division=0)
+        val_f1 = f1_score(y_val, tree.predict(X_val), zero_division=0)
+        print(f"  max_depth={str(depth):<4} -> Train F1={train_f1:.2f} | Validation F1={val_f1:.2f}")
+
+
+def demo_3_random_forest_and_model_comparison() -> None:
+    """Compare Dummy, LogisticRegression, DecisionTree (1 tree), and RandomForest (50 trees)."""
+    print("=== Demo 3: Random Forest (Committee of 50 Trees) & Fair Comparison ===")
+
+    X = APPLICANTS[FEATURES]
+    y = APPLICANTS[TARGET]
+    X_train, X_val, y_train, y_val = train_test_split(
+        X, y, test_size=TEST_SIZE, random_state=RANDOM_STATE, stratify=y
+    )
+
+    # IMPORTANT NOTE:
+    # Because this 16-row table is tiny (only 4 validation rows) and completely clean,
+    # LogisticRegression, DecisionTree, and RandomForest will ALL tie at 1.00 here.
+    # The goal of this demo is NOT to compare which algorithm is "best"; it is to show
+    # that scikit-learn lets you swap 4 completely different models using the EXACT same
     # .fit(X_train, y_train) and .predict(X_val) pattern!
     #   - DummyClassifier:    lazy baseline (always predicts the most common class)
     #   - LogisticRegression: math formula (weights + bias + S-curve)
@@ -178,6 +190,8 @@ def demo_2_random_forest_and_model_comparison() -> None:
         ("RandomForest (50 trees)", RandomForestClassifier(n_estimators=50, random_state=RANDOM_STATE)),
     ]
 
+    print("Note: All 3 real models tie at 1.00 due to our small, clean 16-row dataset.")
+    print("Goal here is to see the shared .fit()/.predict() API, not to crown a winner.\n")
     print(f"{'Model':<28} | {'Train F1':>8} | {'Val F1':>6}")
     print("-" * 50)
     for name, model in models:
@@ -200,7 +214,8 @@ def demo_2_random_forest_and_model_comparison() -> None:
 def main() -> None:
     # Uncomment ONE demo at a time during class so terminal output stays clear:
     demo_1_decision_tree_flowchart()
-    demo_2_random_forest_and_model_comparison()
+    # demo_2_max_depth_check()
+    # demo_3_random_forest_and_model_comparison()
 
 
 if __name__ == "__main__":

@@ -12,10 +12,10 @@ Standalone repository for weekly classroom demos, step-by-step student labs, TA 
   - **Day 1 (Saturday, Classes 1 to 3):** [week2/day1/](./week2/day1/) (`01_numpy` -> `02_pandas` -> `03_data_cleaning` -> `04_eda_and_visualization` + 3 Mini Applications + Labs 1 to 3)
   - **Day 2 (Sunday, Classes 4 & 5):** [week2/day2/](./week2/day2/) (`01_sql_joins` -> `02_etl_pipeline` -> `03_nextwatch_starter` + `CLASS-5-PROJECT-BRIEF.md`)
 
-- **[Week 3 · Machine learning](./week3/README.md)** — [Interactive ML Playground](./playground/ml/index.html) · [Companion notebook](./week3/Module_3_Companion.ipynb) · [Curriculum audit](./week3/MODULE_3_AUDIT.md)
-  - **[Day 1 · Saturday](./week3/day1/README.md)** — Chapters 01–06 cover foundations, regression, decision trees, evaluation and random forests.
-  - **[Day 2 · Sunday](./week3/day2/README.md)** — Chapters 07–12 cover [FeatureLab](./week3/day2/07_feature_engineering/README.md), [ShopperIQ](./week3/day2/08_kmeans/README.md), [Model Tuner](./week3/day2/09_model_tuning/README.md), [Pipeline Studio](./week3/day2/10_pipelines/README.md), [PricePoint](./week3/day2/11_model_inference/README.md) and [Model Inspector](./week3/day2/12_model_inspector/README.md).
-  - **[Module 3 project · ChurnGuard](./week3/day2/13_churnguard_starter/README.md)** — Build and audit a telecom churn prediction app.
+- **[Week 3 · Machine learning](./week3/README.md)** — [Interactive ML Playground](./playground/ml/index.html) · [Lesson map](./playground/ml/README.md)
+  - **[Day 1 · Saturday](./week3/day1/README.md)** — Chapters 01–04 cover foundations, regression, classification, evaluation, trees and forests.
+  - **[Day 2 · Sunday](./week3/day2/README.md)** — Chapters 05–08 cover feature preparation, pipelines, tuning, K-Means, inference and responsible ML.
+  - **[Module 3 project · DeliveryIQ](./week3/day2/08_deliveryiq_starter/README.md)** — Build and audit a delivery warning app.
 
 ## Installing Python 3 (Windows & macOS)
 

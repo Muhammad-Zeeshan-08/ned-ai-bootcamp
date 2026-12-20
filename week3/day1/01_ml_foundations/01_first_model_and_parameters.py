@@ -30,20 +30,16 @@ def demo_1_first_fit() -> None:
     print("=== Demo 1: Your First .fit() (3 Orders -> 2 Learned Parameters) ===")
 
     # What goes in?
-    # - X must be a 2D table (list of rows, 1 column = distance in km). not talking about 2d in terms of Graph
+    # - X must be a 2D table (list of rows, 1 column = distance in km).
     # - y is a 1D list of known answers (actual wait in minutes).
     X = [[1], [3], [5]]
     y = [12, 16, 20]
-    # we basicallty have 3 pt: (1,12),(3,16),(5,20)
-    # here we got this linear reg eq: y = 2x + 10. How & Why 2 & 10? Reason:
-    # Basically there is a FIX formula of w[weight] & b[bias] 
 
-    # .fit(X, y) learns the best weight (w) and bias (b) from the training rows, it basically makes this eq: y = wx+b
+    # .fit(X, y) learns the best weight (w) and bias (b) from the training rows.
     model = LinearRegression()
     model.fit(X, y)
 
     # Trailing underscores (_) mark values learned during .fit():
-    # .coef_[] or .intercept_ is attributes. coef has [indexing] b/c there can be mutliple feature possible then multiple weight can exist
     # - coef_ is short for "coefficients" (one learned weight per feature); [0] grabs the 1st feature's weight.
     # - intercept_ is the learned bias (predicted wait at 0 km).
     #   Formula to calculate bias in linear regression: b = avg(y) - w * avg(x)
@@ -54,7 +50,6 @@ def demo_1_first_fit() -> None:
     # .predict() reuses those fixed parameters on brand-new inputs (still 2D!):
     new_orders = [[0], [4], [6]]
     preds = model.predict(new_orders)
-    # zip dono lists ke items ko ek-ek karke jori (pair) bana kar uthata hai: 0 pr 10min, 4 pr 18, 6 pr 22
     for row, minutes in zip(new_orders, preds):
         # Each row is a 1-item list like [4], so row[0] pulls out the number 4.
         print(f"  Predict {row[0]} km -> {minutes:.1f} minutes")
@@ -88,7 +83,7 @@ def demo_2_noisy_orders() -> None:
 def main() -> None:
     # Uncomment ONE demo at a time during class so terminal output stays clear:
     demo_1_first_fit()
-    demo_2_noisy_orders()
+    # demo_2_noisy_orders()
 
 
 if __name__ == "__main__":

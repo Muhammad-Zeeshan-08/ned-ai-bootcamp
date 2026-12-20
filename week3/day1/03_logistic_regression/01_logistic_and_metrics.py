@@ -68,7 +68,7 @@ def demo_1_logistic_and_thresholds() -> None:
     X_train, X_val, y_train, y_val = train_test_split(
         X, y, test_size=TEST_SIZE, random_state=RANDOM_STATE, stratify=y
     )
-    print(f"Stratified split -> {len(X_train)} train students / {len(X_val)} validation students")
+    print(f"Stratified split -> {y_train} train students - {y_val} validation students")
 
     # Create and fit LogisticRegression on TRAINING rows only.
     # Inside .fit(): learns 2 weights + 1 bias (just like Linear Regression), then passes

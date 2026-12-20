@@ -13,24 +13,12 @@
         <div class="days" aria-label="Course day">
           <a href="#foundations">Day 1</a><a href="#features">Day 2</a>
         </div>
-        <nav aria-label="Chapters">
-          <a href="#foundations">01 · ML foundations</a
-          ><a href="#regression">02 · Linear regression</a
-          ><a href="#logistic">03 · Logistic regression</a
-          ><a href="#trees">04 · Decision trees</a
-          ><a href="#evaluation">05 · Model evaluation</a
-          ><a href="#forest">06 · Random forest</a
-          ><a href="#features">07 · Feature engineering</a
-          ><a href="#clustering">08 · K-Means</a
-          ><a href="#tuning">09 · Model tuning</a
-          ><a href="#pipelines">10 · Pipelines</a
-          ><a href="#inference">11 · Inference</a
-          ><a href="#inspection">12 · Model audit</a>
-        </nav>
+        <nav aria-label="Chapters"></nav>
         <button id="theme" aria-label="Switch theme">◐</button>
       </div>
     </header>
     <main class="wrap">
+      <div class="topics" id="topics"></div>
       <div id="steps"></div>
       <section>
         <article id="story"></article>
@@ -48,18 +36,12 @@
         ><button id="next" class="primary"></button>
       </footer>
     </main>
-    <script src="experiments.js"></script>
-    <script src="logistic.js"></script>
-    <script src="trees.js"></script>
-    <script src="evaluation.js"></script>
-    <script src="forest-data.js"></script>
-    <script src="forest.js"></script>
-    <script src="features.js"></script>
-    <script src="clustering.js"></script>
-    <script src="tuning.js"></script>
-    <script src="pipelines.js"></script>
-    <script src="inference.js"></script>
-    <script src="inspection.js"></script>
+    <script src="examples.js"></script>
     <script src="app.js"></script>
+    <script src="day1.js"></script>
+    <script src="day2.js"></script>
+    <script>
+      startPlayground();
+    </script>
   </body>
 </html>

@@ -123,8 +123,8 @@ def demo_3_leakage_trap() -> None:
 
 def main() -> None:
     # Uncomment ONE demo at a time during class so terminal output stays clear:
-    demo_1_80_20_and_60_20_20_splits()
-    demo_2_baseline_vs_linear()
+    # demo_1_80_20_and_60_20_20_splits()
+    # demo_2_baseline_vs_linear()
     demo_3_leakage_trap()
 
 
