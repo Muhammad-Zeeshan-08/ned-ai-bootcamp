@@ -41,4 +41,4 @@
 | Evaluation & error analysis (baseline vs 2+ models, metrics, misses) | 20% |
 | Streamlit app integration & usability | 15% |
 | Code clarity & documentation (`README.md` + `MODEL_CARD.md`) | 10% |
-| Responsible-use discussion & live demo (fairness, drift, when not to use ML) | 15% |
+| Responsible-use discussion in `MODEL_CARD.md` (fairness, drift, when not to use ML) | 15% |
