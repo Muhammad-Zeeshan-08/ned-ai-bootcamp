@@ -59,8 +59,10 @@ CAT_COLS = ["city"]
 # Task 2 Helper: Safely compute income_per_credit AFTER median imputation inside the pipeline
 def add_income_per_credit(X_num: np.ndarray) -> np.ndarray:
     """Append column 2 = income_k (col 0) / credit (col 1) on imputed numeric array."""
+    # Table_name[row, col] . So below we are saying that pick all rows of just column 0
     income_k = X_num[:, 0]
     credit = X_num[:, 1]
+    # cvt ratio which is 1D into 2D as X_num is also 2D. so -1 means count all rows by yourself and 1 means just 1 column
     ratio = (income_k / credit).reshape(-1, 1)
     return np.hstack([X_num, ratio])
 
@@ -69,6 +71,7 @@ def make_preprocessor() -> ColumnTransformer:
     """Build a reusable ColumnTransformer with leak-free feature engineering."""
     num_pipe = Pipeline([
         ("impute", SimpleImputer(strategy="median")),
+        # here no para pass in add_income_per_credit , its called Passing a Function by Reference (Callback). the out which SimpleImp gave will be pass as para in add_income_per_credit  
         ("ratio", FunctionTransformer(add_income_per_credit)),
         ("scale", StandardScaler()),
     ])
