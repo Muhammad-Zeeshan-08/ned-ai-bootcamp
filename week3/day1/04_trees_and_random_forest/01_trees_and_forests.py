@@ -199,7 +199,7 @@ def demo_2_random_forest_and_model_comparison() -> None:
 
 def main() -> None:
     # Uncomment ONE demo at a time during class so terminal output stays clear:
-    # demo_1_decision_tree_flowchart()
+    demo_1_decision_tree_flowchart()
     demo_2_random_forest_and_model_comparison()
 
 

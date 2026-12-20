@@ -1,0 +1,238 @@
+index.html 1st one, day1 1&3
+
+AI: Rule Based AI & ML [Classical ML & DL -> Image Recog netw & LLM]
+AI: mimic human, ML: to predict, DL: Neural Network concept. to handle complex data[eg cat pic now we cant feed them that if such such pixel val it means cat pic so it solve such issue], GenAI: to generate things, LLM: to predict next token 
+
+		Once you master scikit-learn’s .fit() and .predict() pattern on our core five algorithms, trying others is a one-line swap.
+
+ML:
+analyze the data -> understand the pattern & do analyze, classification -> prediction[decision]. DL stacks many neural layers and powers Generative AI and LLMs.	
+
+GenAI[LLM, Diffusion, GANs] is actually a subset of ML, so ML vs GenAI contrast is wrong.  They usually mean traditional (discriminative/predictive) ML versus generative ML. basically ML give ans from pre-defined option/num,ber while GenAI can give sentence, design, music, etc
+
+Classical ML has three learning styles: Supervised (labeled answers) {Regression (predict a number) & Classification (predict a class)}, Unsupervised (no answer column) {Clustering (discover groups)} and Reinforcement (same as unsup but have reward func which give reward/penalty).
+Supervised : Give both input (x) and output (y) so the model finds the pattern connecting them.
+Unsupervised: Give only inputs (x), and the model finds hidden patterns in the data and generate a structure/grouping based on it.
+Reinforcement: Almost same as Unsup but haveing reward and penalty policy so that it can learn from its mistake and correct itself. an agent taking actions inside an environment over time, where every action changes what happens next. There are no pre-collected datasets of inputs at the start; the model creates its own experience by trying actions (trial and error)[reward or penalty].
+"reward function"—a set of scoring rules inside the code—that automatically calculates and hands out points whenever the AI takes an action.
+
+
+
+General Method of ML:
+Har script mein aapko yahi 5 steps nazar aayenge:
+1. X (Features) aur y (Target) alag karna.
+2. train_test_split se data ko Train aur Validation/Test mein todna.
+3. Model ko .fit(X_train, y_train) se sikhana.
+4. .predict() ya .predict_proba() se jawab nikalna.
+5. Kisi metric (MAE, F1, Precision, Recall) se model ko check karna.
+
+
+we define weight & param in/for LLM
+
+In supervised learning, a label is the output (the answer you want the model to predict), not the input.
+
+ML Formula:
+y cap = wx + b
+x = inp column[feature val], w = weight[Para1], b= bias[Para 2] basically it is a single starting baseline which remain same, y cap = Prediction, y = Target val
+Weight DOES NOT means Output/Result. Weight is importance multiplier. model produces one final output combined from all inputs together.
+A linear model learns one weight per feature plus one bias.
+
+Scikit-learn (often imported as sklearn) is a free, open-source machine learning library for the Python programming language
+Numpy -> SciPy -> Scikit Learn
+
+intercept is our starting pt
+Prediction cant be 100% correct 
+
+How to train, as we received Data?
+Splitting your data into Train[teach/gives the rule], Validation[using diff rule it check which one guess is Closer one], and Test[gives the winning rule a one-time final exam on brand-new data] sets stops you from accidentally "cheating" by tailoring your formula to memorize specific houses instead of learning a general rule.
+When to Use 2 Parts vs. 3 Parts
+• 2-Way Split (Train + Test): Used when you only have one straightforward model and aren't tuning settings or picking between different rules.
+	• Common ratios: 80% Train / 20% Test or 70% Train / 30% Test.
+• 3-Way Split (Train + Validation + Test): Used when you want to compare multiple rules or tune settings without touching your final sealed test set.
+	• Common ratios: 70% Train / 15% Validation / 15% Test or 80% Train / 10% Validation / 10% Test (your screenshot uses a 4-2-2 split, which is 50% / 25% / 25% simply because the practice table only has 8 homes total).
+Training gives Rule or Rules, in Validation u applied those Rules and choose that one whose guess in nearest then u throw the other rules. In testing, we applied that rule on unseen / test dataset
+
+We tries to avoid Overfit, we basically do Generalize
+
+MATHEMATICAL FORMULA = MODEL		have some weight, feature, bias
+
+Data leakage means giving a model information during training that you won’t have when making a real prediction (like peeking at the answer).
+Data Leakage:
+ghalti se wo maloomat (correct answer ya future ki info) model ko training ke waqt dikha dena jo asal real-world prediction ke waqt hamare paas maloom nahi hogi. Yeh wo information hai jo answer ke baad milti hai, lekin model ko pehle hi mil gayi training m liken REAL-CASE m thori na milegi!
+Jab model ko leakage mil jati hai, toh use dimagh lagane ya pattern seekhne ki zaroorat hi nahi rehti—use cheating ka shortcut mil jata hai
+
+How do we know when to stop?
+Thats why split the data so training and testing done in ||. For eg; if we run total 100 epoch, so after 5 or 10 epoch we do validation from the validation dataset part. We also make CHECKPOINTS to maintain history or can come back.B/c if we dont split and dont do validation then if after entire 100% data training we fount it overfitt etc. its cost me alot.
+
+Model after deploy improve krna model training nhi phir wo Fine Tuning hoti h
+
+In ML we dont say Open-Source or Close-Source instead we say: Open-Weight or Close-Weight
+
+Scikit Learn Features ko HAMESHA table/rows ki shakal mein leta hai
+
+• Slope (Steepness / rate of change / Weight / w): How steep the line is—meaning how much the output changes when the input goes up by 1. 
+• Intercept (Bias / baseline / b): Where the line hits the vertical axis when the input is 0—your starting baseline.
+
+Loss / Cost Function (Error Score): A formula that measures how far/wrong the model's guesses are compared to the reality/actual answers (for example, MSE or MAE). Used in Regression 
+Gradient Descent ("Radiant Descendant"){.fit}: The step-by-step trial-and-error recipe the model uses to shrink its error.  (to reach minimum error, find best w & b). har model ka apna .fit() hota hai. Scikit-learn mein sab models ka format ek jaisa rakhne ke liye X_train pass karna zaroori hota hai .fit() m, chahe wo use na kare). Wese Dummy Regressor HAMESHA x-train use nhi krta or actual Linear Reg hmesha x or y ko use krega
+• Learning Rate: How big each step is during Gradient Descent.
+	• Too big: You overshoot the bottom of the valley and bounce around wildly.
+	• Too small: It takes forever to reach the bottom.
+• Epoch: One complete pass/cycle through the entire training dataset while updating the slope and intercept.
+Iteration != Epoch {They are only equal if you feed the entire dataset all at once as one giant batch (called Batch Gradient Descent)}
+• Epoch: 1 full pass through the entire dataset.
+• Iteration: 1 single update of the model's weights (after looking at one batch of data).
+Suppose you have 1,000 rows of data and you split them into batches of 100:
+• 1 Iteration = The model looks at 100 rows and updates its weights once.
+• 1 Epoch = 10 Iterations (because it takes 1,000 ÷ 100 = 10 batches to finish the entire dataset once).
+
+For Error:
+Its must to turn negative errors into positive numbers first—otherwise, a -5 error and a +5 error would cancel each other out to 0, tricking you into thinking your model is perfect.
+thats why both MAE or MSE cvt them into +ve and give mean
+MAE (Mean Absolute Error): Treats all errors equally. It is outlier Resistant [means  one crazy outlier won't ruin your score]
+MSE (Mean Squared Error): Punishes big errors heavily (because of squaring). It is outlier Sensitive [means one huge mistake blows up the score]
+
+• Overfitting: Memorizing the training examples too tightly (like memorizing exact practice test answers) so the model fails on new test data.
+• Underfitting: Using a rule that is too simple to capture the real pattern, so it performs poorly on both training and test data.
+• Hyperparameter: A setting you choose before training starts[YANI JIN VALUES KO HM CHANGE KR SKE] (like the learning rate or number of epochs), rather than something the model learns on its own. 
+
+
+
+assert len(set(train + validation + test)) == 8		assert use to: verify this is True, or stop the program immediately.
+if we want that we got same output/rows so we use: random_state= parameter in train_test_split
+
+train_test_split(table, test_size=, random_state=) is Scikit method
+here random_state does not mean a Random Number generated by the computer—it is a fixed "seed" (starting key) that you handed to the shuffling formula so it repeats the exact same shuffle every time. Eg; Imagine a playlist of 10 songs on Yt:
+• Page 0: [Song 5, Song 1, Song 9, ...]
+• Page 1: [Song 8, Song 3, Song 2, ...]
+• ...
+• Page 42: [Song 3, Song 7, Song 1, ..., Song 9, Song 2] (Notice Song 9 and Song 2 are at the very end!)
+• ...
+• Page 4,294,967,295: [Song 4, Song 10, Song 6, ...]
+"Open Page 42 of that notebook and deal the cards in that exact order."
+
+
+at line63 & 64 of split code of day1
+we split data in Series. means we want this 60,20,20 but cant do in single line of code. We do in 2 steps
+    remaining_df, test_df = train_test_split(STUDENTS, test_size=0.20, random_state=42)
+    train_df, val_df = train_test_split(remaining_df, test_size=0.25, random_state=42)
+train_test_split ko aap jitne tables (arrays/DataFrames) denge, yeh har ek table ke 2 tukde karke wapas karta hai: ek Train hissa aur ek Test (Validation) hissa.
+
+
+Gradient Descent ("Radiant Descendant"){.fit}: The step-by-step trial-and-error recipe the model uses to shrink its error.  (to reach minimum error, find best w & b). har model ka apna .fit() hota hai. Scikit-learn mein sab models ka format ek jaisa rakhne ke liye X_train pass karna zaroori hota hai .fit() m, chahe wo use na kare). Wese Dummy Regressor HAMESHA x-train use nhi krta or actual Linear Reg hmesha x or y ko use krega
+model.fit(X, y): Model is data se seedhi line ki equation y = wx + b khud seekhta hai.ye hm nhi nikalte backend pr w or b ka fix formula hota h jis se ye nikl kr aate h
+
+DummyRegressor
+a dumb give avg, use to compare. if our model beat that avg[minimum score] then we can say our model perform[means it learned something] called DummyRegressor
+Dummy regres mtlb sirf 1 feature marks ke behalf pr predict krega x ignore means hr factor. jb ke linear dono use krega marks + hours tou iska nearest to correct one hgoa, ku ky mumkin h score tou same ho liken hr diff ho 1 ne ziyada time dia ho
+
+
+my_dict = {"name": "Ali"}
+my_dict["age"] = 22  # "age" pehle nahi tha, = lagane se khud add ho gaya!
+similarly for Dataframe/table:
+comparison["dummy_guess"] = base_preds.round(1)
+
+honest_mae = mean_absolute_error(y_val, LinearRegression().fit(Xh_tr, y_tr).predict(Xh_val))
+mtlb phele just model / formula create hua phir us formula ke var/para ye hue: Xh_tr, y_tr jis se hmein 1 line mili
+phir hm ne ye Xh_val put kraya or phir jo pts plot hue unko us line se compare kr ke error findout hua?
+
+
+Linear Reg: gives a single no which can belong to continuous range of values
+vs
+Logistic Reg: It falls under the category of Classification (predicting classes/probabilities)(specifically Binary Classification), even though its name contains the word "regression." While Linear Regression predicts a continuous, unbounded number, Logistic Regression predicts the probability of a class between 0 and 1. We try to remove Outlier [means values outside the range]. To build Logistic Regression, we start with Linear Regression and pass its output through an S-shaped Sigmoid curve. This squashes any extreme values (predictions falling outside the 0 to 1 range) into a valid probability, which is then mapped to a specific class using a threshold (typically/ by-default is 50% or 0.5).
+
+Confusion matrix used in Log Reg ,as MAE or MSE etc used in Lin Reg
+
+stratify:
+inshort, Class Balance maintain rkhna
+total 8 email: 4 spam , 4 not. tou hm chahte h aesa naa ho ke saaari normal wali train m chali jaae etc tou model ye smjhega ke jo aaega wo normal hoga HMESHA mtlb wo Biased ho jaaega. koshish ye honi chahiye ke jitne real-world cases hote h un sb pr mix up train kr waya jaae[mtlb jo ratio original data ka h mtlb 50%]. tou hm ratio maintain rkhne ke liye Stratify use krte h mtlb jb is m data aae tou bhi 50% ratio ke sath ho
+train: 2,2, test: 2,2
+stratify=y hamesha Target (y) par lagaya jata hai, Features (X) par nahi.
+Yeh usool sirf Decision Tree (DT) hi nahi, balkay har Classification model par laagu hota hai
+
+A confusion matrix is a table used in machine learning to evaluate how well a classification model performs by comparing its predicted labels against the actual true labels.
+
+1. Structure of a Binary Confusion Matrix
+
+For a two-class problem (e.g., Positive vs. Negative), the matrix is a \(2 \times 2\) grid containing four outcomes:
+
+			Predicted: Positive	Predicted: Negative
+Actual: Positive	True Positive (TP)	False Negative (FN)
+		(Correctly predicted positive)	Missed positive; Type II error)
+				
+Actual: Negative	False Positive (FP)	True Negative (TN)
+		(False alarm; Type I error)	(Correctly predicted negative)
+
+Decision Tree:
+when we have to take decision on behalf of series of scenario [like flowchart/tree]. Logistic Regression only draws one straight dividing line (higher = more Yes, or lower = more Yes). Eg; server room temperature alert [too cold, normal/safe-zone, too hot]. This is also use for classification
+How and When to split decision in DT?
+Model har step par sab se best feature ko sab se pehle split karta hai. "Best" ka matlab wo feature jo data ko sab se zyada saaf (pure) hisson mein baant de.
+• Gini Impurity (Default in Scikit-Learn - fast hota hai)
+• Entropy & Information Gain (Thora slow, magar zyada detailed)
+Stopping Criteria in DT:
+1. Pure Node: Jab ek dabbe mein 100% ek hi class aa jaye (maslan saari emails spam hon), toh mazeed split ki zaroorat nahi.
+2. Max Depth (max_depth): Aap khud limit laga dete hain ke tree 3 ya 5 levels se zyada neeche na jaye.
+3. Min Samples (min_samples_split): Agar kisi node mein bohot kam data bacha hai (maslan sirf 2 emails), toh wahan split rok dete hain.
+
+Random Forest:
+combo of DT [have +1 DT] thats why Forest
+estimated = no of tree to make
+no of tree created are made on diff data -> Randomness [otherwise useless if all tree train on same data then result will be same]
+Computation Cost is HIGH
+
+
+Transoformer not of DL, a diff for data transform
+only clean data isnt enough, as ML models cant understand text they only want numbers eg; w₃ × Karachi. w3 is no so how KHI can * to w3
+
+1 Hot Encoding: 01 matrix AA wala
+	Khi	Isl
+Khi	1	0
+Isl	0	1
+OneHotEncoder aapke input ki tarteeb (Karachi, Lahore, Islamabad) ko yaad nahi rakhta, balkay woh categories ko Alphabetical Order (A to Z) mein sort kar deta hai
+cities = [["Karachi"], ["Lahore"], ["Islamabad"]]	looking for KHI	, so ans != [1,0,0] instead: [0,1,0] b/c of isl, kh, l alpha order
+
+in almost all models[LR, RF, etc] .fit(x_train, y_train) is used for training/learning & then .predict(x_val)
+for validation/test/new data[x_val, x_test] .transform(x_val) to transform val, apply median
+.fit_transform(x_train) in transforming used for learning[JUST to find median, not a training like as it do in ML model] & transform[via imputer, to fill val of those which are missing] val of those col we provide & sort them automatically
+
+Scaling means to give equal importance to diff col val. for eg; 2 col: age and salary. now both contain int val but one is obviously small and the other one is Large so blindly ML model can think them as no and ignore age in literal sense due to small values.solution:
+1. StandardScaler (Z-score Scaling):
+	• Har column ka average (mean_) 0 aur phailao (scale_ / standard deviation) 1 kar deta hai.
+	Actual data ki values ko mathematically modify (transform) kiya jata hai taake unka naya average 0 aur standard deviation 1 ban jaye.
+2. MinMaxScaler (0 se 1 Scaling):
+	• Sab se choti value ko 0 aur sab se bari value ko 1 bana deta hai; baqi sab values 0.0 aur 1.0 ke beech aa jati hain.
+	• Output (First 3 rows):text
+[[0.   0.  ]   <-- Age 24 (sab se choti = 0), Salary 80k (sab se choti = 0)
+ [0.22 0.22]
+ [0.39 0.39]]
+
+Scaling Kab Zaroori Hai? (Aakhri Prints):
+	• K-Means / KNN: Bohat zaroori (kyunke yeh points ke darmiyan faasla/distance napte hain).
+	• Logistic Regression / Linear Regression: Aksar zaroori (taake weights balance rahein aur model tezi se seekhe).
+	• Decision Trees / Random Forest: Zaroorat nahi (kyunke yeh distance nahi dekhte, sirf if salary > 100,000 jaise thresholds lagate hain).
+
+# ColumnTransformer Just like a Traffic policer which sends table col on 1 of the 2 paths:
+# Pipeline[] is a chain which feeds output of 1st step as inp to 2nd step & so on
+# StandardScaler for the numeric col. as median can be found out for numeric val
+# OneHotEncoder for the text/str col. as hot-encoding used for them
+
+CV stands for Cross-Validation—a method used to test how well your model performs on unseen data by splitting the dataset into multiple folds (parts) and rotating which fold acts as the validation exam.
+Instead of trusting just one random 80/20 split, CV puts your model through multiple "mini-exams" to give a more reliable score.
+
+To prevent Data Leakage [or to get/make Leak-Free]:
+# Due to n_splits=4 in StratifiedKFold, entire dataset / by 4. so 4 packet. now each time 25%[means 1 packet] use for validation other 3 for training. and this done for all combo[total 4]
+cv = StratifiedKFold(n_splits=4, shuffle=True, random_state=42)
+# entire pipeline is in cross_val_score which we prevent it from Data Leakage.
+scores = cross_val_score(pipe, X, y, cv=cv, scoring="f1")
+
+
+DOUBLE UNDERSCORE: __
+Jab bhi Pipeline ke kisi bhi step ke andar kisi cheez ko point out karke modify karna ho, toh beech mein __ lagate hain.
+syntax: step_name__parameter_name		eg; model__max_depth
+
+
+UNSERVISED ML:
+Clustering[K-Mean Algo]:
+
+
+PIR = Private Information Retrieval

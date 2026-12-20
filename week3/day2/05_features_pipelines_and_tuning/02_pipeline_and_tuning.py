@@ -50,13 +50,15 @@ LOANS = pd.DataFrame([
 NUM_COLS = ["income_k", "credit"]
 CAT_COLS = ["city"]
 
-
+# ColumnTransformer Just like a Traffic policer which sends table col on 1 of the 2 paths:
 def make_preprocessor() -> ColumnTransformer:
     """Build a reusable ColumnTransformer for numeric and categorical columns."""
+    # for the numeric col. as median can be found out for numeric val
     num_pipe = Pipeline([
         ("impute", SimpleImputer(strategy="median")),
         ("scale", StandardScaler()),
     ])
+    # for the text/str col. as hot-encoding used for them
     cat_pipe = Pipeline([
         ("impute", SimpleImputer(strategy="most_frequent")),
         ("encode", OneHotEncoder(handle_unknown="ignore")),
@@ -72,16 +74,20 @@ def demo_1_columntransformer_and_pipeline() -> None:
     print("=== Demo 1: Leak-Free ColumnTransformer + Pipeline + 4-Fold CV ===")
     X = LOANS[NUM_COLS + CAT_COLS]
     y = LOANS["approved"]
-
+    # Pipeline[] is a chain which feeds output of 1st step as inp to 2nd step & so on
+    # This one is Master Pipeline
     pipe = Pipeline([
         ("prep", make_preprocessor()),
         ("model", LogisticRegression(max_iter=1000)),
     ])
+    # Due to n_splits=4, entire dataset / by 4. so 4 packet. now each time 25%[means 1 packet] use for validation other 3 for training. and this done for all combo[total 4]
     cv = StratifiedKFold(n_splits=4, shuffle=True, random_state=42)
+    # entire pipeline is in cross_val_score which we prevent it from Data Leakage.
     scores = cross_val_score(pipe, X, y, cv=cv, scoring="f1")
+    # will got values of n-packets[made by n-splits] in a List form
     print("4-fold CV F1 scores:", np.round(scores, 2).tolist(), "| mean:", round(scores.mean(), 2))
 
-
+# Automatic Hyperparameter Tuning: DecTreeClass applied instead of LogReg which will auto pick hyperpara[max_depth aur min_samples_leaf] to see which will give best F1-score
 def demo_2_gridsearch_tuning() -> None:
     """Tune DecisionTreeClassifier hyperparameters inside a Pipeline using GridSearchCV."""
     print("=== Demo 2: GridSearchCV Tuning (`model__max_depth`) ===")
@@ -94,9 +100,13 @@ def demo_2_gridsearch_tuning() -> None:
     ])
     # Double underscore (`step__hyperparameter`) targets the hyperparameter inside `model`.
     param_grid = {
-        "model__max_depth": [1, 2, 3, None],
-        "model__min_samples_leaf": [1, 2],
+        # 4 x 2 => 8 options
+        # syntax: step_name__parameter_name
+        # this just not 2 hyperpara of DecTree, it have 15+ hyperparameters. these 2 are most common and famous
+        "model__max_depth": [1, 2, 3, None], # 4 options
+        "model__min_samples_leaf": [1, 2], # 2 options
     }
+    # 8 x 4[folds] => 32 fits/options in entire pipeline
     cv = StratifiedKFold(n_splits=4, shuffle=True, random_state=42)
     search = GridSearchCV(pipe, param_grid=param_grid, cv=cv, scoring="f1")
     search.fit(X, y)
@@ -110,7 +120,7 @@ def demo_2_gridsearch_tuning() -> None:
 def main() -> None:
     # Uncomment ONE demo at a time during class so terminal output stays clear:
     demo_1_columntransformer_and_pipeline()
-    # demo_2_gridsearch_tuning()
+    demo_2_gridsearch_tuning()
 
 
 if __name__ == "__main__":

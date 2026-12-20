@@ -97,7 +97,7 @@ def demo_2_pydantic_schema_validation() -> None:
 def main() -> None:
     # Uncomment ONE demo at a time during class so terminal output stays clear:
     demo_1_train_save_and_reload()
-    # demo_2_pydantic_schema_validation()
+    demo_2_pydantic_schema_validation()
 
 
 if __name__ == "__main__":

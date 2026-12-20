@@ -40,13 +40,16 @@ def demo_1_impute_and_encode() -> None:
     print("=== Demo 1: SimpleImputer & OneHotEncoder ===")
 
     # 1) SimpleImputer learns the median of each numeric column from training rows.
-    imputer = SimpleImputer(strategy="median")
-    clean_nums = imputer.fit_transform(EMPLOYEES[["age", "salary_pkr"]])
-    print("Learned medians (imputer.statistics_):", imputer.statistics_)
+    # medians = X_train.median() no change in X_train just to calculation [find median of X_train and return val]
+    # X_train = X_train.fillna(medians) do action[by using that median val it fill those missing values of X_train], so it clean X_train
+    imputer = SimpleImputer(strategy="median")# this is just a Blueprint
+    clean_nums = imputer.fit_transform(EMPLOYEES[["age", "salary_pkr"]]) # actual action done here
+    print("Learned medians (imputer.statistics_):", imputer.statistics_) # shows the memory of imputer what it learn[median]
     print("First 4 rows after imputing:\n", np.round(clean_nums[:4], 0))
 
     # 2) OneHotEncoder turns each category into its own 0/1 column.
-    # handle_unknown="ignore" prevents crashing if a brand-new city (e.g. "Quetta") arrives later!
+    # sparse_output=False make output readable numpy table
+    # handle_unknown="ignore" is a Safety Lock which prevents crashing if a brand-new city (e.g. "Quetta") arrives later!
     encoder = OneHotEncoder(sparse_output=False, handle_unknown="ignore")
     encoded = encoder.fit_transform(EMPLOYEES[["city"]])
     print("\nLearned categories (encoder.categories_):", encoder.categories_[0].tolist())
@@ -61,8 +64,8 @@ def demo_2_scaling_and_model_families() -> None:
     print("=== Demo 2: StandardScaler vs MinMaxScaler ===")
     clean = SimpleImputer(strategy="median").fit_transform(EMPLOYEES[["age", "salary_pkr"]])
 
-    std_scaler = StandardScaler().fit(clean)
-    mm_scaler = MinMaxScaler().fit(clean)
+    std_scaler = StandardScaler().fit(clean) # transform actual val in such a way that avg mean b/c 0 & std b/c 1
+    mm_scaler = MinMaxScaler().fit(clean) # make smallest val as 0 & biggest val as 1. other values lies in the range
 
     print("StandardScaler mean_:", np.round(std_scaler.mean_, 1), "| scale_:", np.round(std_scaler.scale_, 1))
     print("First 3 rows (StandardScaler):\n", np.round(std_scaler.transform(clean)[:3], 2))

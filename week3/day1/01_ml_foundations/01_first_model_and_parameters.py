@@ -38,7 +38,7 @@ def demo_1_first_fit() -> None:
     # here we got this linear reg eq: y = 2x + 10. How & Why 2 & 10? Reason:
     # Basically there is a FIX formula of w[weight] & b[bias] 
 
-    # .fit(X, y) learns the best weight (w) and bias (b) from the training rows.
+    # .fit(X, y) learns the best weight (w) and bias (b) from the training rows, it basically makes this eq: y = wx+b
     model = LinearRegression()
     model.fit(X, y)
 
@@ -87,7 +87,7 @@ def demo_2_noisy_orders() -> None:
 
 def main() -> None:
     # Uncomment ONE demo at a time during class so terminal output stays clear:
-    # demo_1_first_fit()
+    demo_1_first_fit()
     demo_2_noisy_orders()
 
 
