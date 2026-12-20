@@ -76,6 +76,11 @@ def main() -> None:
     pipe.fit(X_train, y_train)
 
     # Step 1c: Save the ENTIRE fitted Pipeline (both scaler AND model!) to disk in one file.
+    # Note on "freezing" weights:
+    #   - In scikit-learn (.joblib): saving stores a read-only snapshot for predictions.
+    #     To update the model with new data later, you retrain and save a new version (e.g. v2).
+    #   - In Deep Learning (Module 4+, PyTorch): you can freeze early layers with a boolean flag
+    #     (`requires_grad = False`) and retrain only the last layers on your new dataset.
     ARTIFACT_PATH.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(pipe, ARTIFACT_PATH)
     print(f"Saved fitted Pipeline (scaler + model) -> {ARTIFACT_PATH}\n")
