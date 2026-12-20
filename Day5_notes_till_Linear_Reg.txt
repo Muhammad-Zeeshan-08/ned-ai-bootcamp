@@ -191,6 +191,8 @@ Isl	0	1
 OneHotEncoder aapke input ki tarteeb (Karachi, Lahore, Islamabad) ko yaad nahi rakhta, balkay woh categories ko Alphabetical Order (A to Z) mein sort kar deta hai
 cities = [["Karachi"], ["Lahore"], ["Islamabad"]]	looking for KHI	, so ans != [1,0,0] instead: [0,1,0] b/c of isl, kh, l alpha order
 
+SimpleImputer is a class in scikit-learn (sklearn.impute.SimpleImputer) that fills in missing values (NaN) in your dataset using a simple statistical rule. When you set strategy="median", it replaces every missing value in a numeric column with the middle value (median) of that column. It returns NumPy array (table) having no Column[only index number]
+
 in almost all models[LR, RF, etc] .fit(x_train, y_train) is used for training/learning & then .predict(x_val)
 for validation/test/new data[x_val, x_test] .transform(x_val) to transform val, apply median
 .fit_transform(x_train) in transforming used for learning[JUST to find median, not a training like as it do in ML model] & transform[via imputer, to fill val of those which are missing] val of those col we provide & sort them automatically
@@ -236,3 +238,60 @@ Clustering[K-Mean Algo]:
 
 
 PIR = Private Information Retrieval
+
+
+
+
+
+INSTRUCTIONS:
+Har baar --theirs karne ki zaroorat nahi hai—sab se best aur clean tareeqa yeh hai ke main branch ko hamesha Sir ke original code ke liye clean rakhein, aur apna saara experiment/notes ka kaam ek alag branch (jaise my-work) par karein.
+Is se kabhi conflict hi nahi aayega, aur Sir ki har update bina kisi tension ke 2 commands mein aa jayegi.
+
+Golden Workflow: Kabhi Conflict Nahi Aayega
+
+
+1. main Branch = Sir Ki Clean Copy (Sirf Sync Karne Ke Liye)
+
+main branch par khud se files edit na karein. Jab bhi Sir GitHub update karein, main par ja kar seedha pull kar lein:
+powershell
+git checkout main
+git pull upstream main
+git push origin main
+Use code with caution.
+(Kyunki main bilkul clean hogi, zero conflict aayega!)
+
+2. my-work Branch = Aapki Apni Lab / Practice Branch
+
+Class mein jab aap comments likhein, experiments karein, ya labs solve karein, to apni branch par reh kar kaam karein:
+powershell
+git checkout -b my-work      # Pehli baar branch banane ke liye
+# (Agli baar sirf: git checkout my-work)
+Use code with caution.
+Apne changes save aur GitHub par push karne ke liye:
+powershell
+git add .
+git commit -m "My Week 3 Day 2 notes and practice"
+git push -u origin my-work
+Use code with caution.
+
+3. Jab Sir Nayi Update Dein, To Apni Branch Mein Kaise Layein?
+
+1. Pehle main ko update karein (Step 1 wale 3 commands).
+2. Phir apni branch (my-work) par wapas aa kar Sir ki updates merge karein:powershell
+git checkout my-work
+git merge main
+Use code with caution.
+
+	• Agar conflict na aaye: Done! Sir ka naya code + aapka purana code dono ek saath aa gaye.
+	• Agar kisi ek file mein conflict aa jaye:
+		• Sirf us ek file par agar Sir ka naya code chahiye: git checkout --theirs path/to/file.py
+		• Agar apna code rakhna hai: git checkout --ours path/to/file.py
+		• Ya VS Code mein dono ko mila lein, phir git add . aur git commit -m "Merged latest updates".
+
+Summary Table (Yaad Rakhne Ke Liye)
+
+
+Kaam	Kaunsi Branch?	Commands
+Sir ki updates leni hain	main	git checkout main → git pull upstream main → git push origin main
+Apne notes / code likhna hai	my-work	git checkout my-work → edit files → git add . → git commit -m "..." → git push
+Sir ka naya code apni branch mein lana hai	my-work	git checkout my-work → git merge main
