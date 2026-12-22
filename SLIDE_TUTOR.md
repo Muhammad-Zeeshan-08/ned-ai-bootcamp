@@ -2,6 +2,22 @@
 
 Open the [published slides](https://zafarali110.github.io/ned-ai-bootcamp-slides/), choose a class and press **Q** to ask a question. You can ask about a different topic from the slide on screen. Use **New chat** when you want to clear the conversation.
 
+## Walk through a project
+
+In chat, choose **Project** to start the walkthrough for the module on screen.
+
+| Module | Where to start | A follow-up to try |
+| --- | --- | --- |
+| 1 | [Ticket Tracker](week1/day2/08_class5_starter_repo/README.md) | What should happen if the ticket ID does not exist? |
+| 2 | [NextWatch](week2/day2/03_nextwatch_starter/README.md) | I finished cleaning the data. Which file comes next? |
+| 3 | [Assignment](week3/ASSIGNMENT.md) and [DeliveryIQ](week3/day2/08_deliveryiq_starter/README.md) | How should I compare two models fairly? |
+
+Choose **Mini-projects** for a smaller exercise. Pick a name, edit the suggested question if needed and press **Ask**. You can choose an exercise from a different week.
+
+For example, open [Smart Phone Finder](week2/day1/02_pandas/03_mini_phone_finder.py#L48-L67). Ask “Why does the price hide the effect of RAM?” Then try “Walk me through line 48 using prices of 50, 100 and 150.” Predict the scaled value for 100 before checking the result.
+
+Use the file links under the answer to check the code. Tell the tutor which step you tried and what happened. It cannot see files or test results on your computer.
+
 ## Try a question alongside a Python file
 
 1. Open [splits, baselines and leakage](week3/day1/01_ml_foundations/02_splits_baselines_and_leakage.py). A restaurant estimates cooking time when you order. The actual cooking time becomes known only after the food is ready.
