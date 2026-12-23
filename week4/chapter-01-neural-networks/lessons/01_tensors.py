@@ -13,7 +13,8 @@ WHAT WE ARE TRYING TO DO HERE:
 - PyTorch needs a flexible way to store numbers arranged like this. That
   structure is called a tensor.
 - We will start with familiar marks data, understand dimensions and shape,
-  and only then connect the idea to images and neural networks.
+  compare tensors with NumPy arrays and Pandas DataFrames, and then connect
+  tensors to images and neural networks.
 
 WHY THIS MATTERS:
 - A tensor is PyTorch's main data structure for storing and calculating with
@@ -116,9 +117,10 @@ def demo_2_tensor_vs_numpy_vs_pandas() -> None:
     # Install these libraries in your Python environment if they are missing:
     #   pip install numpy pandas torch
     #
-    # Import NumPy and Pandas here so students can first run the tensor demos
-    # without needing to understand these libraries.
+    # NumPy provides the array structure used for general numerical work.
     import numpy as np
+
+    # Pandas provides DataFrame tables with labelled rows and columns.
     import pandas as pd
 
     data = [
