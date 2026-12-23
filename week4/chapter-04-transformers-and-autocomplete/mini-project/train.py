@@ -1,0 +1,149 @@
+"""
+Week 4, Chapter 4 Mini-project: Train a Tiny Next-Character Model
+=================================================================
+Run from the repository root:
+  python week4/chapter-04-transformers-and-autocomplete/mini-project/train.py
+
+The first eight teaching sentences train the model. The remaining sentences
+are held out for validation. This is a tiny demonstration of next-token
+training, not a benchmark or a production language model.
+"""
+from pathlib import Path
+import json
+import random
+
+import matplotlib.pyplot as plt
+import torch
+from torch.utils.data import DataLoader, TensorDataset
+
+from model import BLOCK_SIZE, CHARS, CORPUS, TinyCharModel, make_context_pairs
+
+
+HERE = Path(__file__).resolve().parent
+ARTIFACTS = HERE / "artifacts"
+
+
+def evaluate(model, loader, device):
+    """Calculate average next-character loss without updating weights."""
+    model.eval()
+    total_loss = 0.0
+    total_tokens = 0
+    with torch.no_grad():
+        for contexts, targets in loader:
+            contexts = contexts.to(device)
+            targets = targets.to(device)
+            scores = model(contexts)
+            loss = torch.nn.functional.cross_entropy(scores, targets)
+            total_loss += loss.item() * targets.size(0)
+            total_tokens += targets.size(0)
+    return total_loss / total_tokens
+
+
+def main():
+    """Train on the first sentences and choose the best validation checkpoint."""
+    random.seed(42)
+    torch.manual_seed(42)
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print("device:", device)
+
+    training_sentences = CORPUS[:8]
+    validation_sentences = CORPUS[8:]
+    train_contexts, train_targets = make_context_pairs(training_sentences)
+    validation_contexts, validation_targets = make_context_pairs(validation_sentences)
+
+    train_data = TensorDataset(train_contexts, train_targets)
+    validation_data = TensorDataset(validation_contexts, validation_targets)
+    train_loader = DataLoader(train_data, batch_size=32, shuffle=True)
+    validation_loader = DataLoader(validation_data, batch_size=64)
+
+    model = TinyCharModel(vocabulary_size=len(CHARS)).to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=0.01, weight_decay=0.0001)
+    training_losses = []
+    validation_losses = []
+    best_validation_loss = float("inf")
+    best_state = None
+    patience = 4
+    epochs_without_improvement = 0
+
+    for epoch in range(40):
+        model.train()
+        total_loss = 0.0
+        total_tokens = 0
+        for contexts, targets in train_loader:
+            contexts = contexts.to(device)
+            targets = targets.to(device)
+            optimizer.zero_grad()
+            scores = model(contexts)
+            loss = torch.nn.functional.cross_entropy(scores, targets)
+            loss.backward()
+            optimizer.step()
+            total_loss += loss.item() * targets.size(0)
+            total_tokens += targets.size(0)
+
+        train_loss = total_loss / total_tokens
+        validation_loss = evaluate(model, validation_loader, device)
+        training_losses.append(train_loss)
+        validation_losses.append(validation_loss)
+        print(
+            f"epoch {epoch + 1}: train_loss={train_loss:.4f}, "
+            f"validation_loss={validation_loss:.4f}"
+        )
+
+        if validation_loss < best_validation_loss:
+            best_validation_loss = validation_loss
+            best_state = {
+                name: value.detach().cpu().clone()
+                for name, value in model.state_dict().items()
+            }
+            epochs_without_improvement = 0
+        else:
+            epochs_without_improvement += 1
+
+        if epochs_without_improvement >= patience:
+            print("Early stopping: validation loss did not improve.")
+            break
+
+    checkpoint_path = ARTIFACTS / "tiny_char_model.pt"
+    torch.save(
+        {
+            "state_dict": best_state,
+            "chars": CHARS,
+            "block_size": BLOCK_SIZE,
+            "embedding_size": 24,
+            "hidden_size": 48,
+            "best_validation_loss": best_validation_loss,
+            "training_sentences": len(training_sentences),
+            "validation_sentences": len(validation_sentences),
+        },
+        checkpoint_path,
+    )
+
+    plt.figure(figsize=(7, 4))
+    plt.plot(training_losses, label="Training loss")
+    plt.plot(validation_losses, label="Validation loss")
+    plt.xlabel("Epoch")
+    plt.ylabel("Next-character cross-entropy")
+    plt.title("Tiny autocomplete learning curve")
+    plt.legend()
+    plt.tight_layout()
+    curve_path = ARTIFACTS / "learning_curve.png"
+    plt.savefig(curve_path)
+    plt.close()
+
+    configuration = {
+        "seed": 42,
+        "device": str(device),
+        "training_sentences": len(training_sentences),
+        "validation_sentences": len(validation_sentences),
+        "best_validation_loss": best_validation_loss,
+    }
+    (ARTIFACTS / "run_config.json").write_text(
+        json.dumps(configuration, indent=2), encoding="utf-8"
+    )
+    print("Saved checkpoint:", checkpoint_path)
+    print("Saved learning curve:", curve_path)
+
+
+if __name__ == "__main__":
+    main()

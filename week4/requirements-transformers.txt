@@ -1,0 +1,3 @@
+# Install after week4/requirements.txt for the optional pretrained GPT-2 demo.
+transformers>=4.44,<5
+safetensors>=0.4

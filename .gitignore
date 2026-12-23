@@ -10,3 +10,8 @@ outputs/
 artifacts/
 *.joblib
 .DS_Store
+
+# Week 4 downloaded datasets and model checkpoints
+/week4/**/data/
+/week4/**/artifacts/
+*.pt

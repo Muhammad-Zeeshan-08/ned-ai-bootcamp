@@ -1,0 +1,230 @@
+"""
+Week 4, Chapter 2 Mini-project: Controlled MNIST Experiments
+============================================================
+Run from the repository root:
+  python week4/chapter-02-training-and-generalization/mini-project/experiment.py
+
+All experiments use the same training and validation rows. Each comparison
+changes one setting from the baseline so students can interpret the result.
+The reserved MNIST test set is not used to choose a configuration.
+"""
+from pathlib import Path
+import csv
+import random
+
+import matplotlib.pyplot as plt
+import torch
+from torch import nn
+from torch.utils.data import DataLoader, Subset, random_split
+from torchvision import datasets, transforms
+
+HERE = Path(__file__).resolve().parent
+ARTIFACTS = HERE / "artifacts"
+
+
+class ExperimentMLP(nn.Module):
+    """A small classifier with optional dropout between hidden layers."""
+
+    def __init__(self, dropout_rate: float):
+        super().__init__()
+        self.flatten = nn.Flatten()
+        self.layers = nn.Sequential(
+            nn.Linear(784, 128),
+            nn.ReLU(),
+            nn.Dropout(dropout_rate),
+            nn.Linear(128, 10),
+        )
+
+    def forward(self, images):
+        """Return ten class scores for each image."""
+        return self.layers(self.flatten(images))
+
+
+def evaluate(model, loader, loss_function, device):
+    """Measure loss and accuracy without changing the model."""
+    model.eval()
+    loss_total = 0.0
+    correct = 0
+    row_count = 0
+    with torch.no_grad():
+        for images, labels in loader:
+            images = images.to(device)
+            labels = labels.to(device)
+            scores = model(images)
+            loss = loss_function(scores, labels)
+            loss_total += loss.item() * labels.size(0)
+            correct += (scores.argmax(1) == labels).sum().item()
+            row_count += labels.size(0)
+    return loss_total / row_count, correct / row_count
+
+
+def train_one_configuration(name, dropout_rate, weight_decay,
+                            train_loader, validation_loader, device):
+    """Train one configuration and keep its best validation checkpoint."""
+    torch.manual_seed(42)
+    model = ExperimentMLP(dropout_rate).to(device)
+    loss_function = nn.CrossEntropyLoss()
+    optimizer = torch.optim.AdamW(
+        model.parameters(), lr=0.001, weight_decay=weight_decay
+    )
+    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
+        optimizer, mode="min", factor=0.5, patience=1
+    )
+    training_history = []
+    validation_history = []
+    best_accuracy = 0.0
+    best_state = None
+    patience_count = 0
+
+    for epoch in range(4):
+        model.train()
+        total_loss = 0.0
+        total_rows = 0
+        for images, labels in train_loader:
+            images = images.to(device)
+            labels = labels.to(device)
+            optimizer.zero_grad()
+            scores = model(images)
+            loss = loss_function(scores, labels)
+            loss.backward()
+            optimizer.step()
+            total_loss += loss.item() * labels.size(0)
+            total_rows += labels.size(0)
+
+        train_loss = total_loss / total_rows
+        validation_loss, validation_accuracy = evaluate(
+            model, validation_loader, loss_function, device
+        )
+        scheduler.step(validation_loss)
+        training_history.append(train_loss)
+        validation_history.append(validation_loss)
+        print(
+            f"{name} epoch {epoch + 1}: train={train_loss:.4f}, "
+            f"validation={validation_loss:.4f}, "
+            f"validation_accuracy={validation_accuracy:.2%}"
+        )
+
+        if validation_accuracy > best_accuracy:
+            best_accuracy = validation_accuracy
+            best_state = {
+                key: value.detach().cpu().clone()
+                for key, value in model.state_dict().items()
+            }
+            patience_count = 0
+        else:
+            patience_count += 1
+
+        if patience_count >= 2:
+            print(name, "early stopping")
+            break
+
+    return {
+        "name": name,
+        "dropout": dropout_rate,
+        "weight_decay": weight_decay,
+        "best_validation_accuracy": best_accuracy,
+        "training_history": training_history,
+        "validation_history": validation_history,
+        "best_state": best_state,
+    }
+
+
+def main() -> None:
+    """Run a baseline and two controlled regularization experiments."""
+    random.seed(42)
+    torch.manual_seed(42)
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print("device:", device)
+
+    dataset = datasets.MNIST(
+        HERE / "data", train=True, download=True, transform=transforms.ToTensor()
+    )
+    # Use the same small subset and split for every configuration.
+    small_dataset = Subset(dataset, range(12_000))
+    train_data, validation_data = random_split(
+        small_dataset, [10_000, 2_000],
+        generator=torch.Generator().manual_seed(42)
+    )
+    train_loader = DataLoader(train_data, batch_size=128, shuffle=True)
+    validation_loader = DataLoader(validation_data, batch_size=256)
+
+    # Compute the majority-class baseline from training labels only.
+    training_labels = torch.tensor(
+        [int(dataset.targets[index]) for index in train_data.indices]
+    )
+    validation_labels = torch.tensor(
+        [int(dataset.targets[index]) for index in validation_data.indices]
+    )
+    majority_label = int(torch.bincount(training_labels).argmax())
+    majority_baseline_accuracy = (
+        validation_labels == majority_label
+    ).float().mean().item()
+    print(f"Validation majority baseline: {majority_baseline_accuracy:.2%}")
+
+    configurations = [
+        ("baseline", 0.0, 0.0),
+        ("dropout_only", 0.2, 0.0),
+        ("weight_decay_only", 0.0, 0.0001),
+    ]
+    results = []
+    for name, dropout_rate, weight_decay in configurations:
+        result = train_one_configuration(
+            name, dropout_rate, weight_decay,
+            train_loader, validation_loader, device
+        )
+        results.append(result)
+
+    table_path = ARTIFACTS / "experiment_results.csv"
+    with table_path.open("w", newline="", encoding="utf-8") as csv_file:
+        writer = csv.DictWriter(
+            csv_file,
+            fieldnames=["name", "dropout", "weight_decay", "best_validation_accuracy", "majority_baseline_accuracy"]
+        )
+        writer.writeheader()
+        for result in results:
+            writer.writerow({
+                "name": result["name"],
+                "dropout": result["dropout"],
+                "weight_decay": result["weight_decay"],
+                "best_validation_accuracy": result["best_validation_accuracy"],
+                "majority_baseline_accuracy": majority_baseline_accuracy,
+            })
+
+    figure, axes = plt.subplots(1, 3, figsize=(12, 4))
+    for axis, result in zip(axes, results):
+        axis.plot(result["training_history"], label="Training")
+        axis.plot(result["validation_history"], label="Validation")
+        axis.set_title(result["name"])
+        axis.set_xlabel("Epoch")
+        axis.set_ylabel("Loss")
+        axis.legend()
+    figure.tight_layout()
+    figure.savefig(ARTIFACTS / "experiment_curves.png")
+    plt.close(figure)
+
+    # Choose a configuration by validation accuracy, not by test results.
+    best_result = max(results, key=lambda item: item["best_validation_accuracy"])
+    torch.save(
+        {
+            "state_dict": best_result["best_state"],
+            "configuration": {
+                "name": best_result["name"],
+                "dropout": best_result["dropout"],
+                "weight_decay": best_result["weight_decay"],
+            },
+        },
+        ARTIFACTS / "best_experiment.pt",
+    )
+    for result in results:
+        print(
+            result["name"],
+            f"best validation accuracy={result['best_validation_accuracy']:.2%}"
+        )
+    print("Selected checkpoint:", best_result["name"])
+    print("Saved results:", table_path)
+    print("Saved curves:", ARTIFACTS / "experiment_curves.png")
+
+
+if __name__ == "__main__":
+    main()
