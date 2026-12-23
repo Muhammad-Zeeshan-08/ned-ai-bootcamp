@@ -22,6 +22,10 @@ WHY THIS MATTERS:
 - The dtype tells PyTorch what kind of numbers are stored (whole numbers or
   decimal-capable numbers, for example).
 - The device tells PyTorch where the tensor is stored: CPU or GPU.
+- NumPy is excellent for general numerical computing; Pandas is excellent
+  for labelled tables and data preparation. PyTorch tensors are useful here
+  because they work with neural-network layers, GPU execution and autograd
+  (automatic gradient calculation used during training).
 
 A simple way to think about dimensions:
   scalar: one value                         85
@@ -103,9 +107,110 @@ def demo_1_from_one_number_to_a_table() -> None:
     print("Student 2's Programming mark:", marks[1, 2])
 
 
-def demo_2_a_collection_of_tables() -> None:
+
+def demo_2_tensor_vs_numpy_vs_pandas() -> None:
+    """Compare three familiar ways to represent the same student marks."""
+    print("\n=== Demo 2: Tensor vs NumPy Array vs Pandas DataFrame ===")
+
+    # We will represent exactly the same student marks in three libraries.
+    # Install these libraries in your Python environment if they are missing:
+    #   pip install numpy pandas torch
+    #
+    # Import NumPy and Pandas here so students can first run the tensor demos
+    # without needing to understand these libraries.
+    import numpy as np
+    import pandas as pd
+
+    data = [
+        [85, 90, 78, 92],  # Student 1: Math, Physics, Programming, English
+        [70, 88, 80, 75],  # Student 2: Math, Physics, Programming, English
+        [95, 91, 89, 96]   # Student 3: Math, Physics, Programming, English
+    ]
+
+    # NumPy array: a general-purpose structure for numerical computing.
+    # It can store one-dimensional, two-dimensional and higher-dimensional data.
+    numpy_marks = np.array(data)
+
+    # Pandas DataFrame: a table designed for working with datasets.
+    # It gives columns meaningful names, which makes tabular data easier to read.
+    pandas_marks = pd.DataFrame(
+        data,
+        columns=["Math", "Physics", "Programming", "English"]
+    )
+
+    # PyTorch tensor: a multi-dimensional numerical structure designed to work
+    # naturally with neural networks, supported GPUs and automatic gradients.
+    torch_marks = torch.tensor(data)
+
+    print("\nNumPy array:")
+    print(numpy_marks)
+    print("Shape:", numpy_marks.shape, "| Dimensions:", numpy_marks.ndim)
+
+    print("\nPandas DataFrame:")
+    print(pandas_marks)
+    print("Shape:", pandas_marks.shape)
+    print("Column names:", list(pandas_marks.columns))
+
+    print("\nPyTorch tensor:")
+    print(torch_marks)
+    print("Shape:", torch_marks.shape, "| Dimensions:", torch_marks.ndim)
+    print("Data type:", torch_marks.dtype)
+    print("Device:", torch_marks.device)
+
+    # NumPy: axis=1 means calculate across each row (each student's subjects).
+    print("\nNumPy - average mark for each student:")
+    print(numpy_marks.mean(axis=1))
+
+    # Pandas: select a subject by its column name.
+    print("\nPandas - Programming marks for all students:")
+    print(pandas_marks["Programming"])
+
+    # PyTorch: dim=1 means calculate across each row.
+    # .float() converts whole-number marks to decimal-capable values first.
+    print("\nPyTorch - average mark for each student:")
+    print(torch_marks.float().mean(dim=1))
+
+    # WHY USE A TENSOR FOR DEEP LEARNING?
+    # Neural networks learn by adjusting internal numbers called parameters.
+    # PyTorch can track how calculations depend on those parameters and
+    # calculate gradients (how each parameter affected the error).
+    # NumPy and Pandas do not provide this PyTorch autograd workflow.
+    #
+    # This tiny example is not a complete neural network. It only demonstrates
+    # that PyTorch can track a calculation and calculate its gradient.
+    predicted_mark = torch.tensor(80.0, requires_grad=True)
+    target_mark = torch.tensor(90.0)
+    error = (predicted_mark - target_mark) ** 2
+    error.backward()
+
+    print("\nPyTorch automatic differentiation example:")
+    print("Prediction:", predicted_mark.item())
+    print("Target:", target_mark.item())
+    print("Error:", error.item())
+    print("Gradient:", predicted_mark.grad.item())
+
+    # During neural-network training, PyTorch calculates gradients for model
+    # parameters, and an optimizer uses those gradients to update parameters.
+
+    # A simple rule of thumb:
+    #   Pandas  -> organise, inspect, clean and analyse tabular datasets.
+    #   NumPy   -> perform general-purpose numerical calculations.
+    #   PyTorch -> represent data and train neural networks using tensors.
+    #
+    # These tools work together; we do not have to choose only one.
+    # For example, a DataFrame can be converted to NumPy and then to a tensor.
+    tensor_from_dataframe = torch.tensor(
+        pandas_marks.to_numpy(),
+        dtype=torch.float32
+    )
+    print("\nTensor converted from the Pandas table:")
+    print(tensor_from_dataframe)
+    print("Converted tensor dtype:", tensor_from_dataframe.dtype)
+
+
+def demo_3_a_collection_of_tables() -> None:
     """Understand a 3D tensor by storing more than one marks table."""
-    print("\n=== Demo 2: A collection of marks tables ===")
+    print("\n=== Demo 3: A collection of marks tables ===")
 
     # Imagine the teacher records marks in two exams:
     #   Exam 1 has a table of marks for 3 students and 4 subjects.
@@ -146,9 +251,9 @@ def demo_2_a_collection_of_tables() -> None:
     print("Exam 2, Student 3, English mark:", exam_marks[1, 2, 3])
 
 
-def demo_3_image_shape() -> None:
+def demo_4_image_shape() -> None:
     """Connect the familiar tensor idea to the shape of an image."""
-    print("\n=== Demo 3: How does an image become a tensor? ===")
+    print("\n=== Demo 4: How does an image become a tensor? ===")
 
     # An image is also just numbers arranged in a tensor.
     # A tiny grayscale image can be thought of as a table of pixel brightness:
@@ -182,9 +287,9 @@ def demo_3_image_shape() -> None:
     print("Batch shape [images, channels, height, width]:", image_batch.shape)
 
 
-def demo_4_dtype_and_pixel_values() -> None:
+def demo_5_dtype_and_pixel_values() -> None:
     """Explain integer values, floating-point values and simple scaling."""
-    print("\n=== Demo 4: What is a tensor's data type? ===")
+    print("\n=== Demo 5: What is a tensor's data type? ===")
 
     # These are example pixel brightness values from a grayscale image.
     # Whole-number pixel data is often stored as integers from 0 to 255.
@@ -212,9 +317,9 @@ def demo_4_dtype_and_pixel_values() -> None:
     print("Shape after scaling:", pixels_scaled.shape)
 
 
-def demo_5_cpu_and_cuda_devices() -> None:
+def demo_6_cpu_and_cuda_devices() -> None:
     """Check for a supported NVIDIA GPU and move a tensor safely."""
-    print("\n=== Demo 5: Where does a tensor live? CPU or GPU ===")
+    print("\n=== Demo 6: Where does a tensor live? CPU or GPU ===")
 
     # The CPU is the general-purpose processor in your computer.
     # A GPU can perform many similar calculations in parallel, which is
@@ -251,15 +356,17 @@ def main() -> None:
     # Uncomment ONE demo at a time during class.
     # Recommended teaching order:
     #   Demo 1: scalar, vector, matrix, shape and indexing
-    #   Demo 2: a 3D tensor (a collection of tables)
-    #   Demo 3: image channels and batches
-    #   Demo 4: data types and pixel scaling
-    #   Demo 5: CPU, GPU and CUDA
+    #   Demo 2: compare Tensor, NumPy Array and Pandas DataFrame
+    #   Demo 3: a 3D tensor (a collection of tables)
+    #   Demo 4: image channels and batches
+    #   Demo 5: data types and pixel scaling
+    #   Demo 6: CPU, GPU and CUDA
     demo_1_from_one_number_to_a_table()
-    # demo_2_a_collection_of_tables()
-    # demo_3_image_shape()
-    # demo_4_dtype_and_pixel_values()
-    # demo_5_cpu_and_cuda_devices()
+    # demo_2_tensor_vs_numpy_vs_pandas()
+    # demo_3_a_collection_of_tables()
+    # demo_4_image_shape()
+    # demo_5_dtype_and_pixel_values()
+    # demo_6_cpu_and_cuda_devices()
 
 
 if __name__ == "__main__":
