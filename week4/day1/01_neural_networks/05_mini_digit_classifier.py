@@ -19,12 +19,13 @@ Run from the repository root (with week4/.venv active):
 from pathlib import Path
 import json
 import random
+import zipfile
 
 import matplotlib.pyplot as plt
+import numpy as np
 import torch
 from torch import nn
-from torch.utils.data import DataLoader, random_split
-from torchvision import datasets, transforms
+from torch.utils.data import DataLoader, TensorDataset, random_split
 
 
 HERE = Path(__file__).resolve().parent
@@ -91,17 +92,25 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("Training device:", device)
 
-    # ToTensor converts each 28 x 28 pixel image into a float tensor in 0..1.
-    transform = transforms.ToTensor()
-    full_training_data = datasets.MNIST(
-        root=DATA_DIR, train=True, download=True, transform=transform
-    )
-    test_data = datasets.MNIST(
-        root=DATA_DIR, train=False, download=True, transform=transform
-    )
+    # Auto-unzip the committed classroom MNIST subset (works offline on Windows, macOS, and Linux).
+    zip_path = DATA_DIR / "mnist_classroom_subset.zip"
+    npz_path = DATA_DIR / "mnist_subset.npz"
+    if not npz_path.exists():
+        with zipfile.ZipFile(zip_path, "r") as archive:
+            archive.extractall(DATA_DIR)
 
-    # Split before training. The validation subset is not used for gradient updates.
-    validation_size = 6_000
+    # Load uint8 pixel arrays and scale to float32 in [0.0, 1.0] with channel dim [N, 1, 28, 28].
+    bundle = np.load(npz_path, allow_pickle=False)
+    train_images = torch.from_numpy(bundle["train_images"]).unsqueeze(1).float() / 255.0
+    train_targets = torch.from_numpy(bundle["train_labels"]).long()
+    test_images = torch.from_numpy(bundle["test_images"]).unsqueeze(1).float() / 255.0
+    test_targets = torch.from_numpy(bundle["test_labels"]).long()
+
+    full_training_data = TensorDataset(train_images, train_targets)
+    test_data = TensorDataset(test_images, test_targets)
+
+    # Split before training (10,000 train / 2,000 validation). Validation rows never update weights.
+    validation_size = 2_000
     training_size = len(full_training_data) - validation_size
     training_data, validation_data = random_split(
         full_training_data,
@@ -117,14 +126,10 @@ def main() -> None:
 
     # A majority-class baseline is deliberately simple. It predicts the most
     # common training label for every image, without looking at pixel values.
-    training_labels = torch.tensor(
-        [int(full_training_data.targets[index]) for index in training_data.indices]
-    )
+    training_labels = train_targets[training_data.indices]
     label_counts = torch.bincount(training_labels, minlength=10)
     majority_label = int(label_counts.argmax())
-    validation_labels = torch.tensor(
-        [int(full_training_data.targets[index]) for index in validation_data.indices]
-    )
+    validation_labels = train_targets[validation_data.indices]
     baseline_accuracy = (validation_labels == majority_label).float().mean().item()
     print(f"Validation majority baseline: {baseline_accuracy:.2%}")
 
@@ -218,7 +223,7 @@ def main() -> None:
     checkpoint = torch.load(best_checkpoint, map_location=device, weights_only=True)
     model.load_state_dict(checkpoint["state_dict"])
     test_loss, test_accuracy = evaluate(model, test_loader, loss_function, device)
-    test_baseline = (test_data.targets == majority_label).float().mean().item()
+    test_baseline = (test_targets == majority_label).float().mean().item()
 
     print(f"Test majority baseline: {test_baseline:.2%}")
     print(f"Test model accuracy: {test_accuracy:.2%}")
@@ -240,5 +245,4 @@ def main() -> None:
     )
 
 
-if __name__ == "__main__":
-    main()
+main()

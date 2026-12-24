@@ -19,12 +19,13 @@ Run from the repository root (with week4/.venv active):
 from pathlib import Path
 import csv
 import random
+import zipfile
 
 import matplotlib.pyplot as plt
+import numpy as np
 import torch
 from torch import nn
-from torch.utils.data import DataLoader, Subset, random_split
-from torchvision import datasets, transforms
+from torch.utils.data import DataLoader, TensorDataset, random_split
 
 HERE = Path(__file__).resolve().parent
 ARTIFACTS = HERE / "artifacts"
@@ -172,11 +173,19 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("device:", device)
 
-    dataset = datasets.MNIST(
-        HERE / "data", train=True, download=True, transform=transforms.ToTensor()
-    )
-    # Use the same small subset and split for every configuration.
-    small_dataset = Subset(dataset, range(12_000))
+    # Auto-unzip the committed classroom MNIST subset (works offline on Windows, macOS, and Linux).
+    data_dir = HERE / "data"
+    zip_path = data_dir / "mnist_classroom_subset.zip"
+    npz_path = data_dir / "mnist_subset.npz"
+    if not npz_path.exists():
+        with zipfile.ZipFile(zip_path, "r") as archive:
+            archive.extractall(data_dir)
+
+    # Load 12,000 digit images scaled to float32 [0.0, 1.0] and use the exact same 10k/2k split.
+    bundle = np.load(npz_path, allow_pickle=False)
+    all_images = torch.from_numpy(bundle["train_images"]).unsqueeze(1).float() / 255.0
+    all_targets = torch.from_numpy(bundle["train_labels"]).long()
+    small_dataset = TensorDataset(all_images, all_targets)
     train_data, validation_data = random_split(
         small_dataset, [10_000, 2_000],
         generator=torch.Generator().manual_seed(42)
@@ -185,12 +194,8 @@ def main() -> None:
     validation_loader = DataLoader(validation_data, batch_size=256)
 
     # Compute the majority-class baseline from training labels only.
-    training_labels = torch.tensor(
-        [int(dataset.targets[index]) for index in train_data.indices]
-    )
-    validation_labels = torch.tensor(
-        [int(dataset.targets[index]) for index in validation_data.indices]
-    )
+    training_labels = all_targets[train_data.indices]
+    validation_labels = all_targets[validation_data.indices]
     majority_label = int(torch.bincount(training_labels).argmax())
     majority_baseline_accuracy = (
         validation_labels == majority_label
@@ -261,5 +266,4 @@ def main() -> None:
     print("Saved curves:", ARTIFACTS / "experiment_curves.png")
 
 
-if __name__ == "__main__":
-    main()
+main()

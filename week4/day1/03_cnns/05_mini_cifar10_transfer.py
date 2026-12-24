@@ -21,12 +21,15 @@ from pathlib import Path
 import argparse
 import csv
 import random
+import zipfile
 
 import matplotlib.pyplot as plt
+import numpy as np
+from PIL import Image
 import torch
 from torch import nn
-from torch.utils.data import DataLoader, Subset
-from torchvision import datasets, transforms
+from torch.utils.data import DataLoader, Dataset, Subset
+from torchvision import transforms
 from torchvision.models import ResNet18_Weights, resnet18
 from sklearn.metrics import classification_report, confusion_matrix, ConfusionMatrixDisplay
 
@@ -38,6 +41,38 @@ CLASS_NAMES = [
     "airplane", "automobile", "bird", "cat", "deer",
     "dog", "frog", "horse", "ship", "truck",
 ]
+
+
+class ArrayImageDataset(Dataset):
+    """Wrap NumPy RGB image arrays so torchvision PIL transforms work identically offline."""
+
+    def __init__(self, images: np.ndarray, targets: list[int], transform):
+        self.images = images
+        self.targets = targets
+        self.transform = transform
+
+    def __len__(self) -> int:
+        return len(self.targets)
+
+    def __getitem__(self, index: int):
+        image = Image.fromarray(self.images[index])
+        return self.transform(image), self.targets[index]
+
+
+def load_offline_cifar10():
+    """Auto-unzip the committed classroom CIFAR-10 subset (Windows, macOS, Linux safe)."""
+    zip_path = DATA_DIR / "cifar10_classroom_subset.zip"
+    npz_path = DATA_DIR / "cifar10_subset.npz"
+    if not npz_path.exists():
+        with zipfile.ZipFile(zip_path, "r") as archive:
+            archive.extractall(DATA_DIR)
+    bundle = np.load(npz_path, allow_pickle=False)
+    return (
+        bundle["train_images"],
+        bundle["train_labels"].tolist(),
+        bundle["test_images"],
+        bundle["test_labels"].tolist(),
+    )
 
 
 def choose_balanced_indices(labels, per_class, seed):
@@ -99,17 +134,11 @@ def main():
     ])
     evaluation_transform = weights.transforms()
 
-    # CIFAR-10 is small enough for a classroom example. We use balanced,
-    # reproducible subsets so CPU training remains feasible.
-    training_dataset = datasets.CIFAR10(
-        DATA_DIR, train=True, download=True, transform=training_transform
-    )
-    evaluation_training_dataset = datasets.CIFAR10(
-        DATA_DIR, train=True, download=True, transform=evaluation_transform
-    )
-    test_dataset = datasets.CIFAR10(
-        DATA_DIR, train=False, download=True, transform=evaluation_transform
-    )
+    # Load the committed offline CIFAR-10 classroom subset (120 train/val + 30 test per class).
+    train_imgs, train_lbls, test_imgs, test_lbls = load_offline_cifar10()
+    training_dataset = ArrayImageDataset(train_imgs, train_lbls, training_transform)
+    evaluation_training_dataset = ArrayImageDataset(train_imgs, train_lbls, evaluation_transform)
+    test_dataset = ArrayImageDataset(test_imgs, test_lbls, evaluation_transform)
 
     all_training_indices = choose_balanced_indices(
         training_dataset.targets, args.per_class * 4, seed=42
@@ -260,5 +289,4 @@ def main():
     print("Saved predictions:", predictions_path)
 
 
-if __name__ == "__main__":
-    main()
+main()
