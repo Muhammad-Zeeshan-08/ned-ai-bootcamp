@@ -40,7 +40,7 @@ def demo_1_one_neuron_by_hand() -> None:
 
 def demo_2_pytorch_linear_layer() -> None:
     """Use the same numbers in a PyTorch layer that we calculated by hand."""
-    print("\\n=== Demo 2: The same neuron in PyTorch ===")
+    print("\n=== Demo 2: The same neuron in PyTorch ===")
     layer = nn.Linear(in_features=3, out_features=1)
 
     # Set the layer's learned values to match Demo 1 exactly.
