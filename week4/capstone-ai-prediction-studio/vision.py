@@ -3,7 +3,7 @@ Class 5 · Image inference helper
 ================================
 This file connects the trained Chapter 3 checkpoint to the Streamlit app.
 
-Complete the TODOs in order:
+Follow the three inference stages in order:
 1. Recreate the same ResNet18 architecture and ten-class output layer.
 2. Load the saved state_dict and return the model, matching transforms and labels.
 3. Convert one uploaded image into a batch, run inference and return top predictions.
@@ -44,13 +44,13 @@ def load_vision_model():
     """
     Rebuild the trained model and load its saved parameter values.
 
-    TODO 1:
+    Step 1:
     - Create ResNet18 with weights=None. We load our fine-tuned checkpoint,
       so do not download and overwrite it with the original pretrained weights.
     - Replace model.fc with nn.Linear(model.fc.in_features, 10), because the
       saved classifier predicts the ten CIFAR-10 labels rather than 1,000 labels.
 
-    TODO 2:
+    Step 2:
     - Load CHECKPOINT_PATH with map_location="cpu" and weights_only=True.
     - Load checkpoint["state_dict"] into the recreated model.
     - Call model.eval() and move it to DEVICE.
@@ -64,11 +64,11 @@ def load_vision_model():
             f"Checkpoint not found: {CHECKPOINT_PATH}. Train Chapter 3 first."
         )
 
-    # TODO 1: Recreate the ResNet18 architecture and its ten-class output layer.
+    # Step 1: Recreate the ResNet18 architecture and its ten-class output layer.
     model = resnet18(weights=None)
     model.fc = nn.Linear(model.fc.in_features, len(CLASS_NAMES))
 
-    # TODO 2: Restore the trained parameter values and matching class labels.
+    # Step 2: Restore the trained parameter values and matching class labels.
     checkpoint = torch.load(
         CHECKPOINT_PATH,
         map_location="cpu",
@@ -87,7 +87,7 @@ def predict_image(image, model, image_transform, class_names):
     """
     Return the three most likely classes for one uploaded image.
 
-    TODO 3:
+    Step 3:
     - Reject invalid images before running the model.
     - Convert the image to RGB so it has the three channels ResNet18 expects.
     - Apply image_transform. It returns a [channels, height, width] tensor.
