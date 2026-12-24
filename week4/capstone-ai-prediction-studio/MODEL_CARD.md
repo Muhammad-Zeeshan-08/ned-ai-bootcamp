@@ -1,25 +1,49 @@
-# Model Card · AI Prediction Studio
+# Model Card · Deep Learning Prediction Demo
 
 ## Intended use
-TODO: Describe the classroom demonstration and the users it is designed for.
+A classroom demonstration of image classification using a small transfer-learning experiment. It is intended for learning about model inputs, preprocessing, evaluation and inference—not for real-world decisions.
 
-## Dataset and license
-TODO: Record the image dataset, its source, terms of use, class labels and train/validation/test split. Describe the synthetic text corpus or pretrained language model separately.
+## Dataset and licence
+- Dataset and source:
+- Licence/terms and permitted use:
+- Class labels and label mapping:
+- Train/validation/test split:
+- Known coverage gaps:
 
 ## Model architecture
-TODO: Describe the CNN backbone, frozen/fine-tuned layers, and the autocomplete model.
+- Pretrained backbone:
+- Original pretraining weights:
+- New classification head:
+- Frozen or fine-tuned layers:
+- Loss function and optimizer:
 
 ## Baseline and evaluation
-TODO: Record the baseline, metric, validation result and held-out test result. Include class-wise results and representative image errors.
+- Baseline and validation metric:
+- Best validation checkpoint/epoch:
+- Held-out test metric:
+- Per-class precision, recall and F1:
+- Confusion matrix:
+- Representative correct predictions:
+- Representative errors:
 
 ## Input preprocessing
-TODO: Document image size, colour conversion, normalization and text tokenization.
+- Accepted file types:
+- Colour conversion:
+- Resize/crop:
+- Tensor shape and dtype:
+- Normalization transform:
+- How inference preprocessing matches training:
 
 ## Compute and reproducibility
-TODO: Record Python/PyTorch versions, device, random seed, batch size, epochs and checkpoint location.
+- Python and PyTorch versions:
+- Random seed:
+- Device (CPU/GPU):
+- Batch size and epochs:
+- Training configuration:
+- Checkpoint location:
 
 ## Limitations and risks
-TODO: Describe data limitations, misclassifications, text-generation errors, latency and privacy considerations.
+Describe small-sample limitations, class confusions, distribution shift, image-quality issues, confidence interpretation, compute constraints and privacy considerations.
 
 ## When not to use this model
-Do not use this classroom demo for safety-critical, medical, financial or other consequential decisions.
+Do not use this classroom demo for safety-critical, medical, financial or other consequential decisions. A confidence score is not a guarantee that a prediction is correct.
