@@ -18,12 +18,12 @@
 
 Run from the repository root, in order:
 
-1. `python week4/chapter-02-training-and-generalization/lessons/01_train_validation.py` — split Iris examples into training and validation sets. The output shows their shapes and class counts; stratification keeps class proportions similar.
-2. `python week4/chapter-02-training-and-generalization/lessons/02_overfitting_demo.py` — compare a shallow and deep decision tree. Read training and validation accuracy together to spot underfitting and overfitting.
-3. `python week4/chapter-02-training-and-generalization/lessons/03_regularization.py` — observe how Dropout behaves in `train()` and `eval()` modes. This is a behaviour demonstration, not a training run.
-4. `python week4/chapter-02-training-and-generalization/lessons/04_checkpointing.py` — save a model's `state_dict` and configuration, recreate the architecture and restore the parameters.
-5. `python week4/chapter-02-training-and-generalization/lessons/05_batch_norm_augmentation_imbalance.py` — inspect batch normalization, a label-preserving image flip and weighted sampling.
-6. `python week4/chapter-02-training-and-generalization/lessons/06_learning_rate_scheduling.py` — compare a validation-loss scheduler with a fixed-epoch scheduler.
+1. `python week4/chapter-02-training-and-generalization/lessons/01_train_validation.py`: split Iris examples into training and validation sets. The output shows their shapes and class counts; stratification keeps class proportions similar.
+2. `python week4/chapter-02-training-and-generalization/lessons/02_overfitting_demo.py`: compare a shallow and deep decision tree. Read training and validation accuracy together to spot underfitting and overfitting.
+3. `python week4/chapter-02-training-and-generalization/lessons/03_regularization.py`: observe how Dropout behaves in `train()` and `eval()` modes. This is a behaviour demonstration, not a training run.
+4. `python week4/chapter-02-training-and-generalization/lessons/04_checkpointing.py`: save a model's `state_dict` and configuration, recreate the architecture and restore the parameters.
+5. `python week4/chapter-02-training-and-generalization/lessons/05_batch_norm_augmentation_imbalance.py`: inspect batch normalization, a label-preserving image flip and weighted sampling.
+6. `python week4/chapter-02-training-and-generalization/lessons/06_learning_rate_scheduling.py`: compare a validation-loss scheduler with a fixed-epoch scheduler.
 
 Each script prints the values or shapes it is demonstrating. Read its opening docstring and comments before changing the code.
 

@@ -70,7 +70,7 @@ python week4/chapter-04-transformers-and-autocomplete/lessons/06_pretrained_infe
 streamlit run week4/capstone-ai-prediction-studio/app.py
 ```
 
-For the Class 4 character-level autocomplete exercise, see its chapter README. For Class 5, train the Chapter 3 model first, complete the inference TODOs in `capstone-ai-prediction-studio/vision.py`, then launch the Streamlit app.
+For the Class 4 character-level autocomplete exercise, see its chapter README. For Class 5, train the Chapter 3 model first, review the inference helper in `capstone-ai-prediction-studio/vision.py` (and extend `app.py`, `tests/`, and `MODEL_CARD.md`), then launch the Streamlit app.
 
 ## Compute and responsible use
 

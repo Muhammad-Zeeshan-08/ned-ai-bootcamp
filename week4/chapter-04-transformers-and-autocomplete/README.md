@@ -18,12 +18,12 @@
 
 Run from the repository root:
 
-1. `python week4/chapter-04-transformers-and-autocomplete/lessons/01_tokenization.py` — map characters to IDs and inspect sequence length.
-2. `python week4/chapter-04-transformers-and-autocomplete/lessons/02_next_token_prediction.py` — count which character follows a context; compare this baseline with a learned model.
-3. `python week4/chapter-04-transformers-and-autocomplete/lessons/03_embeddings.py` — inspect how token IDs select learned vectors.
-4. `python week4/chapter-04-transformers-and-autocomplete/lessons/04_attention.py` — calculate attention weights and inspect multi-head attention tensor shapes.
-5. `python week4/chapter-04-transformers-and-autocomplete/lessons/05_tiny_transformer.py` — add positional information, inspect a causal mask and pass a batch through a small Transformer encoder.
-6. `python week4/chapter-04-transformers-and-autocomplete/lessons/06_pretrained_inference.py` — run a pretrained causal language model and inspect token IDs, input/output shapes and latency.
+1. `python week4/chapter-04-transformers-and-autocomplete/lessons/01_tokenization.py`: map characters to IDs and inspect sequence length.
+2. `python week4/chapter-04-transformers-and-autocomplete/lessons/02_next_token_prediction.py`: count which character follows a context; compare this baseline with a learned model.
+3. `python week4/chapter-04-transformers-and-autocomplete/lessons/03_embeddings.py`: inspect how token IDs select learned vectors.
+4. `python week4/chapter-04-transformers-and-autocomplete/lessons/04_attention.py`: calculate attention weights and inspect multi-head attention tensor shapes.
+5. `python week4/chapter-04-transformers-and-autocomplete/lessons/05_tiny_transformer.py`: add positional information, inspect a causal mask and pass a batch through a small Transformer encoder.
+6. `python week4/chapter-04-transformers-and-autocomplete/lessons/06_pretrained_inference.py`: run a pretrained causal language model and inspect token IDs, input/output shapes and latency.
 
 The first five lessons use small local examples. The sixth lesson requires the optional Hugging Face packages and downloads a tiny pretrained model on first use:
 

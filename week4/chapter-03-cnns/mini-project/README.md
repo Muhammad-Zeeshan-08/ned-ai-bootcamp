@@ -40,10 +40,10 @@ python week4/chapter-03-cnns/mini-project/train.py --per-class 10 --epochs 1
 
 Files are written to the ignored `artifacts/` directory:
 
-- `resnet18_cifar10_best.pt` — best validation checkpoint, class names and preprocessing metadata.
-- `learning_curve.png` — training loss and validation accuracy across epochs.
-- `confusion_matrix.png` — which true classes were predicted as each class.
-- `test_predictions.csv` — actual and predicted labels for individual test examples.
+- `resnet18_cifar10_best.pt`: best validation checkpoint, class names and preprocessing metadata.
+- `learning_curve.png`: training loss and validation accuracy across epochs.
+- `confusion_matrix.png`: which true classes were predicted as each class.
+- `test_predictions.csv`: actual and predicted labels for individual test examples.
 
 A small sample can produce unstable metrics. Explain the dataset size and compute limits when reporting results. Do not treat the classroom score as a benchmark.
 

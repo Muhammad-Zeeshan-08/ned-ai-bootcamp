@@ -19,10 +19,10 @@
 
 Run from the repository root:
 
-1. `python week4/chapter-03-cnns/lessons/01_image_tensors.py` — inspect batch, channel, height and width dimensions, normalization and batching.
-2. `python week4/chapter-03-cnns/lessons/02_convolutions.py` — compare convolution output shapes for different stride and padding values.
-3. `python week4/chapter-03-cnns/lessons/03_feature_maps.py` — follow feature-map shapes through a small CNN and inspect max pooling.
-4. `python week4/chapter-03-cnns/lessons/04_transfer_learning.py` — load pretrained ResNet18 weights, inspect their recommended transforms, freeze the backbone, replace the classifier and optionally unfreeze the final block.
+1. `python week4/chapter-03-cnns/lessons/01_image_tensors.py`: inspect batch, channel, height and width dimensions, normalization and batching.
+2. `python week4/chapter-03-cnns/lessons/02_convolutions.py`: compare convolution output shapes for different stride and padding values.
+3. `python week4/chapter-03-cnns/lessons/03_feature_maps.py`: follow feature-map shapes through a small CNN and inspect max pooling.
+4. `python week4/chapter-03-cnns/lessons/04_transfer_learning.py`: load pretrained ResNet18 weights, inspect their recommended transforms, freeze the backbone, replace the classifier and optionally unfreeze the final block.
 
 The first pretrained-model run downloads weights. The `weights.transforms()` helper supplies the preprocessing expected by those exact weights; use it consistently for inference.
 

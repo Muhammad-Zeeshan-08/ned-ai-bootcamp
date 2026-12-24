@@ -6,7 +6,7 @@ Build a small, reproducible deep-learning model and make its predictions availab
 
 | File | Student action | Purpose |
 |---|---|---|
-| `vision.py` | Complete TODOs 1–3 | Load the trained CNN, apply matching transforms, validate and classify an image |
+| `vision.py` | Read and extend if needed | Load the trained CNN, apply matching transforms, validate and classify an image |
 | `app.py` | Read and extend if needed | Provide the Streamlit upload and prediction interface |
 | `tests/test_inference_contracts.py` | Run and extend | Check image validation and inference contracts |
 | `MODEL_CARD.md` | Complete | Record intended use, data, metrics and limitations |

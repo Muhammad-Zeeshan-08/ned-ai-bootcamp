@@ -10,10 +10,10 @@ Use the Python environment described in [Week 4 setup](../README.md). Run comman
 
 Run these files in order:
 
-1. `python week4/chapter-01-neural-networks/lessons/01_tensors.py` — build from a scalar to a vector, matrix and 3D tensor; compare PyTorch tensors with NumPy arrays and Pandas DataFrames; inspect image shapes, dtype and device. The default run demonstrates the student-marks table. Open the file and run the other demos in `main()` to explore the remaining examples.
-2. `python week4/chapter-01-neural-networks/lessons/02_neurons_and_layers.py` — calculate a neuron's weighted sum and bias by hand, then reproduce it with `nn.Linear` and ReLU.
-3. `python week4/chapter-01-neural-networks/lessons/03_forward_pass_and_loss.py` — inspect ten class scores (logits), convert scores to probabilities with softmax, and calculate cross-entropy loss from raw logits and the correct class ID.
-4. `python week4/chapter-01-neural-networks/lessons/04_training_loop.py` — calculate predictions and loss, clear old gradients, run `backward()`, and let SGD update model parameters.
+1. `python week4/chapter-01-neural-networks/lessons/01_tensors.py`: build from a scalar to a vector, matrix and 3D tensor; compare PyTorch tensors with NumPy arrays and Pandas DataFrames; inspect image shapes, dtype and device. The default run demonstrates the student-marks table. Open the file and run the other demos in `main()` to explore the remaining examples.
+2. `python week4/chapter-01-neural-networks/lessons/02_neurons_and_layers.py`: calculate a neuron's weighted sum and bias by hand, then reproduce it with `nn.Linear` and ReLU.
+3. `python week4/chapter-01-neural-networks/lessons/03_forward_pass_and_loss.py`: inspect ten class scores (logits), convert scores to probabilities with softmax, and calculate cross-entropy loss from raw logits and the correct class ID.
+4. `python week4/chapter-01-neural-networks/lessons/04_training_loop.py`: calculate predictions and loss, clear old gradients, run `backward()`, and let SGD update model parameters.
 
 Each file begins with a description and run command. Read the comments beside each operation; they explain what the input represents and what the printed result means. Some scripts keep one demonstration active by default. To run another demonstration, uncomment its function call in `main()`.
 

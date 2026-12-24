@@ -1,7 +1,7 @@
 # Model Card · Deep Learning Prediction Demo
 
 ## Intended use
-A classroom demonstration of image classification using a small transfer-learning experiment. It is intended for learning about model inputs, preprocessing, evaluation and inference—not for real-world decisions.
+A classroom demonstration of image classification using a small transfer-learning experiment. It is intended for learning about model inputs, preprocessing, evaluation and inference, not for real-world decisions.
 
 ## Dataset and licence
 - Dataset and source:

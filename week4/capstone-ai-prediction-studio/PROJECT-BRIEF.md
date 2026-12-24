@@ -9,7 +9,7 @@ Choose one route:
 - **Small neural network:** train a PyTorch MLP for a small classification or regression dataset.
 - **Transfer learning:** adapt a pretrained vision backbone to a small image-classification dataset.
 
-The goal is to demonstrate the complete workflow—from data and baseline through training, evaluation, saved checkpoint and inference—not to build the largest model or the most elaborate interface.
+The goal is to demonstrate the complete workflow, from data and baseline through training, evaluation, saved checkpoint and inference, not to build the largest model or the most elaborate interface.
 
 ## Required workflow
 
