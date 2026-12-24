@@ -12,7 +12,7 @@ By the end of this week, students can:
 
 ## Where this learning applies and what you can build
 
-Deep learning is used for image classification, speech, document understanding, recommendation, and language interfaces. The practical outcomes this week are a handwritten-digit classifier, an image classifier using transfer learning, a ghost-text autocomplete demo, and the AI Prediction Studio capstone.
+Deep learning is used for image classification, speech, document understanding, recommendation, and language interfaces. The practical outcomes this week are a PyTorch neural-network classifier, a controlled generalization experiment, a CNN transfer-learning demo, a pretrained Transformer inference demo, and a reproducible deep-learning prediction app.
 
 ## Bigger picture: AI engineering and Azure AI-103
 
@@ -80,7 +80,7 @@ python week4/chapter-04-transformers-and-autocomplete/mini-project/train.py
 streamlit run week4/chapter-04-transformers-and-autocomplete/mini-project/app.py
 ```
 
-Run the standalone keyboard-first prefix baseline by opening `week4/chapter-04-transformers-and-autocomplete/mini-project/ghost_text.html` in a browser. Run the capstone after training both Chapter 3 and Chapter 4 models:
+Run the standalone keyboard-first prefix baseline by opening `week4/chapter-04-transformers-and-autocomplete/mini-project/ghost_text.html` in a browser. Run the Class 5 image-classification starter after training the Chapter 3 model:
 
 ```bash
 streamlit run week4/capstone-ai-prediction-studio/app.py
