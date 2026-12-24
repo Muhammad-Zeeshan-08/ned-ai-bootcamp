@@ -67,7 +67,7 @@ def demo_2_repeat_updates() -> None:
 
 def demo_3_scalar_gradient_step() -> None:
     """Match the slide's one-parameter gradient-descent calculation."""
-    print("\\n=== Demo 3: One scalar gradient step ===")
+    print("\n=== Demo 3: One scalar gradient step ===")
     weight = torch.tensor(1.0, requires_grad=True)
     learning_rate = 0.1
 
@@ -85,7 +85,8 @@ def demo_3_scalar_gradient_step() -> None:
 def main() -> None:
     # Uncomment one demo at a time during class.
     demo_1_one_update()
-    # demo_2_repeat_updates()\n    # demo_3_scalar_gradient_step()
+    # demo_2_repeat_updates()
+    # demo_3_scalar_gradient_step()
 
 
 if __name__ == "__main__":
