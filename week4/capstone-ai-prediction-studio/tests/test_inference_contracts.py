@@ -1,24 +1,25 @@
 """
-AI Prediction Studio · Contract tests
-=====================================
+Class 5 · Image inference contract tests
+========================================
 Run from the repository root:
-  python -m pytest -q week4/capstone-ai-prediction-studio/tests
+    python -m pytest -q week4/capstone-ai-prediction-studio/tests
+
+These tests check the input boundary without downloading a model checkpoint.
 """
 from pathlib import Path
 import sys
 
-# Add the project folder explicitly so imports work from the repository root.
+# Add the project folder so the local inference helper can be imported.
 PROJECT_FOLDER = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_FOLDER))
 
 from PIL import Image
 
 from vision import validate_image_upload
-from autocomplete import validate_prompt
 
 
 def test_image_validation_accepts_a_real_image():
-    """A valid in-memory RGB image should pass the upload check."""
+    """A normal RGB image should pass the upload check."""
     image = Image.new("RGB", (32, 32))
     assert validate_image_upload(image)
 
@@ -29,15 +30,7 @@ def test_image_validation_rejects_non_image_values():
     assert not validate_image_upload("not an image")
 
 
-def test_prompt_validation_rejects_empty_text():
-    """Whitespace-only text must be rejected before inference."""
-    assert not validate_prompt("")
-    assert not validate_prompt("   ")
-
-
-def test_prompt_validation_accepts_a_short_prefix():
-    """A normal autocomplete prefix should pass validation."""
-    assert validate_prompt("machine learning")
-
-
-# TODO: Add tests for checkpoint loading, prediction output schema and bad image sizes.
+def test_image_validation_rejects_images_that_are_too_large():
+    """The app rejects dimensions above its documented 2048-pixel limit."""
+    oversized_image = Image.new("RGB", (2049, 10))
+    assert not validate_image_upload(oversized_image)
