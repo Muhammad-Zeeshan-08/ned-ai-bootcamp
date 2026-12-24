@@ -21,6 +21,31 @@ HERE = Path(__file__).resolve().parent
 CHECKPOINT_PATH = HERE / "artifacts" / "tiny_char_model.pt"
 
 
+def load_neural_model():
+    """Restore the trained character model, or return None before training."""
+    if not CHECKPOINT_PATH.exists():
+        return None
+
+    # Load tensors onto CPU so the classroom app also works without a GPU.
+    checkpoint = torch.load(
+        CHECKPOINT_PATH,
+        map_location="cpu",
+        weights_only=True,
+    )
+
+    # The saved vocabulary and context length must match the model definition.
+    if checkpoint["chars"] != CHARS or checkpoint["block_size"] != BLOCK_SIZE:
+        raise ValueError(
+            "The checkpoint vocabulary or context length does not match model.py. "
+            "Delete the old checkpoint and run mini-project/train.py again."
+        )
+
+    model = TinyCharModel(vocabulary_size=len(CHARS))
+    model.load_state_dict(checkpoint["state_dict"])
+    model.eval()
+    return model
+
+
 @st.cache_resource
 def cached_neural_model():
     """Cache the model so Streamlit does not reload it on every input change."""
