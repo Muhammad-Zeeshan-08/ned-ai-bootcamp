@@ -18,7 +18,7 @@ from torch import nn
 
 ROOT = Path(__file__).resolve().parents[3]
 CHECKPOINT_PATH = (
-    ROOT / "week4/chapter-03-cnns/mini-project/artifacts/resnet18_cifar10_best.pt"
+    ROOT / "week4/day1/03_cnns/artifacts/resnet18_cifar10_best.pt"
 )
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 

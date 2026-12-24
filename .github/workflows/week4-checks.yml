@@ -25,7 +25,7 @@ jobs:
       - name: Compile Week 4 scripts
         run: python -m compileall -q week4
       - name: Smoke-train the tiny character model
-        run: python week4/chapter-04-transformers-and-autocomplete/mini-project/train.py
+        run: python week4/day2/01_transformers_and_inference/web/train.py
       - name: Smoke-test the pretrained CNN input/output contract
         run: |
           python - <<'PY'
@@ -50,4 +50,4 @@ jobs:
           print("ResNet18 forward/backward and pretrained transforms passed.")
           PY
       - name: Run capstone contract tests
-        run: python -m pytest -q week4/capstone-ai-prediction-studio/tests
+        run: python -m pytest -q week4/day2/02_prediction_studio_starter/tests

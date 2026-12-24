@@ -24,11 +24,11 @@ The approved detailed checklist is in [DAILY-PLAN.md](DAILY-PLAN.md). Module 4 h
 
 ## Directory map
 
-- `chapter-01-neural-networks/`: tensors, layers, forward pass, loss, training loop, MLP mini-project, and [lab1_mlp_digits.md](chapter-01-neural-networks/lab1_mlp_digits.md).
-- `chapter-02-training-and-generalization/`: validation, overfitting, regularization, checkpointing, controlled experiments, and [lab2_controlled_experiment.md](chapter-02-training-and-generalization/lab2_controlled_experiment.md).
-- `chapter-03-cnns/`: image tensors, convolutions, feature maps, pretrained backbones, image-classifier mini-project, and [lab3_resnet_transfer_learning.md](chapter-03-cnns/lab3_resnet_transfer_learning.md).
-- `chapter-04-transformers-and-autocomplete/`: tokenization, next-token prediction, embeddings, attention, pretrained inference, and [lab4_attention_and_inference.md](chapter-04-transformers-and-autocomplete/lab4_attention_and_inference.md). The autocomplete UI is a learning demonstration for Class 4, not a required Class 5 project component.
-- `capstone-ai-prediction-studio/`: Class 5 Streamlit image-prediction starter using the Chapter 3 checkpoint.
+- `day1/01_neural_networks/`: tensors, layers, forward pass, loss, training loop, MLP mini-project, and [lab1_mlp_digits.md](day1/01_neural_networks/lab1_mlp_digits.md).
+- `day1/02_training_and_generalization/`: validation, overfitting, regularization, checkpointing, controlled experiments, and [lab2_controlled_experiment.md](day1/02_training_and_generalization/lab2_controlled_experiment.md).
+- `day1/03_cnns/`: image tensors, convolutions, feature maps, pretrained backbones, image-classifier mini-project, and [lab3_resnet_transfer_learning.md](day1/03_cnns/lab3_resnet_transfer_learning.md).
+- `day2/01_transformers_and_inference/`: tokenization, next-token prediction, embeddings, attention, pretrained inference, and [lab4_attention_and_inference.md](day2/01_transformers_and_inference/lab4_attention_and_inference.md). The autocomplete UI is a learning demonstration for Class 4, not a required Class 5 project component.
+- `day2/02_prediction_studio_starter/`: Class 5 Streamlit image-prediction starter using the Chapter 3 checkpoint.
 
 Each chapter includes a README, runnable lessons and a practical exercise. Read the chapter README before running its scripts; it explains the purpose, command and expected result.
 
@@ -63,14 +63,14 @@ python -m pip install -r week4/requirements-transformers.txt
 Run commands from the repository root after activating the environment:
 
 ```bash
-python week4/chapter-01-neural-networks/mini-project/train.py
-python week4/chapter-02-training-and-generalization/mini-project/experiment.py
-python week4/chapter-03-cnns/mini-project/train.py
-python week4/chapter-04-transformers-and-autocomplete/lessons/06_pretrained_inference.py
-streamlit run week4/capstone-ai-prediction-studio/app.py
+python week4/day1/01_neural_networks/05_mini_digit_classifier.py
+python week4/day1/02_training_and_generalization/07_mini_experiment.py
+python week4/day1/03_cnns/05_mini_cifar10_transfer.py
+python week4/day2/01_transformers_and_inference/06_pretrained_inference.py
+streamlit run week4/day2/02_prediction_studio_starter/app.py
 ```
 
-For the Class 4 character-level autocomplete exercise, see its chapter README. For Class 5, train the Chapter 3 model first, review the inference helper in `capstone-ai-prediction-studio/vision.py` (and extend `app.py`, `tests/`, and `MODEL_CARD.md`), then launch the Streamlit app.
+For the Class 4 character-level autocomplete exercise, see its chapter README. For Class 5, train the Chapter 3 model first, review the inference helper in `day2/02_prediction_studio_starter/vision.py` (and extend `app.py`, `tests/`, and `MODEL_CARD.md`), then launch the Streamlit app.
 
 ## Compute and responsible use
 

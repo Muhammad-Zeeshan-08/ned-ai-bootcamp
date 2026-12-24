@@ -12,7 +12,7 @@ Standalone repository for weekly classroom demos, step-by-step student labs, TA 
   - **Day 1 (Saturday, Classes 1 to 3):** [week2/day1/](./week2/day1/) (`01_numpy` -> `02_pandas` -> `03_data_cleaning` -> `04_eda_and_visualization` + 3 Mini Applications + Labs 1 to 3)
   - **Day 2 (Sunday, Classes 4 & 5):** [week2/day2/](./week2/day2/) (`01_sql_joins` -> `02_etl_pipeline` -> `03_nextwatch_starter` + `CLASS-5-PROJECT-BRIEF.md`)
 
-- **[Week 4 · Deep learning](./week4/README.md)** — [Chapter 1 · Neural Networks](./week4/chapter-01-neural-networks/README.md), [Chapter 2 · Training & Generalization](./week4/chapter-02-training-and-generalization/README.md), [Chapter 3 · CNNs](./week4/chapter-03-cnns/README.md), [Chapter 4 · Transformers & Autocomplete](./week4/chapter-04-transformers-and-autocomplete/README.md), and the [AI Prediction Studio capstone](./week4/capstone-ai-prediction-studio/README.md).
+- **[Week 4 · Deep learning](./week4/README.md)** — [Chapter 1 · Neural Networks](./week4/day1/01_neural_networks/README.md), [Chapter 2 · Training & Generalization](./week4/day1/02_training_and_generalization/README.md), [Chapter 3 · CNNs](./week4/day1/03_cnns/README.md), [Chapter 4 · Transformers & Autocomplete](./week4/day2/01_transformers_and_inference/README.md), and the [AI Prediction Studio capstone](./week4/day2/02_prediction_studio_starter/README.md).
 
 - **[Week 3 · Machine learning](./week3/README.md)** — [Interactive ML Playground](./playground/ml/index.html) · [Lesson map](./playground/ml/README.md)
   - **[Day 1 · Saturday](./week3/day1/README.md)** — Chapters 01–04 cover foundations, regression, classification, evaluation, trees and forests.
