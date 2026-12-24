@@ -31,10 +31,15 @@ HERE = Path(__file__).resolve().parent
 ARTIFACTS = HERE / "artifacts"
 
 
+# Inheriting from `nn.Module` lets PyTorch automatically track every layer's learned weights
+# when we pass `model.parameters()` to an optimizer or call `model.state_dict()`.
 class ExperimentMLP(nn.Module):
     """A small classifier with optional dropout between hidden layers."""
 
+    # `__init__` is Python's constructor ("dunder" method with `__` on both sides).
+    # It runs once when we call `ExperimentMLP(dropout_rate)`. `self` is this model object.
     def __init__(self, dropout_rate: float):
+        # Always call `super().__init__()` first so PyTorch initializes the parent `nn.Module`.
         super().__init__()
         # Flatten turns each [1, 28, 28] grayscale image into a 784-number row.
         self.flatten = nn.Flatten()
@@ -46,6 +51,7 @@ class ExperimentMLP(nn.Module):
             nn.Linear(128, 10),         # 128 hidden features -> 10 raw digit scores (logits)
         )
 
+    # PyTorch calls `forward()` automatically when we run `model(images)`.
     def forward(self, images):
         """Return ten class scores for each image."""
         return self.layers(self.flatten(images))

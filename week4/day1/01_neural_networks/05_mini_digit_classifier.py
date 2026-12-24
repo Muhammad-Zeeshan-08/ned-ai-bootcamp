@@ -33,17 +33,25 @@ DATA_DIR = HERE / "data"
 ARTIFACT_DIR = HERE / "artifacts"
 
 
+# A `class` is a blueprint for a neural network. Writing `(nn.Module)` means `DigitMLP`
+# inherits from PyTorch's base model class so PyTorch can track all weights, move the model
+# to CPU/GPU with `.to(device)`, and save/load weights with `.state_dict()`.
 class DigitMLP(nn.Module):
     """A small fully connected neural network for 28 by 28 digit images."""
 
+    # `__init__` (double underscores = "dunder" method) runs automatically when you create the
+    # model: `model = DigitMLP(...)`. `self` refers to THIS model instance storing its layers.
     def __init__(self, hidden_size: int = 128, dropout_rate: float = 0.0):
+        # `super().__init__()` runs the parent `nn.Module` setup first (required in PyTorch
+        # before attaching layers to `self`).
         super().__init__()
-        self.flatten = nn.Flatten()
-        self.hidden = nn.Linear(28 * 28, hidden_size)
-        self.activation = nn.ReLU()
-        self.dropout = nn.Dropout(dropout_rate)
-        self.output = nn.Linear(hidden_size, 10)
+        self.flatten = nn.Flatten()                         # Turn [1, 28, 28] image into 784 numbers
+        self.hidden = nn.Linear(28 * 28, hidden_size)       # 784 pixels -> hidden_size learned features
+        self.activation = nn.ReLU()                         # Zero out negatives so the model learns curves
+        self.dropout = nn.Dropout(dropout_rate)             # Randomly mute neurons during training only
+        self.output = nn.Linear(hidden_size, 10)            # hidden_size features -> 10 raw digit scores (logits)
 
+    # PyTorch calls `forward()` automatically whenever you run `model(images)`.
     def forward(self, images: torch.Tensor) -> torch.Tensor:
         """Turn a batch of images into ten raw class scores per image."""
         values = self.flatten(images)

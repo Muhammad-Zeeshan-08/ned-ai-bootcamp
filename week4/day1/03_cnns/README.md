@@ -28,6 +28,8 @@ The first pretrained-model run downloads weights. The `weights.transforms()` hel
 
 ## Mini-project · CIFAR-10 transfer learning
 
+**What is CIFAR-10?** CIFAR-10 (Canadian Institute For Advanced Research, 10 classes) is a classic benchmark dataset of 60,000 small 32 × 32 RGB color photos across 10 everyday object categories: `airplane`, `automobile`, `bird`, `cat`, `deer`, `dog`, `frog`, `horse`, `ship`, and `truck`. In class we use a balanced offline subset (120 train/validation + 30 test images per class) so training works offline on CPU laptops.
+
 Run:
 
 ```bash

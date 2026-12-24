@@ -27,10 +27,15 @@ ITOS = {index: character for character, index in STOI.items()}      # integer ID
 BLOCK_SIZE = 24
 
 
+# Inheriting from `nn.Module` gives our model PyTorch's parameter tracking, `.train()`/`.eval()`,
+# and `.state_dict()` checkpoint support.
 class TinyCharModel(nn.Module):
     """Predict the next character from a fixed-size context window."""
 
+    # `__init__` (double-underscore "dunder" method) runs once when creating `TinyCharModel(...)`.
+    # `self` refers to this specific model instance so we can attach layers to it.
     def __init__(self, vocabulary_size: int):
+        # `super().__init__()` initializes PyTorch's parent `nn.Module` before defining layers.
         super().__init__()
         # Embedding maps each integer character ID into a learned 24-number vector.
         self.embedding = nn.Embedding(vocabulary_size, 24)
@@ -39,6 +44,7 @@ class TinyCharModel(nn.Module):
         # Linear projects the final 48-number summary into one raw score per vocabulary character.
         self.output = nn.Linear(48, vocabulary_size)
 
+    # PyTorch calls `forward()` automatically when you run `model(token_ids)`.
     def forward(self, token_ids: torch.Tensor) -> torch.Tensor:
         """Return one score per possible next character."""
         # What goes in: token_ids with shape [batch, BLOCK_SIZE].

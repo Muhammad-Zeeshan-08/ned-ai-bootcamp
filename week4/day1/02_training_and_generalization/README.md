@@ -33,6 +33,7 @@ Run:
 
 ```bash
 python week4/day1/02_training_and_generalization/07_mini_experiment.py
+streamlit run week4/day1/02_training_and_generalization/web/app.py
 ```
 
 The script uses the same small training/validation split for a baseline, a dropout-only run and a weight-decay-only run. It records training and validation loss, uses a learning-rate scheduler and early stopping, saves a comparison table and learning curves, and selects the best checkpoint using validation accuracy. It does not use the held-out MNIST test set to select a model.

@@ -24,8 +24,8 @@ The approved detailed checklist is in [DAILY-PLAN.md](DAILY-PLAN.md). Module 4 h
 
 ## Directory map
 
-- `day1/01_neural_networks/`: tensors, layers, forward pass, loss, training loop, MLP mini-project, and [lab1_mlp_digits.md](day1/01_neural_networks/lab1_mlp_digits.md).
-- `day1/02_training_and_generalization/`: validation, overfitting, regularization, checkpointing, controlled experiments, and [lab2_controlled_experiment.md](day1/02_training_and_generalization/lab2_controlled_experiment.md).
+- `day1/01_neural_networks/`: tensors, layers, forward pass, loss, backpropagation, training loop, MLP mini-project, Streamlit Digit Studio (`web/app.py`), and [lab1_mlp_digits.md](day1/01_neural_networks/lab1_mlp_digits.md).
+- `day1/02_training_and_generalization/`: validation, overfitting, regularization, checkpointing, controlled experiments, Streamlit Optimizer & Regularization Lab (`web/app.py`), and [lab2_controlled_experiment.md](day1/02_training_and_generalization/lab2_controlled_experiment.md).
 - `day1/03_cnns/`: image tensors, convolutions, feature maps, pretrained backbones, image-classifier mini-project, and [lab3_resnet_transfer_learning.md](day1/03_cnns/lab3_resnet_transfer_learning.md).
 - `day2/01_transformers_and_inference/`: tokenization, next-token prediction, embeddings, attention, pretrained inference, and [lab4_attention_and_inference.md](day2/01_transformers_and_inference/lab4_attention_and_inference.md). The autocomplete UI is a learning demonstration for Class 4, not a required Class 5 project component.
 - `day2/02_prediction_studio_starter/`: Class 5 Streamlit image-prediction starter using the Chapter 3 checkpoint.
@@ -58,9 +58,12 @@ Run commands from the repository root after activating the environment:
 
 ```bash
 python week4/day1/01_neural_networks/05_mini_digit_classifier.py
+streamlit run week4/day1/01_neural_networks/web/app.py
 python week4/day1/02_training_and_generalization/07_mini_experiment.py
+streamlit run week4/day1/02_training_and_generalization/web/app.py
 python week4/day1/03_cnns/05_mini_cifar10_transfer.py
 python week4/day2/01_transformers_and_inference/06_pretrained_inference.py
+streamlit run week4/day2/01_transformers_and_inference/web/app.py
 streamlit run week4/day2/02_prediction_studio_starter/app.py
 ```
 
