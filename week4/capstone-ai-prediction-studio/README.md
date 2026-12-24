@@ -37,7 +37,7 @@ python week4/chapter-03-cnns/mini-project/train.py --per-class 10 --epochs 1
 
 ## Run the app
 
-Complete the TODOs in `vision.py`, then launch Streamlit from the repository root:
+Read through `vision.py` to understand checkpoint restoration, preprocessing and prediction, then launch Streamlit from the repository root:
 
 ```bash
 streamlit run week4/capstone-ai-prediction-studio/app.py
