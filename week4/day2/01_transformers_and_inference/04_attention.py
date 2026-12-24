@@ -70,5 +70,4 @@ def main() -> None:
     # demo_2_multi_head_attention()
 
 
-if __name__ == "__main__":
-    main()
+main()

@@ -77,5 +77,4 @@ def main() -> None:
     # demo_3_activation_function()
 
 
-if __name__ == "__main__":
-    main()
+main()

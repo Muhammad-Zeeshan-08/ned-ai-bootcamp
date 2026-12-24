@@ -380,5 +380,4 @@ def main() -> None:
     # demo_6_cpu_and_cuda_devices()
 
 
-if __name__ == "__main__":
-    main()
+main()

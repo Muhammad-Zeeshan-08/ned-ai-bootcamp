@@ -14,14 +14,15 @@ from torch import nn
 def demo_1_feature_map_shapes() -> None:
     """Print the image shape after each layer in a small CNN."""
     print("=== Demo 1: Follow the shapes ===")
+    # Start with 1 RGB image of size 32x32 -> shape [1, 3, 32, 32].
     image_batch = torch.rand(1, 3, 32, 32)
     layers = [
-        nn.Conv2d(3, 8, kernel_size=3, padding=1),
+        nn.Conv2d(3, 8, kernel_size=3, padding=1),   # 3 RGB channels -> 8 feature maps, still 32x32
+        nn.ReLU(),                                   # Keep positive responses, zero out negatives
+        nn.MaxPool2d(kernel_size=2),                 # Halve height and width: 32x32 -> 16x16
+        nn.Conv2d(8, 16, kernel_size=3, padding=1),  # 8 -> 16 deeper feature maps, still 16x16
         nn.ReLU(),
-        nn.MaxPool2d(kernel_size=2),
-        nn.Conv2d(8, 16, kernel_size=3, padding=1),
-        nn.ReLU(),
-        nn.MaxPool2d(kernel_size=2),
+        nn.MaxPool2d(kernel_size=2),                 # Halve again: 16x16 -> 8x8
     ]
     values = image_batch
     print("input:", values.shape)
@@ -39,6 +40,8 @@ def demo_2_max_pooling() -> None:
            [2.0, 8.0, 3.0, 1.0],
            [1.0, 4.0, 6.0, 2.0]]]]
     )
+    # MaxPool2d(kernel_size=2) splits the 4x4 grid into four 2x2 quadrants
+    # and keeps ONLY the largest number from each quadrant -> 2x2 output.
     pooling = nn.MaxPool2d(kernel_size=2)
     print("before pooling:\n", feature_map[0, 0])
     print("after pooling:\n", pooling(feature_map)[0, 0])
@@ -47,7 +50,10 @@ def demo_2_max_pooling() -> None:
 def demo_3_flatten_for_classifier() -> None:
     """Convert the final feature maps into one vector per image."""
     print("\n=== Demo 3: Flatten feature maps ===")
+    # 8 images, each with 16 feature maps of size 8x8 -> 16 * 8 * 8 = 1,024 numbers per image.
     feature_maps = torch.rand(8, 16, 8, 8)
+    # Flatten keeps the batch size (8) and squashes [16, 8, 8] into a 1D row of 1,024 numbers
+    # so a final nn.Linear classifier layer can score each image.
     flatten = nn.Flatten()
     vectors = flatten(feature_maps)
     print("feature maps:", feature_maps.shape)
@@ -61,5 +67,4 @@ def main() -> None:
     # demo_3_flatten_for_classifier()
 
 
-if __name__ == "__main__":
-    main()
+main()

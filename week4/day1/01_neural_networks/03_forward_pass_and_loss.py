@@ -58,5 +58,4 @@ def main() -> None:
     # demo_3_cross_entropy_loss()
 
 
-if __name__ == "__main__":
-    main()
+main()

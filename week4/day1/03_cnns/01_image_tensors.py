@@ -14,6 +14,8 @@ from torchvision import transforms
 def demo_1_rgb_shape() -> None:
     """Create a batch of RGB images and inspect each dimension."""
     print("=== Demo 1: Image batch shape ===")
+    # Create 8 fake RGB images, each 32x32 pixels, with random pixel values in [0.0, 1.0).
+    # PyTorch image batch order is always [batch_size, channels, height, width].
     images = torch.rand(8, 3, 32, 32)
     print("batch shape:", images.shape)
     print("batch size:", images.shape[0])
@@ -26,7 +28,10 @@ def demo_1_rgb_shape() -> None:
 def demo_2_normalization() -> None:
     """Apply the same channel normalization used by many pretrained models."""
     print("\n=== Demo 2: Normalize image channels ===")
+    # One RGB image with pixel values in [0.0, 1.0).
     image = torch.rand(3, 32, 32)
+    # Normalize applies (pixel - mean) / std separately to each of the 3 RGB channels.
+    # With mean=0.5 and std=0.5, values in [0.0, 1.0] shift into [-1.0, +1.0].
     normalize = transforms.Normalize(
         mean=(0.5, 0.5, 0.5),
         std=(0.5, 0.5, 0.5),
@@ -40,7 +45,9 @@ def demo_2_normalization() -> None:
 def demo_3_batching() -> None:
     """Show that batching adds a dimension without changing one image."""
     print("\n=== Demo 3: Add a batch dimension ===")
+    # A single image has 3 dimensions: [channels, height, width].
     one_image = torch.rand(3, 32, 32)
+    # Models expect a 4D batch [batch, C, H, W], so unsqueeze(0) inserts a batch size of 1 at axis 0.
     one_image_batch = one_image.unsqueeze(0)
     print("one image:", one_image.shape)
     print("batch with one image:", one_image_batch.shape)
@@ -53,5 +60,4 @@ def main() -> None:
     # demo_3_batching()
 
 
-if __name__ == "__main__":
-    main()
+main()

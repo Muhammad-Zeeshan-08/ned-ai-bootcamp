@@ -12,9 +12,12 @@ from collections import Counter, defaultdict
 
 def build_next_character_counts(sentences):
     """Count which character follows each character in the teaching text."""
+    # defaultdict(Counter) automatically creates a fresh frequency counter for each character.
     counts = defaultdict(Counter)
     for sentence in sentences:
+        # '^' marks start-of-sentence and '$' marks end-of-sentence.
         padded_sentence = "^" + sentence.lower() + "$"
+        # zip(s, s[1:]) pairs every character with the character right after it.
         for current, following in zip(padded_sentence, padded_sentence[1:]):
             counts[current][following] += 1
     return counts
@@ -38,6 +41,7 @@ def demo_2_predict_from_context() -> None:
     print("\n=== Demo 2: A tiny next-character baseline ===")
     sentences = ["cat", "car", "can", "cap"]
     counts = build_next_character_counts(sentences)
+    # context[-1] looks ONLY at the last character ('a'), ignoring the earlier 'c'.
     context = "ca"
     next_character_options = counts[context[-1]]
     print("context:", context)
@@ -60,5 +64,4 @@ def main() -> None:
     # demo_3_limitations()
 
 
-if __name__ == "__main__":
-    main()
+main()

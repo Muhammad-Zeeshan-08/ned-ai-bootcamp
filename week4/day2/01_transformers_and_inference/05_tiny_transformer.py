@@ -74,5 +74,4 @@ def main() -> None:
     # demo_3_transformer_encoder_shape()
 
 
-if __name__ == "__main__":
-    main()
+main()

@@ -89,5 +89,4 @@ def main() -> None:
     # demo_3_scalar_gradient_step()
 
 
-if __name__ == "__main__":
-    main()
+main()

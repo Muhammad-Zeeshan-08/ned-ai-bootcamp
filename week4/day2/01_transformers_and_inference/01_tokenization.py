@@ -13,11 +13,14 @@ def demo_1_character_tokens() -> None:
     """Map each character to an integer ID."""
     print("=== Demo 1: Character tokens ===")
     text = "cat"
+    # Build a sorted list of every unique character in the text -> ['a', 'c', 't'].
     vocabulary = sorted(set(text))
+    # Map each character to a fixed integer ID (0, 1, 2, ...) so a neural network can read it.
     character_to_id = {
         character: index
         for index, character in enumerate(vocabulary)
     }
+    # Encode the string into a list of integer token IDs.
     token_ids = [character_to_id[character] for character in text]
     print("text:", text)
     print("vocabulary:", vocabulary)
@@ -28,10 +31,12 @@ def demo_2_decode_tokens() -> None:
     """Turn token IDs back into characters."""
     print("\n=== Demo 2: Decode tokens ===")
     vocabulary = ["a", "c", "t"]
+    # Reverse lookup table: integer ID -> original character.
     id_to_character = {
         index: character
         for index, character in enumerate(vocabulary)
     }
+    # Decode [1, 0, 2] back into "cat" by joining each looked-up character.
     token_ids = [1, 0, 2]
     decoded_text = "".join(id_to_character[token_id] for token_id in token_ids)
     print("IDs:", token_ids)
@@ -53,5 +58,4 @@ def main() -> None:
     # demo_3_sequence_length()
 
 
-if __name__ == "__main__":
-    main()
+main()

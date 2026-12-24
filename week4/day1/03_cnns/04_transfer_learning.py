@@ -77,5 +77,4 @@ def main() -> None:
     # demo_3_unfreeze_last_block()
 
 
-if __name__ == "__main__":
-    main()
+main()
