@@ -71,6 +71,7 @@ def train_one_configuration(name, dropout_rate, weight_decay,
         optimizer, mode="min", factor=0.5, patience=1
     )
     training_history = []
+    training_accuracy_history = []
     validation_history = []
     best_accuracy = 0.0
     best_state = None
@@ -79,6 +80,7 @@ def train_one_configuration(name, dropout_rate, weight_decay,
     for epoch in range(4):
         model.train()
         total_loss = 0.0
+        total_correct = 0
         total_rows = 0
         for images, labels in train_loader:
             images = images.to(device)
@@ -86,21 +88,25 @@ def train_one_configuration(name, dropout_rate, weight_decay,
             optimizer.zero_grad()
             scores = model(images)
             loss = loss_function(scores, labels)
+            total_correct += (scores.argmax(dim=1) == labels).sum().item()
             loss.backward()
             optimizer.step()
             total_loss += loss.item() * labels.size(0)
             total_rows += labels.size(0)
 
         train_loss = total_loss / total_rows
+        train_accuracy = total_correct / total_rows
         validation_loss, validation_accuracy = evaluate(
             model, validation_loader, loss_function, device
         )
         scheduler.step(validation_loss)
         training_history.append(train_loss)
+        training_accuracy_history.append(train_accuracy)
         validation_history.append(validation_loss)
         print(
-            f"{name} epoch {epoch + 1}: train={train_loss:.4f}, "
-            f"validation={validation_loss:.4f}, "
+            f"{name} epoch {epoch + 1}: "
+            f"train_loss={train_loss:.4f}, train_accuracy={train_accuracy:.2%}, "
+            f"validation_loss={validation_loss:.4f}, "
             f"validation_accuracy={validation_accuracy:.2%}"
         )
 
@@ -124,6 +130,7 @@ def train_one_configuration(name, dropout_rate, weight_decay,
         "weight_decay": weight_decay,
         "best_validation_accuracy": best_accuracy,
         "training_history": training_history,
+        "training_accuracy_history": training_accuracy_history,
         "validation_history": validation_history,
         "best_state": best_state,
     }
