@@ -1,17 +1,17 @@
 # Chapter 4 Mini-project · Ghost-text Autocomplete
 
-## Build progression
+## Goal
 
-The interface stays the same while the prediction engine changes:
+Observe next-token prediction through a simple autocomplete interface. The text-entry experience stays the same while the prediction method changes, making it easier to compare a baseline with learned models.
 
-1. **Prefix lookup:** find a known word that begins with the typed prefix.
-2. **N-gram counts:** use the previous character to count likely next characters.
-3. **Tiny GRU:** learn embeddings and a recurrent next-character predictor from a small synthetic corpus.
-4. **Pretrained tiny GPT-2:** optional inference-only extension using a pretrained causal language model.
+## Prediction stages
 
-The standalone `ghost_text.html` shows the prefix baseline with keyboard controls. Press **Tab** to accept a suggestion and **Esc** to dismiss it.
+1. **Prefix lookup:** find a known teaching sentence that begins with the typed text. This is a lookup baseline, not a trained language model.
+2. **N-gram counts:** count which character most often follows the last character in the teaching corpus. This simple baseline uses very little context.
+3. **Tiny GRU:** train a neural model that embeds character IDs and uses a recurrent layer to score the next character from a fixed context window.
+4. **Pretrained tiny GPT-2:** optional inference-only demonstration using a pretrained causal language model.
 
-## Run the classroom model
+## Run the local character model
 
 From the repository root:
 
@@ -20,17 +20,41 @@ python week4/chapter-04-transformers-and-autocomplete/mini-project/train.py
 streamlit run week4/chapter-04-transformers-and-autocomplete/mini-project/app.py
 ```
 
-## Optional pretrained inference
+Training uses the first eight synthetic sentences and reserves the remaining sentences for validation. It records training and validation loss, stops when validation loss stops improving, and saves the best checkpoint plus a learning curve under the ignored `artifacts/` folder.
 
-Install `week4/requirements-transformers.txt`, then run:
+In the app, select an engine, type a prefix and inspect the muted continuation. The suggestion is not inserted automatically; the user must explicitly accept it.
+
+## Standalone keyboard interaction
+
+Open `ghost_text.html` directly in a browser to try the prefix-lookup baseline without Python:
+
+- Type a phrase from the small teaching corpus.
+- Press **Tab** to accept the grey continuation.
+- Press **Esc** to dismiss it.
+- Use **Clear** to start again.
+
+## Optional pretrained inference and API
+
+Install the optional packages:
+
+```bash
+python -m pip install -r week4/requirements-transformers.txt
+```
+
+Run the inference example:
 
 ```bash
 python week4/chapter-04-transformers-and-autocomplete/mini-project/pretrained_inference.py
+```
+
+Start the optional FastAPI service:
+
+```bash
 uvicorn api:app --app-dir week4/chapter-04-transformers-and-autocomplete/mini-project --reload
 ```
 
-The first pretrained run downloads `sshleifer/tiny-gpt2`. The API exposes `GET /health` and `POST /complete`. It reports input/output tensor shapes and latency. CPU is supported; a GPU is optional.
+The first pretrained run downloads `sshleifer/tiny-gpt2`. The API exposes `GET /health` and `POST /complete`; it returns a continuation, input/output tensor shapes and latency. CPU is supported; a GPU is optional.
 
 ## Data and limitations
 
-The GRU corpus is short synthetic classroom text. The pretrained model is a demonstration, not a production coding assistant. Predictions can be wrong, repetitive or inappropriate. Do not train on private student data.
+The GRU uses a short synthetic classroom corpus. It is intentionally too small to behave like a useful production language model. The pretrained model is a demonstration, not a production coding assistant. Outputs can be awkward, repetitive, factually wrong or inappropriate. Do not train on private student data. Prompt engineering and RAG are outside this class.
