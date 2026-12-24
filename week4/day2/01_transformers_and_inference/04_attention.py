@@ -1,11 +1,19 @@
 """
 Week 4, Chapter 4, Lesson 4: Queries, Keys, Values and Multi-Head Attention
 ===========================================================================
-Run:
+Run from the repository root:
   python week4/day2/01_transformers_and_inference/04_attention.py
 
-Attention lets each token position combine information from other positions.
-Query, key and value are three learned views of the same input vectors.
+WHAT IS SELF-ATTENTION (Q, K, V)?
+- Words change meaning depending on surrounding words ("bank" near "river"
+  vs "bank" near "money"). Attention lets each token look at all other tokens
+  in the sequence and pull in relevant context.
+- Every token vector produces three learned views:
+    * Query (Q): what information this token is looking for.
+    * Key   (K): what information each token advertises it has.
+    * Value (V): the actual content passed forward when a Query matches a Key.
+- Multi-head attention runs several Q/K/V lookups in parallel so the model
+  can track grammar, meaning, and position at the same time.
 """
 import torch
 from torch import nn

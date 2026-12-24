@@ -1,11 +1,21 @@
 """
 Week 4, Chapter 3, Lesson 1: Image Tensors, Channels and Normalization
 ======================================================================
-Run:
+Run from the repository root:
   python week4/day1/03_cnns/01_image_tensors.py
 
-PyTorch convolution layers expect a batch of images in this order:
-[batch size, channels, height, width]. We use a small RGB image to inspect it.
+WHAT IS A CNN (Convolutional Neural Network)?
+- In Chapter 1, an MLP flattened a 28x28 image into one long 1D list of 784
+  pixels. Flattening throws away 2D spatial layout (which pixels sit next to
+  each other to form an edge, corner, or ear).
+- A CNN keeps the image as a 2D grid (height x width) with colour channels
+  (3 for RGB: Red, Green, Blue) and slides small learned filters across the
+  image to detect visual patterns regardless of where they appear.
+
+WHAT WE ARE TRYING TO DO HERE:
+- Inspect PyTorch's 4D image batch shape: [batch_size, channels, height, width].
+- See how channel normalization shifts pixel values to a consistent scale.
+- See how unsqueeze(0) wraps a single image into a 1-image batch for inference.
 """
 import torch
 from torchvision import transforms

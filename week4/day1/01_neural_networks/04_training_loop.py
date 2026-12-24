@@ -1,11 +1,18 @@
 """
 Week 4, Chapter 1, Lesson 4: Gradients and the Training Loop
 ===========================================================
-Run:
+Run from the repository root:
   python week4/day1/01_neural_networks/04_training_loop.py
 
-We use a tiny straight-line dataset so students can see each update.
-This is a mechanics demonstration, not a performance benchmark.
+WHAT IS BACKPROPAGATION AND GRADIENT DESCENT?
+- A neural network starts with random weights and makes bad predictions.
+- Backpropagation (loss.backward()) calculates a gradient for every weight:
+  a number telling us whether increasing that weight makes the loss go UP
+  or DOWN.
+- Gradient descent (optimizer.step()) nudges every weight slightly in the
+  direction that lowers the loss. Repeating this loop is "training".
+
+We use a tiny straight-line dataset (y = 2x + 1) so you can watch each update.
 """
 
 import torch
@@ -55,12 +62,13 @@ def demo_2_repeat_updates() -> None:
     inputs = torch.tensor([[1.0], [2.0], [3.0]])
     targets = torch.tensor([[3.0], [5.0], [7.0]])
 
+    # Repeat the exact same 5-step training loop 10 times and watch loss drop.
     for step in range(10):
-        predictions = model(inputs)
-        loss = loss_function(predictions, targets)
-        optimizer.zero_grad()
-        loss.backward()
-        optimizer.step()
+        predictions = model(inputs)          # 1. Forward pass: predict y from x
+        loss = loss_function(predictions, targets)  # 2. Measure mean squared error
+        optimizer.zero_grad()                # 3. Clear gradients from the previous step
+        loss.backward()                      # 4. Compute new gradients via autograd
+        optimizer.step()                     # 5. Update weight and bias to lower loss
         print(f"step {step + 1}: loss={loss.item():.4f}")
 
 

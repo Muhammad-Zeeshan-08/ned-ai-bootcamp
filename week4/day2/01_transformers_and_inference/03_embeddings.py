@@ -1,11 +1,16 @@
 """
 Week 4, Chapter 4, Lesson 3: Embeddings
 ======================================
-Run:
+Run from the repository root:
   python week4/day2/01_transformers_and_inference/03_embeddings.py
 
-An embedding is a trainable lookup table. Each token ID selects one row
-of numbers. The network adjusts these numbers during training.
+WHAT IS AN EMBEDDING?
+- Token IDs like 1, 4, and 9 are arbitrary labels: ID 9 is not "bigger" or
+  more similar to 8 than to 1.
+- An embedding layer (nn.Embedding) is a learned lookup table that turns
+  each integer token ID into a dense vector of decimals (for example, 4 or
+  8 numbers). During training, tokens used in similar contexts learn similar
+  vectors (just like the vectors you compared with cosine similarity in Week 2).
 """
 import torch
 from torch import nn

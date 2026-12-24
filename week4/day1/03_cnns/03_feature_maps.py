@@ -1,11 +1,18 @@
 """
 Week 4, Chapter 3, Lesson 3: Feature Maps and Pooling
 ====================================================
-Run:
+Run from the repository root:
   python week4/day1/03_cnns/03_feature_maps.py
 
-A feature map shows where a convolution filter responds. Pooling reduces
-the height and width so later layers process fewer spatial values.
+WHAT ARE FEATURE MAPS AND POOLING?
+- When a convolution filter scans an image, its output grid is called a
+  feature map: bright values show WHERE that filter's pattern was detected.
+  If a Conv2d layer has 8 filters, it produces 8 feature maps (channels).
+- Pooling (such as MaxPool2d) shrinks each feature map by keeping only the
+  strongest value in each 2x2 patch. That reduces memory/compute and makes
+  the CNN less sensitive to tiny pixel shifts.
+- At the end of a CNN, Flatten turns the small feature maps into a 1D vector
+  so a standard nn.Linear layer can output class scores.
 """
 import torch
 from torch import nn

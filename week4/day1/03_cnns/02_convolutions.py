@@ -1,11 +1,21 @@
 """
 Week 4, Chapter 3, Lesson 2: Convolution Filters
 ================================================
-Run:
+Run from the repository root:
   python week4/day1/03_cnns/02_convolutions.py
 
-A convolution filter is a small grid of learned numbers. It moves over
-an image patch and calculates a new value at each location.
+WHAT IS A CONVOLUTION?
+- A convolution slides a tiny grid of learned weights (a filter / kernel,
+  such as 3x3) across an image one patch at a time.
+- At every stop, it multiplies overlapping pixels by the filter weights and
+  adds them up to produce one output number.
+- Early CNN filters learn simple edges and corners; deeper filters combine
+  those into shapes like wheels, eyes, or wings.
+
+KEY TERMS IN THIS FILE:
+- kernel_size=3: each filter is a 3x3 grid of weights.
+- stride: how many pixels the filter jumps each step (stride=2 shrinks size).
+- padding=1: adds a 1-pixel zero border so edges are not lost and size stays the same.
 """
 import torch
 from torch import nn
@@ -54,10 +64,15 @@ def demo_2_stride_and_padding() -> None:
 def demo_3_activation() -> None:
     """Apply ReLU to the feature map produced by a convolution."""
     print("\n=== Demo 3: ReLU after convolution ===")
+    # torch.randn creates a 1-image, 1-channel, 5x5 grid with BOTH negative and positive numbers.
     images = torch.randn(1, 1, 5, 5)
+    # Conv2d applies 2 learned 3x3 filters -> raw_features can be negative or positive.
     convolution = nn.Conv2d(1, 2, kernel_size=3, padding=1)
     raw_features = convolution(images)
+    # torch.relu replaces every negative number with 0.0 and keeps positive numbers unchanged.
+    # This non-linearity lets stacked CNN layers learn complex shapes instead of flat lines.
     activated_features = torch.relu(raw_features)
+    # .min().item() and .max().item() pull out plain Python floats so we can compare ranges.
     print("raw feature range:", raw_features.min().item(), raw_features.max().item())
     print("after ReLU range:", activated_features.min().item(), activated_features.max().item())
 

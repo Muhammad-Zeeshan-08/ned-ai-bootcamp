@@ -1,11 +1,16 @@
 """
 Week 4, Chapter 1, Lesson 2: Neurons, Layers, Weights and Bias
 ==============================================================
-Run:
+Run from the repository root:
   python week4/day1/01_neural_networks/02_neurons_and_layers.py
 
-A layer is a calculation that transforms input numbers into output numbers.
-Its weights and bias are trainable values. PyTorch stores them as tensors.
+WHAT IS A NEURON AND A LAYER?
+- A neuron takes several input numbers, multiplies each by a learned weight,
+  adds a learned bias, and passes the total through an activation function
+  (like ReLU, which turns negative numbers into 0).
+- A layer (nn.Linear) is simply a group of neurons running side by side on
+  the same inputs. Stacking layers lets a neural network learn curved,
+  complex patterns that a single straight line cannot represent.
 """
 
 import torch

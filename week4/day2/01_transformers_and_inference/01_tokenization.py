@@ -1,11 +1,15 @@
 """
 Week 4, Chapter 4, Lesson 1: Tokenization and Sequence Length
 ============================================================
-Run:
+Run from the repository root:
   python week4/day2/01_transformers_and_inference/01_tokenization.py
 
-A model does not receive the letters as words. A tokenizer converts text
-into a sequence of IDs from a vocabulary.
+WHAT IS TOKENIZATION?
+- Neural networks only understand numbers, not raw text strings.
+- A tokenizer splits text into pieces called tokens (characters here, or
+  subwords like "learn" + "ing" in real LLMs) and maps each token to an
+  integer ID from a fixed vocabulary table.
+- Sequence length is simply how many tokens appear in one input.
 """
 
 

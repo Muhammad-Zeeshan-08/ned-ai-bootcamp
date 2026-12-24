@@ -2,13 +2,17 @@
 Week 4, Chapter 4, Lesson 6: Pretrained Transformer Inference
 ============================================================
 Install the optional packages:
-  python -m pip install -r week4/requirements-transformers.txt
+  pip install -r week4/requirements-transformers.txt
 
-Run:
+Run from the repository root:
   python week4/day2/01_transformers_and_inference/06_pretrained_inference.py
 
-This lesson uses a very small pretrained causal language model. It prints
-token IDs, tensor shapes and generation latency. It does not train a model.
+WHAT IS PRETRAINED INFERENCE?
+- Inference means running an already-trained model on new prompts WITHOUT
+  updating its weights (model.eval() + torch.no_grad()).
+- This lesson loads a tiny pretrained causal Transformer (sshleifer/tiny-gpt2)
+  so you can inspect its real token IDs, input/output tensor shapes, and
+  generation latency on a regular CPU laptop.
 """
 from pathlib import Path
 import sys

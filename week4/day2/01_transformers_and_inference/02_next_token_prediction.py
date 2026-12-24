@@ -1,11 +1,16 @@
 """
 Week 4, Chapter 4, Lesson 2: Predict the Next Token
 ==================================================
-Run:
+Run from the repository root:
   python week4/day2/01_transformers_and_inference/02_next_token_prediction.py
 
-A language model learns from many examples of a context and the token that
-followed it. We start with counts before using a neural network.
+WHAT IS NEXT-TOKEN PREDICTION?
+- Every modern LLM (like GPT or Gemini) is trained on one core task: given
+  the tokens seen so far (the context), predict the probability of the very
+  next token.
+- Before using neural networks, this lesson starts with simple character
+  counts so you can see why looking at only 1 previous character is too
+  short-sighted and why models need longer context.
 """
 from collections import Counter, defaultdict
 

@@ -1,12 +1,17 @@
 """
 Week 4, Chapter 4, Lesson 5: Position and Causal Transformer Blocks
 ==================================================================
-Run:
+Run from the repository root:
   python week4/day2/01_transformers_and_inference/05_tiny_transformer.py
 
-Attention alone does not tell the model which position a token occupies.
-Transformers add positional information. A causal mask prevents a token
-from looking at future positions when predicting the next token.
+WHAT IS A TRANSFORMER?
+- A Transformer stacks repeated blocks of Multi-Head Self-Attention plus a
+  small feed-forward MLP, operating on all tokens in a sequence in parallel.
+- Two extra pieces make next-token prediction work:
+    1. Positional embeddings: added to token embeddings so the model knows
+       word order ("dog bites man" vs "man bites dog").
+    2. Causal mask: blocks every token from peeking at future tokens during
+       training so the model truly predicts the next token from the past only.
 """
 import torch
 from torch import nn

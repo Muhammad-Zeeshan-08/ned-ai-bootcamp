@@ -1,11 +1,21 @@
 """
 Week 4, Chapter 3, Lesson 4: Pretrained Models and Transfer Learning
 ====================================================================
-Run:
+Run from the repository root:
   python week4/day1/03_cnns/04_transfer_learning.py
 
-The first run downloads pretrained ResNet18 weights. Internet is needed
-only for that first download. The model can then be used offline from cache.
+WHAT IS TRANSFER LEARNING?
+- Training a deep CNN like ResNet18 (11 million parameters) from scratch
+  requires hundreds of thousands of images and hours of GPU time.
+- Transfer learning starts from a model already trained on ImageNet (1.2M
+  images, 1,000 classes). Its early layers already know how to spot edges,
+  textures, and object parts.
+- We freeze those pretrained layers (requires_grad = False) and replace only
+  the final linear layer (model.fc) for our 10 new classes, so we train only
+  ~5,130 parameters instead of 11 million.
+
+Note: the first run downloads pretrained ResNet18 weights (~45 MB) into your
+local PyTorch cache. Subsequent runs work offline from cache.
 """
 import torch
 from torch import nn

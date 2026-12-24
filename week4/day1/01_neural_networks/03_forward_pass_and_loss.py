@@ -1,11 +1,15 @@
 """
 Week 4, Chapter 1, Lesson 3: Forward Pass, Logits and Loss
 =========================================================
-Run:
+Run from the repository root:
   python week4/day1/01_neural_networks/03_forward_pass_and_loss.py
 
-A forward pass calculates a prediction. A loss function compares that
-prediction with the known answer. Loss is a number to improve, not accuracy.
+WHAT ARE LOGITS, SOFTMAX, AND LOSS?
+- Forward pass: feeding an input through the network to get raw class scores.
+- Logits: those raw, unscaled output scores (can be negative or positive).
+- Softmax: converts raw logits into probabilities between 0 and 1 that sum to 1.0.
+- Loss (CrossEntropyLoss): a single error number measuring how wrong the
+  model's prediction is compared to the true label. Lower loss = better fit.
 """
 
 import torch
@@ -27,7 +31,9 @@ def demo_1_class_scores() -> None:
 def demo_2_probabilities() -> None:
     """Turn class scores into probabilities that add up to one."""
     print("\n=== Demo 2: Softmax probabilities ===")
+    # What goes in: 4 raw class scores for 1 example -> shape [1, 4].
     logits = torch.tensor([[0.1, 0.2, 1.8, -0.3]])
+    # softmax(dim=1) converts each row into probabilities summing to 1.0.
     probabilities = torch.softmax(logits, dim=1)
 
     print("logits:", logits)
