@@ -1,40 +1,56 @@
-# Capstone · AI Prediction Studio
+# Class 5 · Deep Learning Prediction Demo
 
-Build a reproducible deep-learning demo using the pretrained CNN from Chapter 3. The autocomplete tab is an integration extension from Chapter 4. The two models do not depend on one another.
+Build a small, reproducible deep-learning model and make its predictions available through a Streamlit interface. Choose either a small PyTorch neural network or a transfer-learning model. The starter uses a pretrained ResNet18 adapted to CIFAR-10 as one example route.
 
-## Which files do I edit vs run?
+## Files: what to edit and what to run?
 
-| File | Edit or run? | Purpose |
+| File | Student action | Purpose |
 |---|---|---|
-| `vision.py` | **Edit TODOs 1–3** | Load the pretrained CNN, use its transforms, validate and score images |
-| `autocomplete.py` | **Edit TODOs 1–4** | Load the character model and generate a continuation |
-| `app.py` | **Edit TODO 4** | Connect inference functions to the Streamlit interface |
-| `tests/test_inference_contracts.py` | **Run and extend** | Check input validation and output contracts |
-| `MODEL_CARD.md` | **Complete** | Document intended use, data, metrics and limitations |
-| `README.md` | **Complete** | Add environment, run steps and example predictions |
+| `vision.py` | Complete TODOs 1–3 | Load the trained CNN, apply matching transforms, validate and classify an image |
+| `app.py` | Read and extend if needed | Provide the Streamlit upload and prediction interface |
+| `tests/test_inference_contracts.py` | Run and extend | Check image validation and inference contracts |
+| `MODEL_CARD.md` | Complete | Record intended use, data, metrics and limitations |
+| `README.md` | Complete | Record setup, training, evaluation and run instructions |
 
-## Setup and run
+The Chapter 3 training script creates the example checkpoint. It uses a small balanced CIFAR-10 subset, so results are for teaching and are not a benchmark.
 
-From the repository root, activate the Week 4 environment and train the two chapter models:
+## Setup and train
+
+From the repository root, activate the Week 4 environment and install the requirements:
 
 ```bash
 python -m pip install -r week4/requirements.txt
-python week4/chapter-03-cnns/mini-project/train.py
-python week4/chapter-04-transformers-and-autocomplete/mini-project/train.py
+python week4/chapter-03-cnns/mini-project/train.py --per-class 30 --epochs 2
 ```
 
-Then implement the TODOs and run:
+The first run downloads CIFAR-10 and the pretrained ResNet18 weights. The checkpoint is saved under:
+
+```text
+week4/chapter-03-cnns/mini-project/artifacts/resnet18_cifar10_best.pt
+```
+
+For a CPU-only laptop, reduce the workload:
 
 ```bash
-python -m pytest -q week4/capstone-ai-prediction-studio/tests
+python week4/chapter-03-cnns/mini-project/train.py --per-class 10 --epochs 1
+```
+
+## Run the app
+
+Complete the TODOs in `vision.py`, then launch Streamlit from the repository root:
+
+```bash
 streamlit run week4/capstone-ai-prediction-studio/app.py
 ```
 
-The CNN checkpoint is written to `week4/chapter-03-cnns/mini-project/artifacts/`. The text checkpoint is written to `week4/chapter-04-transformers-and-autocomplete/mini-project/artifacts/`. Generated checkpoints are ignored by Git; train them locally before launching the app.
+Upload a PNG or JPEG image. The app validates that it can be decoded, applies the preprocessing paired with the pretrained weights, and displays the predicted class and confidence. The class names correspond to CIFAR-10; unrelated images may receive misleading predictions.
 
-## Two-day integration route
+## Verify
 
-- Day 1: make each inference function work independently, validate tensor shapes and preprocessing, and inspect saved checkpoints.
-- Day 2: integrate the two paths into Streamlit, add validation/error states, run tests and held-out evaluation, then document and demo.
+```bash
+python -m pytest -q week4/capstone-ai-prediction-studio/tests
+```
 
-The detailed sprint schedule and rubric are in [PROJECT-BRIEF.md](PROJECT-BRIEF.md).
+## What to document
+
+Record the dataset source and licence, class labels, train/validation/test split, baseline, training settings, selected checkpoint, validation and held-out test metrics, class-wise errors, example predictions, device and known limitations. Do not commit downloaded data or model checkpoints.
