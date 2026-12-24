@@ -1,12 +1,19 @@
 """
 Week 4, Chapter 1 Mini-project: Handwritten Digit Classifier
 ============================================================
-Run from the repository root:
-  python week4/chapter-01-neural-networks/mini-project/train.py
+PROBLEM STATEMENT:
+A postal sorting office needs a small, reproducible neural network to classify
+28x28 grayscale handwritten digits (0 to 9) and beat a simple majority-class
+baseline.
 
-The model learns from MNIST handwritten digits. We reserve validation rows
-for choosing the best checkpoint, then use the test set once at the end.
-The first baseline always predicts the most common training label.
+WHAT WE ARE TRYING TO ACHIEVE:
+- Build a PyTorch MLP (nn.Module) and train it with a clean train/val loop.
+- Compare against a majority-class baseline on the exact same split.
+- Plot learning curves, save the best validation checkpoint, and evaluate the
+  reserved MNIST test set once at the end.
+
+Run from the repository root (with week4/.venv active):
+  python week4/chapter-01-neural-networks/mini-project/train.py
 """
 
 from pathlib import Path

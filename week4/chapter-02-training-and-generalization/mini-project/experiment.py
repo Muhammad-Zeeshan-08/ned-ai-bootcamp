@@ -1,12 +1,20 @@
 """
 Week 4, Chapter 2 Mini-project: Controlled MNIST Experiments
 ============================================================
-Run from the repository root:
-  python week4/chapter-02-training-and-generalization/mini-project/experiment.py
+PROBLEM STATEMENT:
+On a small 10,000-image training set, a plain neural network quickly memorizes
+training examples while validation loss stalls. We need controlled, single-change
+experiments to measure whether dropout or weight decay genuinely improves
+generalization.
 
-All experiments use the same training and validation rows. Each comparison
-changes one setting from the baseline so students can interpret the result.
-The reserved MNIST test set is not used to choose a configuration.
+WHAT WE ARE TRYING TO ACHIEVE:
+- Compare baseline, dropout_only, and weight_decay_only on the exact same
+  training and validation rows with the same random seed.
+- Track train/val curves, apply LR scheduling and early stopping, and save the
+  winning validation checkpoint without touching the reserved test set.
+
+Run from the repository root (with week4/.venv active):
+  python week4/chapter-02-training-and-generalization/mini-project/experiment.py
 """
 from pathlib import Path
 import csv

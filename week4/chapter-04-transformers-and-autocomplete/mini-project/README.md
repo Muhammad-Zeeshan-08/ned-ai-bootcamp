@@ -1,8 +1,14 @@
 # Chapter 4 Mini-project · Ghost-text Autocomplete
 
-## Goal
+## Problem Statement
+> Modern coding and writing tools suggest the next few words as faint ghost text while you type, without taking over your cursor. To understand how next-token prediction actually works under the hood before building LLM apps in Module 5, your team builds one shared autocomplete UI and swaps the prediction engine from simple lookup rules up to a trained neural model and a pretrained Transformer.
 
-Observe next-token prediction through a simple autocomplete interface. The text-entry experience stays the same while the prediction method changes, making it easier to compare a baseline with learned models.
+## What We Are Trying to Achieve
+- Compare four prediction engines behind the exact same UI: prefix lookup, n-gram counts, a small trained PyTorch character model, and an optional pretrained `sshleifer/tiny-gpt2` Transformer.
+- Inspect token IDs, input/output tensor shapes, temperature sampling, latency, and real failure cases (such as out-of-domain prompts).
+- Practice serving pretrained model inference behind an optional FastAPI endpoint (`POST /complete`) and a Streamlit UI.
+
+For the guided student exercise, see [lab4_attention_and_inference.md](../lab4_attention_and_inference.md).
 
 ## Prediction stages
 
@@ -22,7 +28,7 @@ streamlit run week4/chapter-04-transformers-and-autocomplete/mini-project/app.py
 
 Training uses the first eight synthetic sentences and reserves the remaining sentences for validation. It records training and validation loss, stops when validation loss stops improving, and saves the best checkpoint plus a learning curve under the ignored `artifacts/` folder.
 
-In the app, select an engine, type a prefix and inspect the muted continuation. The suggestion is not inserted automatically; the user must explicitly accept it.
+In the app, select an engine, type a prefix and inspect the muted continuation. The suggestion is not inserted automatically, so the user must explicitly accept it.
 
 ## Standalone keyboard interaction
 
@@ -53,7 +59,7 @@ Start the optional FastAPI service:
 uvicorn api:app --app-dir week4/chapter-04-transformers-and-autocomplete/mini-project --reload
 ```
 
-The first pretrained run downloads `sshleifer/tiny-gpt2`. The API exposes `GET /health` and `POST /complete`; it returns a continuation, input/output tensor shapes and latency. CPU is supported; a GPU is optional.
+The first pretrained run downloads `sshleifer/tiny-gpt2`. The API exposes `GET /health` and `POST /complete`, returning a continuation, input/output tensor shapes, and latency. CPU is supported, and a GPU is optional.
 
 ## Data and limitations
 

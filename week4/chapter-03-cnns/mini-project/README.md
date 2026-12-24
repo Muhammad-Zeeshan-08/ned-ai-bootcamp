@@ -1,8 +1,14 @@
 # Chapter 3 Mini-project · CIFAR-10 Transfer Learning
 
-## Goal
+## Problem Statement
+> A logistics warehouse wants to classify incoming photos into 10 everyday object categories (CIFAR-10: airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck) using only a small labeled dataset and a CPU laptop. Training a deep CNN from scratch would overfit and take hours, so the team adapts a pretrained ResNet18 backbone with matching image preprocessing.
 
-Adapt a pretrained ResNet18 image classifier to CIFAR-10's ten image classes. The task demonstrates the full transfer-learning workflow: prepare images, freeze a pretrained backbone, train a new output layer, choose a checkpoint with validation data and inspect held-out errors.
+## What We Are Trying to Achieve
+- Reuse a pretrained ResNet18 feature extractor by freezing its ~11M backbone weights and training a new 10-class linear head.
+- Apply random crop/flip augmentation to training images only while keeping validation and test transforms deterministic.
+- Compare against a majority-class baseline, inspect per-class precision/recall/F1 and a confusion matrix, and save the best checkpoint (`artifacts/resnet18_cifar10_best.pt`) for the Class 5 Streamlit app.
+
+For the guided student exercise, see [lab3_resnet_transfer_learning.md](../lab3_resnet_transfer_learning.md).
 
 ## Run from the repository root
 
@@ -27,7 +33,7 @@ python week4/chapter-03-cnns/mini-project/train.py --per-class 10 --epochs 1
 ## What the script does
 
 1. Loads the pretrained ResNet18 weights and obtains the matching preprocessing configuration.
-2. Applies random crop/flip augmentation only to training images; validation and test images use deterministic inference transforms.
+2. Applies random crop/flip augmentation only to training images, while validation and test images use deterministic inference transforms.
 3. Builds balanced training, validation and held-out test subsets.
 4. Calculates a simple majority-class baseline on the validation set.
 5. Freezes the pretrained backbone, replaces the final layer with a ten-class classifier and trains it.

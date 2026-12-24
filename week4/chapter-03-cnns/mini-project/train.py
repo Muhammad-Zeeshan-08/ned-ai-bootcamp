@@ -1,14 +1,20 @@
 """
 Week 4, Chapter 3 Mini-project: CIFAR-10 Transfer Learning
 =========================================================
-Run from the repository root:
+PROBLEM STATEMENT:
+A logistics warehouse wants to classify photos into 10 object categories
+(CIFAR-10) using a small labeled subset and a CPU laptop, where training a
+deep CNN from scratch would overfit and take hours.
+
+WHAT WE ARE TRYING TO ACHIEVE:
+- Freeze a pretrained ResNet18 backbone and train a new 10-class linear head
+  (with optional --fine-tune to unfreeze layer4).
+- Compare against a majority-class baseline, inspect class-wise metrics and a
+  confusion matrix, and save the best validation checkpoint for Class 5.
+
+Run from the repository root (with week4/.venv active):
   python week4/chapter-03-cnns/mini-project/train.py
   python week4/chapter-03-cnns/mini-project/train.py --fine-tune
-
-We start from a pretrained ResNet18. By default, its image features are frozen
-and only the new ten-class output layer is trained. The optional --fine-tune
-flag also updates the final ResNet block. We compare with a majority-class
-baseline, select using validation data, and open the test subset once.
 """
 
 from pathlib import Path

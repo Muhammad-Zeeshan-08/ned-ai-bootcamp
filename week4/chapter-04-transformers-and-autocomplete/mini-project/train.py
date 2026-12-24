@@ -1,12 +1,19 @@
 """
 Week 4, Chapter 4 Mini-project: Train a Tiny Next-Character Model
 =================================================================
-Run from the repository root:
-  python week4/chapter-04-transformers-and-autocomplete/mini-project/train.py
+PROBLEM STATEMENT:
+Before building LLM apps in Module 5, we want to see how next-token prediction
+works from scratch by training a small neural model to predict the next
+character for a ghost-text autocomplete UI.
 
-The first eight teaching sentences train the model. The remaining sentences
-are held out for validation. This is a tiny demonstration of next-token
-training, not a benchmark or a production language model.
+WHAT WE ARE TRYING TO ACHIEVE:
+- Split the tiny synthetic corpus into training sentences (first 8) and
+  validation sentences (remaining 3).
+- Train a character-level embedding + GRU model with early stopping and save
+  the best validation checkpoint and learning curve for the Streamlit app.
+
+Run from the repository root (with week4/.venv active):
+  python week4/chapter-04-transformers-and-autocomplete/mini-project/train.py
 """
 from pathlib import Path
 import json
