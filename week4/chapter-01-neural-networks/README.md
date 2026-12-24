@@ -1,27 +1,40 @@
 # Chapter 1 · Neural Networks & PyTorch Foundations
 
-**Learning outcome:** explain tensors, layers, weights, bias, activations, forward pass, loss and a basic training loop.
+**Learning outcome:** explain tensors, shapes, dtypes, devices, neurons, layers, weights, bias, activations, forward pass, logits, loss, gradients and a basic PyTorch training loop.
+
+## Before you start
+
+Use the Python environment described in [Week 4 setup](../README.md). Run commands from the repository root. The lesson scripts use small made-up examples first, then connect the same calculations to handwritten-digit classification.
 
 ## Lessons
-Run the scripts in order from the repository root. Each file has small `demo_1()` blocks so the trainer can reveal one idea at a time.
 
-1. `lessons/01_tensors.py` · image tensors, shapes, dtypes and devices.
-2. `lessons/02_neurons_and_layers.py` · calculate a neuron by hand, then inspect `nn.Linear`.
-3. `lessons/03_forward_pass_and_loss.py` · class scores, softmax and cross-entropy.
-4. `lessons/04_training_loop.py` · gradients, SGD and parameter updates.
+Run these files in order:
+
+1. `python week4/chapter-01-neural-networks/lessons/01_tensors.py` — build from a scalar to a vector, matrix and 3D tensor; compare PyTorch tensors with NumPy arrays and Pandas DataFrames; inspect image shapes, dtype and device. The default run demonstrates the student-marks table. Open the file and run the other demos in `main()` to explore the remaining examples.
+2. `python week4/chapter-01-neural-networks/lessons/02_neurons_and_layers.py` — calculate a neuron's weighted sum and bias by hand, then reproduce it with `nn.Linear` and ReLU.
+3. `python week4/chapter-01-neural-networks/lessons/03_forward_pass_and_loss.py` — inspect ten class scores (logits), convert scores to probabilities with softmax, and calculate cross-entropy loss from raw logits and the correct class ID.
+4. `python week4/chapter-01-neural-networks/lessons/04_training_loop.py` — calculate predictions and loss, clear old gradients, run `backward()`, and let SGD update model parameters.
+
+Each file begins with a description and run command. Read the comments beside each operation; they explain what the input represents and what the printed result means. Some scripts keep one demonstration active by default. To run another demonstration, uncomment its function call in `main()`.
 
 ## Mini-project · MNIST digit classifier
 
-Run `python week4/chapter-01-neural-networks/mini-project/train.py`.
+Run:
 
-The script:
-- uses a majority-class baseline;
-- splits training rows into train and validation before learning;
-- trains an MLP with a DataLoader and PyTorch autograd;
-- plots training and validation loss;
+```bash
+python week4/chapter-01-neural-networks/mini-project/train.py
+```
+
+MNIST contains 28 × 28 grayscale images of handwritten digits from 0 to 9. The training script:
+
+- calculates a majority-class baseline before fitting the neural network;
+- separates training and validation examples;
+- uses a Dataset and DataLoader to provide batches of images and labels;
+- trains a small multilayer perceptron (MLP) with PyTorch autograd;
+- records training and validation loss and saves a learning curve;
 - saves the best validation checkpoint;
-- opens the reserved test set once after model selection.
+- evaluates the reserved test set after model selection.
 
-Outputs are written to the ignored `mini-project/artifacts/` folder. The script selects CUDA when available and runs on CPU otherwise.
+Outputs are written to the ignored `mini-project/artifacts/` folder. The script uses CUDA when available and falls back to CPU.
 
-**Try changing:** hidden-layer size, batch size, learning rate, dropout and number of epochs. Change one setting at a time and record what happens.
+**Try changing:** hidden-layer size, batch size, learning rate, dropout and number of epochs. Write down what you expect before running each experiment. Change one setting at a time and compare validation results.
