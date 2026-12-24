@@ -1,18 +1,16 @@
 """
 Week 4, Chapter 1, Lesson 1: Understanding Tensors
 ==================================================
-First-time setup from the repository root (create venv, activate, install packages):
-  macOS / Linux:
-    python3 -m venv week4/.venv
-    source week4/.venv/bin/activate
-    python -m pip install -r week4/requirements.txt
+First-time setup (install Week 4 packages once before running):
+  # If you already have an active .venv (from Weeks 1, 2, or 3):
+  pip install -r week4/requirements.txt
 
-  Windows PowerShell:
-    py -3.12 -m venv week4/.venv
-    week4\\.venv\\Scripts\\Activate.ps1
-    python -m pip install -r week4/requirements.txt
+  # Or create a fresh Week 4 environment (from repo root):
+  python3 -m venv week4/.venv
+  source week4/.venv/bin/activate        # Windows PowerShell: week4\\.venv\\Scripts\\Activate.ps1
+  pip install -r week4/requirements.txt
 
-Run from the repository root (with week4/.venv active):
+Run from the repository root:
   python week4/day1/01_neural_networks/01_tensors.py
 
 Run ONE focused demo at a time (uncomment the next demo inside main()).

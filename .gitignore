@@ -11,7 +11,8 @@ artifacts/
 *.joblib
 .DS_Store
 
-# Week 4 downloaded datasets and model checkpoints
-/week4/**/data/
+# Week 4 downloaded datasets and model checkpoints (keep data/README.md tracked)
+/week4/**/data/*
+!/week4/**/data/README.md
 /week4/**/artifacts/
 *.pt

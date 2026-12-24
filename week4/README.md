@@ -36,20 +36,14 @@ Each chapter includes a README, runnable lessons and a practical exercise. Read 
 
 Python 3.12 is recommended.
 
-### macOS / Linux
-
 ```bash
+# If you already have an active .venv (from Weeks 1, 2, or 3):
+pip install -r week4/requirements.txt
+
+# Or create a fresh Week 4 environment (from repo root):
 python3 -m venv week4/.venv
-source week4/.venv/bin/activate
-python -m pip install -r week4/requirements.txt
-```
-
-### Windows PowerShell
-
-```powershell
-py -3.12 -m venv week4/.venv
-week4\.venv\Scripts\Activate.ps1
-python -m pip install -r week4/requirements.txt
+source week4/.venv/bin/activate        # Windows PowerShell: week4\.venv\Scripts\Activate.ps1
+pip install -r week4/requirements.txt
 ```
 
 The MLP and character-level teaching model run on CPU. CNN transfer learning is designed for a small sample and supports CPU; Colab GPU is optional. The pretrained Transformer inference demo requires an optional download:
