@@ -60,7 +60,7 @@ def predict(image, model, image_transform, class_names):
         values, indices = probabilities.topk(3, dim=1)
 
     return [
-        {"class": class_names[index], "probability": float(value)}
+        {"class": class_names[int(index)], "probability": float(value)}
         for value, index in zip(values[0].cpu(), indices[0].cpu())
     ]
 
