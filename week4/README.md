@@ -24,10 +24,10 @@ The approved detailed checklist is in [DAILY-PLAN.md](DAILY-PLAN.md). Module 4 h
 
 ## Directory map
 
-- `chapter-01-neural-networks/`: tensors, layers, forward pass, loss, training loop and MLP mini-project.
-- `chapter-02-training-and-generalization/`: validation, overfitting, regularization, checkpointing and controlled experiments.
-- `chapter-03-cnns/`: image tensors, convolutions, feature maps, pretrained backbones and image-classifier mini-project.
-- `chapter-04-transformers-and-autocomplete/`: tokenization, next-token prediction, embeddings, attention and pretrained inference. The autocomplete UI is a learning demonstration for Class 4, not a required Class 5 project component.
+- `chapter-01-neural-networks/`: tensors, layers, forward pass, loss, training loop, MLP mini-project, and [lab1_mlp_digits.md](chapter-01-neural-networks/lab1_mlp_digits.md).
+- `chapter-02-training-and-generalization/`: validation, overfitting, regularization, checkpointing, controlled experiments, and [lab2_controlled_experiment.md](chapter-02-training-and-generalization/lab2_controlled_experiment.md).
+- `chapter-03-cnns/`: image tensors, convolutions, feature maps, pretrained backbones, image-classifier mini-project, and [lab3_resnet_transfer_learning.md](chapter-03-cnns/lab3_resnet_transfer_learning.md).
+- `chapter-04-transformers-and-autocomplete/`: tokenization, next-token prediction, embeddings, attention, pretrained inference, and [lab4_attention_and_inference.md](chapter-04-transformers-and-autocomplete/lab4_attention_and_inference.md). The autocomplete UI is a learning demonstration for Class 4, not a required Class 5 project component.
 - `capstone-ai-prediction-studio/`: Class 5 Streamlit image-prediction starter using the Chapter 3 checkpoint.
 
 Each chapter includes a README, runnable lessons and a practical exercise. Read the chapter README before running its scripts; it explains the purpose, command and expected result.

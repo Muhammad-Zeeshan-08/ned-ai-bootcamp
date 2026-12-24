@@ -27,12 +27,14 @@ class ExperimentMLP(nn.Module):
 
     def __init__(self, dropout_rate: float):
         super().__init__()
+        # Flatten turns each [1, 28, 28] grayscale image into a 784-number row.
         self.flatten = nn.Flatten()
+        # Sequential runs each layer in order: Linear -> ReLU -> Dropout -> Linear.
         self.layers = nn.Sequential(
-            nn.Linear(784, 128),
-            nn.ReLU(),
-            nn.Dropout(dropout_rate),
-            nn.Linear(128, 10),
+            nn.Linear(784, 128),        # 784 pixels in -> 128 hidden features out
+            nn.ReLU(),                  # Zero out negative numbers so the model can learn curves
+            nn.Dropout(dropout_rate),   # Randomly mute neurons during training to reduce overfitting
+            nn.Linear(128, 10),         # 128 hidden features -> 10 raw digit scores (logits)
         )
 
     def forward(self, images):
@@ -42,17 +44,22 @@ class ExperimentMLP(nn.Module):
 
 def evaluate(model, loader, loss_function, device):
     """Measure loss and accuracy without changing the model."""
+    # eval() turns off dropout so every neuron contributes during validation.
     model.eval()
     loss_total = 0.0
     correct = 0
     row_count = 0
+    # no_grad() skips gradient tracking: faster and uses less memory at validation time.
     with torch.no_grad():
         for images, labels in loader:
             images = images.to(device)
             labels = labels.to(device)
+            # Forward pass: images [B, 1, 28, 28] -> raw class scores [B, 10].
             scores = model(images)
             loss = loss_function(scores, labels)
+            # Multiply batch average loss by batch size so every row is weighted equally.
             loss_total += loss.item() * labels.size(0)
+            # argmax(1) picks the digit index (0..9) with the highest score for each image.
             correct += (scores.argmax(1) == labels).sum().item()
             row_count += labels.size(0)
     return loss_total / row_count, correct / row_count
@@ -61,12 +68,16 @@ def evaluate(model, loader, loss_function, device):
 def train_one_configuration(name, dropout_rate, weight_decay,
                             train_loader, validation_loader, device):
     """Train one configuration and keep its best validation checkpoint."""
+    # Reset the random seed before every run so all configurations start from identical weights.
     torch.manual_seed(42)
     model = ExperimentMLP(dropout_rate).to(device)
+    # CrossEntropyLoss compares raw scores (logits) against true integer class labels (0..9).
     loss_function = nn.CrossEntropyLoss()
+    # AdamW updates weights using gradients and gently shrinks large weights via weight_decay.
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=0.001, weight_decay=weight_decay
     )
+    # ReduceLROnPlateau halves the learning rate if validation loss stops falling.
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
         optimizer, mode="min", factor=0.5, patience=1
     )
@@ -78,6 +89,7 @@ def train_one_configuration(name, dropout_rate, weight_decay,
     patience_count = 0
 
     for epoch in range(4):
+        # train() re-enables dropout for the training pass.
         model.train()
         total_loss = 0.0
         total_correct = 0
@@ -85,11 +97,16 @@ def train_one_configuration(name, dropout_rate, weight_decay,
         for images, labels in train_loader:
             images = images.to(device)
             labels = labels.to(device)
+            # 1. Clear old gradients from the previous batch (PyTorch accumulates by default).
             optimizer.zero_grad()
+            # 2. Forward pass: compute predicted scores for this batch.
             scores = model(images)
+            # 3. Compute how wrong the predictions are.
             loss = loss_function(scores, labels)
             total_correct += (scores.argmax(dim=1) == labels).sum().item()
+            # 4. Backward pass: compute gradients for every weight and bias.
             loss.backward()
+            # 5. Optimizer step: nudge weights in the direction that lowers loss.
             optimizer.step()
             total_loss += loss.item() * labels.size(0)
             total_rows += labels.size(0)
@@ -99,6 +116,7 @@ def train_one_configuration(name, dropout_rate, weight_decay,
         validation_loss, validation_accuracy = evaluate(
             model, validation_loader, loss_function, device
         )
+        # Tell the learning-rate scheduler the latest validation loss.
         scheduler.step(validation_loss)
         training_history.append(train_loss)
         training_accuracy_history.append(train_accuracy)
@@ -110,6 +128,7 @@ def train_one_configuration(name, dropout_rate, weight_decay,
             f"validation_accuracy={validation_accuracy:.2%}"
         )
 
+        # Save a CPU copy of the weights whenever validation accuracy reaches a new high.
         if validation_accuracy > best_accuracy:
             best_accuracy = validation_accuracy
             best_state = {
@@ -120,6 +139,7 @@ def train_one_configuration(name, dropout_rate, weight_decay,
         else:
             patience_count += 1
 
+        # Early stopping: stop training if validation accuracy did not improve for 2 epochs.
         if patience_count >= 2:
             print(name, "early stopping")
             break

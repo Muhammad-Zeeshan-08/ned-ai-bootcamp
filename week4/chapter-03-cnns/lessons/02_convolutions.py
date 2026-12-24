@@ -14,7 +14,10 @@ from torch import nn
 def demo_1_convolution_shape() -> None:
     """Apply two 3-by-3 filters to a batch of grayscale images."""
     print("=== Demo 1: Convolution output shape ===")
+    # What goes in: 4 grayscale images (1 channel), each 8x8 pixels -> shape [4, 1, 8, 8].
     images = torch.rand(4, 1, 8, 8)
+    # Conv2d slides 2 learned 3x3 filters across the image.
+    # padding=1 adds a 1-pixel zero border so the 8x8 height and width stay 8x8.
     convolution = nn.Conv2d(
         in_channels=1,
         out_channels=2,
@@ -22,6 +25,7 @@ def demo_1_convolution_shape() -> None:
         padding=1,
         stride=1,
     )
+    # What comes out: [4, 2, 8, 8] -> 4 images, 2 feature maps (one per filter), 8x8 each.
     feature_maps = convolution(images)
     print("input shape:", images.shape)
     print("number of filters:", convolution.out_channels)
@@ -33,6 +37,10 @@ def demo_2_stride_and_padding() -> None:
     """Compare how stride and padding change the output dimensions."""
     print("\n=== Demo 2: Stride and padding ===")
     images = torch.rand(1, 1, 8, 8)
+    # Compare how step size (stride) and zero border (padding) control output height/width:
+    # - stride=1, padding=0 shrinks 8x8 -> 6x6
+    # - stride=2, padding=0 jumps 2 pixels at a time -> 3x3
+    # - stride=1, padding=1 preserves 8x8 -> 8x8
     normal_stride = nn.Conv2d(1, 1, kernel_size=3, stride=1, padding=0)
     larger_stride = nn.Conv2d(1, 1, kernel_size=3, stride=2, padding=0)
     same_padding = nn.Conv2d(1, 1, kernel_size=3, stride=1, padding=1)

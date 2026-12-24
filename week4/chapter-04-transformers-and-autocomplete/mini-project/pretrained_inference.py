@@ -29,9 +29,11 @@ def load_pretrained_model():
         ) from error
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    # Download (or load from local cache) the matching tokenizer and pretrained weights.
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
     model = AutoModelForCausalLM.from_pretrained(MODEL_NAME)
     model.to(device)
+    # eval() disables training-only behavior such as dropout during inference.
     model.eval()
     return tokenizer, model, device
 
@@ -43,8 +45,11 @@ def generate_completion(prompt, tokenizer, model, device, max_new_tokens=24):
     input_ids = encoded["input_ids"].to(device)
     attention_mask = encoded["attention_mask"].to(device)
 
+    # Measure wall-clock inference latency with gradients disabled.
     start_time = perf_counter()
     with torch.no_grad():
+        # generate() predicts one next token at a time up to max_new_tokens.
+        # temperature controls randomness; top_k and top_p trim unlikely tokens.
         generated_ids = model.generate(
             input_ids=input_ids,
             attention_mask=attention_mask,

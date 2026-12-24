@@ -15,6 +15,8 @@ from torchvision.models import ResNet18_Weights, resnet18
 def demo_1_load_pretrained_model() -> None:
     """Load ResNet18 and inspect its input transforms and output layer."""
     print("=== Demo 1: Pretrained ResNet18 ===")
+    # Load ResNet18 pretrained on ImageNet (1,000 object categories).
+    # weights.transforms() gives the exact resize, crop, and RGB normalization ResNet18 expects.
     weights = ResNet18_Weights.DEFAULT
     model = resnet18(weights=weights)
     print("weight set:", weights)
@@ -25,6 +27,8 @@ def demo_1_load_pretrained_model() -> None:
 def demo_2_freeze_backbone() -> None:
     """Freeze the pretrained feature extractor and replace its classifier."""
     print("\n=== Demo 2: Freeze the backbone ===")
+    # Load ResNet18 pretrained on ImageNet (1,000 object categories).
+    # weights.transforms() gives the exact resize, crop, and RGB normalization ResNet18 expects.
     weights = ResNet18_Weights.DEFAULT
     model = resnet18(weights=weights)
 
@@ -52,9 +56,11 @@ def demo_3_unfreeze_last_block() -> None:
     for parameter in model.parameters():
         parameter.requires_grad = False
 
+    # Unfreeze only layer4 (the highest-level visual features) to adapt gently to our dataset.
     for parameter in model.layer4.parameters():
         parameter.requires_grad = True
 
+    # Replace the 1,000-class ImageNet head with a new 10-class linear layer (trainable by default).
     model.fc = nn.Linear(model.fc.in_features, 10)
     trainable_names = [
         name for name, parameter in model.named_parameters()

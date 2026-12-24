@@ -25,6 +25,7 @@ ARTIFACTS = HERE / "artifacts"
 
 def evaluate(model, loader, device):
     """Calculate average next-character loss without updating weights."""
+    # Switch to evaluation mode and disable gradients for fast, read-only scoring.
     model.eval()
     total_loss = 0.0
     total_tokens = 0
@@ -32,6 +33,7 @@ def evaluate(model, loader, device):
         for contexts, targets in loader:
             contexts = contexts.to(device)
             targets = targets.to(device)
+            # Forward pass: context IDs [B, BLOCK_SIZE] -> next-character scores [B, vocab_size].
             scores = model(contexts)
             loss = torch.nn.functional.cross_entropy(scores, targets)
             total_loss += loss.item() * targets.size(0)
@@ -41,22 +43,26 @@ def evaluate(model, loader, device):
 
 def main():
     """Train on the first sentences and choose the best validation checkpoint."""
+    # Fix seeds so every student gets reproducible training curves.
     random.seed(42)
     torch.manual_seed(42)
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("device:", device)
 
+    # Split at the sentence level so validation sentences are genuinely unseen during training.
     training_sentences = CORPUS[:8]
     validation_sentences = CORPUS[8:]
     train_contexts, train_targets = make_context_pairs(training_sentences)
     validation_contexts, validation_targets = make_context_pairs(validation_sentences)
 
+    # Wrap (context, target) tensor pairs into DataLoaders for mini-batch iteration.
     train_data = TensorDataset(train_contexts, train_targets)
     validation_data = TensorDataset(validation_contexts, validation_targets)
     train_loader = DataLoader(train_data, batch_size=32, shuffle=True)
     validation_loader = DataLoader(validation_data, batch_size=64)
 
+    # Build the character model and AdamW optimizer.
     model = TinyCharModel(vocabulary_size=len(CHARS)).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.01, weight_decay=0.0001)
     training_losses = []
@@ -73,6 +79,7 @@ def main():
         for contexts, targets in train_loader:
             contexts = contexts.to(device)
             targets = targets.to(device)
+            # Standard 5-step PyTorch update: zero_grad -> forward -> loss -> backward -> step.
             optimizer.zero_grad()
             scores = model(contexts)
             loss = torch.nn.functional.cross_entropy(scores, targets)
@@ -90,6 +97,7 @@ def main():
             f"validation_loss={validation_loss:.4f}"
         )
 
+        # Keep a CPU snapshot of the weights whenever validation loss hits a new low.
         if validation_loss < best_validation_loss:
             best_validation_loss = validation_loss
             best_state = {
@@ -100,10 +108,12 @@ def main():
         else:
             epochs_without_improvement += 1
 
+        # Stop early if validation loss stops improving to avoid memorizing the 8 training sentences.
         if epochs_without_improvement >= patience:
             print("Early stopping: validation loss did not improve.")
             break
 
+    # Save weights plus vocabulary metadata so inference can recreate the exact mapping.
     checkpoint_path = ARTIFACTS / "tiny_char_model.pt"
     torch.save(
         {

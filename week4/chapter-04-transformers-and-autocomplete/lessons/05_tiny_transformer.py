@@ -35,6 +35,8 @@ def demo_2_causal_attention_mask() -> None:
     """Create a mask that blocks each position from seeing future tokens."""
     print("\n=== Demo 2: Causal mask ===")
     sequence_length = 5
+    # torch.triu(..., diagonal=1) puts True above the main diagonal:
+    # row i cannot attend to any column j > i (blocking future tokens).
     mask = torch.triu(
         torch.ones(sequence_length, sequence_length, dtype=torch.bool),
         diagonal=1,
@@ -46,14 +48,16 @@ def demo_2_causal_attention_mask() -> None:
 def demo_3_transformer_encoder_shape() -> None:
     """Pass a batch of token vectors through a small Transformer encoder."""
     print("\n=== Demo 3: Transformer encoder ===")
+    # One Transformer block combines multi-head self-attention + a 2-layer feed-forward network.
     layer = nn.TransformerEncoderLayer(
-        d_model=32,
-        nhead=4,
-        dim_feedforward=64,
-        batch_first=True,
+        d_model=32,          # Embedding size per token
+        nhead=4,             # Number of parallel attention heads
+        dim_feedforward=64,  # Hidden width of the per-token MLP inside the block
+        batch_first=True,    # Input shape is [batch, sequence_length, d_model]
         dropout=0.0,
     )
     encoder = nn.TransformerEncoder(layer, num_layers=1)
+    # What goes in: [2, 6, 32] token vectors + [6, 6] causal mask -> what comes out: [2, 6, 32].
     token_vectors = torch.randn(2, 6, 32)
     causal_mask = torch.triu(
         torch.ones(6, 6, dtype=torch.bool), diagonal=1

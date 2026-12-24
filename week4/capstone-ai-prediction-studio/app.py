@@ -1,8 +1,7 @@
 """
 Class 5 · Deep Learning Prediction Demo
 ========================================
-Run from the repository root after training the Chapter 3 CNN and completing
-the TODOs in vision.py:
+Run from the repository root after training the Chapter 3 CNN:
 
     streamlit run week4/capstone-ai-prediction-studio/app.py
 
@@ -28,16 +27,19 @@ st.write(
 
 st.info(
     "The model was trained on small CIFAR-10 images. If you upload an unrelated "
-    "photo, it will still choose one of those ten labels; that prediction may not "
+    "photo, it will still choose one of those ten labels, so that prediction may not "
     "be meaningful."
 )
 
+# cache_resource keeps the trained PyTorch model in memory across Streamlit reruns
+# so uploading a new image does not reload the checkpoint from disk every time.
 @st.cache_resource
 def get_model_bundle():
     """Load the checkpoint once and reuse the model across Streamlit reruns."""
     return load_vision_model()
 
 
+# File uploader restricts uploads to standard image formats.
 uploaded_file = st.file_uploader(
     "Choose a PNG or JPEG image",
     type=["png", "jpg", "jpeg"],
@@ -48,12 +50,13 @@ if uploaded_file is None:
     st.caption("No image selected yet. Choose a file above to begin.")
 else:
     try:
-        # Decode the file and convert it to RGB, matching the model's input channels.
+        # Step 1: Verify the uploaded bytes are a real image, then rewind and convert to RGB (3 channels).
         with Image.open(uploaded_file) as opened_image:
             opened_image.verify()
         uploaded_file.seek(0)
         image = Image.open(uploaded_file).convert("RGB")
 
+        # Step 2: Reject huge images before running model preprocessing.
         if image.width > 2048 or image.height > 2048:
             st.error("Please upload an image no larger than 2048 × 2048 pixels.")
             st.stop()
@@ -61,9 +64,11 @@ else:
         st.image(image, caption=f"Uploaded image · {image.width} × {image.height}", width=320)
 
         try:
+            # Step 3: Load the cached ResNet18 model, matching image transform, and 10 class names.
             with st.spinner("Loading the trained model and preparing the image..."):
                 model, image_transform, class_names = get_model_bundle()
 
+            # Step 4: Run inference and receive the top 3 predicted classes + probabilities.
             predictions = predict_image(image, model, image_transform, class_names)
 
             st.subheader("Prediction")
@@ -86,9 +91,6 @@ else:
                 "Train the Chapter 3 model first. See the Class 5 project README "
                 "for the exact command."
             )
-        except NotImplementedError as error:
-            st.warning("Complete the inference TODOs before using the app.")
-            st.code(str(error))
         except ValueError as error:
             st.error(f"Could not classify this image: {error}")
 
