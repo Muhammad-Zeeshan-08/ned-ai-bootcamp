@@ -1,0 +1,9 @@
+torch>=2.2
+torchvision>=0.17
+streamlit>=1.32
+scikit-learn>=1.4
+matplotlib>=3.8
+pillow>=10
+fastapi>=0.110
+uvicorn>=0.27
+pytest>=8,<10
