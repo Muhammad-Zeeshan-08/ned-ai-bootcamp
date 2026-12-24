@@ -1,7 +1,18 @@
 """
 Week 4, Chapter 1, Lesson 1: Understanding Tensors
 ==================================================
-Run from the repository root:
+First-time setup from the repository root (create venv, activate, install packages):
+  macOS / Linux:
+    python3 -m venv week4/.venv
+    source week4/.venv/bin/activate
+    python -m pip install -r week4/requirements.txt
+
+  Windows PowerShell:
+    py -3.12 -m venv week4/.venv
+    week4\\.venv\\Scripts\\Activate.ps1
+    python -m pip install -r week4/requirements.txt
+
+Run from the repository root (with week4/.venv active):
   python week4/chapter-01-neural-networks/lessons/01_tensors.py
 
 Run ONE focused demo at a time (uncomment the next demo inside main()).
@@ -23,7 +34,7 @@ WHY THIS MATTERS:
 - The dtype tells PyTorch what kind of numbers are stored (whole numbers or
   decimal-capable numbers, for example).
 - The device tells PyTorch where the tensor is stored: CPU or GPU.
-- NumPy is excellent for general numerical computing; Pandas is excellent
+- NumPy is excellent for general numerical computing, and Pandas is excellent
   for labelled tables and data preparation. PyTorch tensors are useful here
   because they work with neural-network layers, GPU execution and autograd
   (automatic gradient calculation used during training).
