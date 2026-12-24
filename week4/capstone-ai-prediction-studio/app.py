@@ -1,106 +1,96 @@
 """
-AI Prediction Studio · Student Starter
-=======================================
-Run after completing the TODOs and training both chapter models:
-  streamlit run week4/capstone-ai-prediction-studio/app.py
+Class 5 · Deep Learning Prediction Demo
+========================================
+Run from the repository root after training the Chapter 3 CNN and completing
+the TODOs in vision.py:
 
-The image classifier is the required transfer-learning demonstration.
-Text autocomplete is the extension connecting the second day to a visible product.
+    streamlit run week4/capstone-ai-prediction-studio/app.py
+
+The app loads a saved image classifier, validates an uploaded image, applies
+the model's preprocessing transform and displays its top predictions.
 """
-import html
 import streamlit as st
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 
 from vision import load_vision_model, predict_image
-from autocomplete import load_autocomplete_model, suggest_text
 
-st.set_page_config(page_title="AI Prediction Studio", page_icon="🧪", layout="wide")
-st.title("AI Prediction Studio")
-st.caption("Two independent inference paths: image classification and text autocomplete.")
+st.set_page_config(
+    page_title="Deep Learning Prediction Demo",
+    page_icon="🧠",
+    layout="centered",
+)
 
-image_tab, text_tab, about_tab = st.tabs([
-    "Image classifier · Required", "Autocomplete · Extension", "Model notes"
-])
+st.title("Deep Learning Prediction Demo")
+st.write(
+    "Upload an image to see how a trained neural network classifies it. "
+    "This classroom example uses a ResNet18 adapted to the ten CIFAR-10 classes."
+)
 
-with image_tab:
-    st.subheader("Classify an image")
-    uploaded_image = st.file_uploader(
-        "Upload a CIFAR-10-style image", type=["png", "jpg", "jpeg"], key="image-upload"
-    )
-    if uploaded_image is not None:
+st.info(
+    "The model was trained on small CIFAR-10 images. If you upload an unrelated "
+    "photo, it will still choose one of those ten labels; that prediction may not "
+    "be meaningful."
+)
+
+@st.cache_resource
+def get_model_bundle():
+    """Load the checkpoint once and reuse the model across Streamlit reruns."""
+    return load_vision_model()
+
+
+uploaded_file = st.file_uploader(
+    "Choose a PNG or JPEG image",
+    type=["png", "jpg", "jpeg"],
+    help="Use a small, clear image. The model expects an RGB image after preprocessing.",
+)
+
+if uploaded_file is None:
+    st.caption("No image selected yet. Choose a file above to begin.")
+else:
+    try:
+        # Decode the file and convert it to RGB, matching the model's input channels.
+        with Image.open(uploaded_file) as opened_image:
+            opened_image.verify()
+        uploaded_file.seek(0)
+        image = Image.open(uploaded_file).convert("RGB")
+
+        if image.width > 2048 or image.height > 2048:
+            st.error("Please upload an image no larger than 2048 × 2048 pixels.")
+            st.stop()
+
+        st.image(image, caption=f"Uploaded image · {image.width} × {image.height}", width=320)
+
         try:
-            # Verify the upload can be decoded before any model is called.
-            image = Image.open(uploaded_image)
-            image.verify()
-            uploaded_image.seek(0)
-            image = Image.open(uploaded_image).convert("RGB")
-        except Exception as error:
-            st.error("This upload is not a readable image. Choose a PNG or JPEG file.")
-            st.caption(str(error))
-            image = None
+            with st.spinner("Loading the trained model and preparing the image..."):
+                model, image_transform, class_names = get_model_bundle()
 
-        if image is not None:
-            st.image(image, width=280)
-        try:
-            if image is None:
-                raise ValueError("Image validation failed before inference.")
-            # TODO 4: Display the top class, confidence and top-three predictions.
-            vision_model, image_transform, class_names = load_vision_model()
-            predictions = predict_image(image, vision_model, image_transform, class_names)
-            st.metric("Top prediction", predictions[0]["class_name"],
-                      f"{predictions[0]['confidence']:.1%} confidence")
-            st.dataframe(predictions, hide_index=True)
-        except (FileNotFoundError, NotImplementedError, ValueError) as error:
-            st.info("Complete TODOs in vision.py and train the Chapter 3 model first. "
-                    f"Details: {error}")
+            predictions = predict_image(image, model, image_transform, class_names)
 
-with text_tab:
-    st.subheader("Suggest a text continuation")
-    prefix = st.text_input(
-        "Start typing",
-        placeholder="I am interested in machine",
-        max_chars=200,
-    )
-    if st.button("Suggest continuation", disabled=not bool(prefix.strip())):
-        try:
-            # TODO 4: Generate a continuation but do not insert it into the input.
-            text_model = load_autocomplete_model()
-            st.session_state["pending_suggestion"] = suggest_text(prefix, text_model)
-            st.session_state["suggestion_prefix"] = prefix
-        except (FileNotFoundError, NotImplementedError) as error:
-            st.info(
-                "Complete autocomplete inference TODOs and train Chapter 4 first. "
-                f"Details: {error}"
+            st.subheader("Prediction")
+            top_prediction = predictions[0]
+            st.metric(
+                label="Most likely class",
+                value=top_prediction["class_name"],
+                delta=f"{top_prediction['confidence']:.1%} model score",
             )
+            st.write("Top three model outputs")
+            st.dataframe(predictions, hide_index=True, use_container_width=True)
+            st.caption(
+                "The confidence values are model probabilities over the ten CIFAR-10 "
+                "classes. They are not a guarantee that the image belongs to one of them."
+            )
+        except FileNotFoundError as error:
+            st.error("The trained checkpoint is missing.")
+            st.code(str(error))
+            st.write(
+                "Train the Chapter 3 model first. See the Class 5 project README "
+                "for the exact command."
+            )
+        except NotImplementedError as error:
+            st.warning("Complete the inference TODOs before using the app.")
+            st.code(str(error))
+        except ValueError as error:
+            st.error(f"Could not classify this image: {error}")
 
-    pending = st.session_state.get("pending_suggestion", "")
-    pending_prefix = st.session_state.get("suggestion_prefix", "")
-    if pending:
-        st.markdown("**Ghost-text preview**")
-        st.markdown(
-            f'<div style="font:1.25rem monospace;padding:14px;border:1px solid #8885;'
-            f'border-radius:8px;overflow-wrap:anywhere">'
-            f'<span>{html.escape(pending_prefix)}</span>'
-            f'<span style="color:#999">{html.escape(pending)}</span></div>',
-            unsafe_allow_html=True,
-        )
-        accept_column, dismiss_column = st.columns(2)
-        with accept_column:
-            if st.button("Accept continuation"):
-                st.session_state["accepted_text"] = pending_prefix + pending
-                st.session_state["pending_suggestion"] = ""
-        with dismiss_column:
-            if st.button("Dismiss suggestion"):
-                st.session_state["pending_suggestion"] = ""
-    if st.session_state.get("accepted_text"):
-        st.success("Accepted text: " + st.session_state["accepted_text"])
-
-with about_tab:
-    st.markdown("""
-    **Required model:** a pretrained CNN adapted to the image dataset.
-
-    **Extension:** a small next-character model or a pretrained Transformer used for inference.
-
-    Record the dataset, split, baseline, validation metric, held-out test result,
-    compute used and known failure cases in MODEL_CARD.md.
-    """)
+    except (UnidentifiedImageError, OSError, ValueError):
+        st.error("This file could not be read as an image. Please choose a valid PNG or JPEG.")
