@@ -1,0 +1,5 @@
+# Install after week4/requirements.txt for the optional pretrained Transformer demo and API.
+transformers>=4.44,<5
+safetensors>=0.4
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1

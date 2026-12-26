@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghost-text autocomplete · Prefix baseline</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#18252b;background:#f4f7f8}body{max-width:820px;margin:8vh auto;padding:24px}
+main{background:white;border:1px solid #d7e0e3;border-radius:14px;padding:28px;box-shadow:0 12px 40px #18313a12}
+h1{margin-top:0}.hint{color:#62737a}.editor{position:relative;font:1.2rem ui-monospace,monospace;min-height:64px;border:1px solid #9aaeb5;border-radius:8px;background:#fff}
+.mirror{position:absolute;inset:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none;color:#17252b}
+#entry{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;padding:18px;border:0;outline:0;background:transparent;color:transparent;caret-color:#17252b;font:inherit}
+#entry::selection{background:#b9dce8;color:transparent}.ghost{color:#9aa4aa}
+.controls{display:flex;gap:10px;margin-top:14px}button{border:1px solid #aab9be;background:#f5f8f9;border-radius:7px;padding:9px 14px;cursor:pointer}button.primary{background:#153e4b;color:white;border-color:#153e4b}
+kbd{background:#eef2f3;border:1px solid #cbd4d7;border-radius:4px;padding:2px 6px}
+</style>
+</head>
+<body><main>
+<h1>Ghost-text autocomplete</h1>
+<p class="hint">Prefix lookup baseline · Type a known phrase. Press <kbd>Tab</kbd> to accept or <kbd>Esc</kbd> to dismiss.</p>
+<div class="editor"><div class="mirror" aria-hidden="true"><span id="visible"></span><span class="ghost" id="suggestion"></span></div><input id="entry" autocomplete="off" spellcheck="false" aria-label="Start typing"></div>
+<div class="controls"><button class="primary" id="accept">Accept suggestion</button><button id="dismiss">Dismiss</button><button id="clear">Clear</button></div>
+<p class="hint" id="status" aria-live="polite">The grey continuation is only a suggestion; it is not inserted until accepted.</p>
+<script>
+const corpus=[
+"machine learning helps people solve problems",
+"i am interested in machine learning",
+"machine vision recognises objects in images",
+"students build useful software with python",
+"neural networks learn patterns from examples",
+"attention helps a model use earlier context",
+"autocomplete predicts what may come next",
+"write code test ideas and improve the model",
+"deep learning models learn useful representations",
+"a small model can still teach a big idea"
+];
+const input=document.querySelector("#entry"),visible=document.querySelector("#visible"),suggestion=document.querySelector("#suggestion"),status=document.querySelector("#status");
+let dismissed=false,completion="";
+function update(){
+ const value=input.value; visible.textContent=value; completion="";
+ if(!dismissed&&value.trim()){
+  const candidate=corpus.find(line=>line.startsWith(value.toLowerCase())&&line.length>value.length);
+  if(candidate) completion=candidate.slice(value.length);
+ }
+ suggestion.textContent=completion;
+}
+function accept(){
+ if(!completion)return;
+ input.value+=completion; dismissed=false; update(); status.textContent="Suggestion accepted.";
+}
+function dismiss(){dismissed=true;completion="";suggestion.textContent="";status.textContent="Suggestion dismissed. Keep typing to request another."}
+input.addEventListener("input",()=>{dismissed=false;status.textContent="";update()});
+input.addEventListener("keydown",event=>{
+ if(event.key==="Tab"&&completion){event.preventDefault();accept()}
+ if(event.key==="Escape"){dismiss();event.preventDefault()}
+});
+document.querySelector("#accept").addEventListener("click",accept);
+document.querySelector("#dismiss").addEventListener("click",dismiss);
+document.querySelector("#clear").addEventListener("click",()=>{input.value="";dismissed=false;update();status.textContent="Ready for a new prefix."});
+update();
+</script>
+</main></body></html>

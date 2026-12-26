@@ -10,3 +10,10 @@ outputs/
 artifacts/
 *.joblib
 .DS_Store
+
+# Week 4 downloaded/extracted datasets and model checkpoints (keep README.md and classroom .zip archives)
+/week4/**/data/*
+!/week4/**/data/README.md
+!/week4/**/data/*.zip
+/week4/**/artifacts/
+*.pt
