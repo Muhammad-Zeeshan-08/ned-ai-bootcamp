@@ -29,7 +29,8 @@ The approved detailed checklist is in [DAILY-PLAN.md](DAILY-PLAN.md). Module 4 h
 - `day1/03_cnns/`: image tensors, convolutions, feature maps, pretrained backbones, image-classifier mini-project, and [lab3_resnet_transfer_learning.md](day1/03_cnns/lab3_resnet_transfer_learning.md).
 - [Student marks recap](day2/00_student_marks/README.md) starts with a linear neuron and explores loss, gradient descent and a tiny CNN edge detector. Hidden layers and the exam predictor are optional.
 - `day2/01_transformers_and_inference/`: tokenization, next-token prediction, embeddings, attention, pretrained inference, and [lab4_attention_and_inference.md](day2/01_transformers_and_inference/lab4_attention_and_inference.md). The autocomplete UI is a learning demonstration for Class 4, not a required Class 5 project component.
-- `day2/02_prediction_studio_starter/`: Class 5 Streamlit image-prediction starter using the Chapter 3 checkpoint.
+- `day2/02_prediction_studio_starter/`: Class 5 Streamlit image-prediction starter using the Chapter 3 checkpoint (includes 5 test PNGs in `sample_images/`).
+- [ASSIGNMENT.md](ASSIGNMENT.md): simple Week 4 take-home assignment (Track A: extend Prediction Studio; Track B: optional Pythia-14M or custom 3-class image app).
 - `../playground/dl/index.html`: offline interactive Deep Learning Playground (Neuron & Activations, Backpropagation & Optimizers, CNN Filter & Pooling, and Self-Attention & Sampling).
 
 Each chapter includes a README, runnable lessons and a practical exercise. Read the chapter README before running its scripts; it explains the purpose, command and expected result.
@@ -48,7 +49,7 @@ source week4/.venv/bin/activate        # Windows PowerShell: week4\.venv\Scripts
 pip install -r week4/requirements.txt
 ```
 
-The MLP and character-level teaching model run on CPU. CNN transfer learning is designed for a small sample and supports CPU; Colab GPU is optional. The pretrained Transformer inference demo requires an optional download:
+The MLP, CNN classroom subset, and `EleutherAI/pythia-14m` model (`day2/01_transformers_and_inference/models/pythia-14m/`, ~29 MB bundled in this repo) all run locally on CPU with no model download. For Class 4 Transformer lessons, install the package dependencies once:
 
 ```bash
 python -m pip install -r week4/requirements-transformers.txt
@@ -59,21 +60,24 @@ python -m pip install -r week4/requirements-transformers.txt
 Run commands from the repository root after activating the environment:
 
 ```bash
+# Day 1
 python week4/day1/01_neural_networks/05_mini_digit_classifier.py
 streamlit run week4/day1/01_neural_networks/web/app.py
 python week4/day1/02_training_and_generalization/07_mini_experiment.py
 streamlit run week4/day1/02_training_and_generalization/web/app.py
-python week4/day1/03_cnns/05_mini_cifar10_transfer.py
-python week4/day2/01_transformers_and_inference/web/train_transformer.py
+python week4/day1/03_cnns/05_mini_cifar10_transfer.py --per-class 10 --epochs 1
+
+# Day 2 · Class 4 (Transformers & pretrained Pythia-14M inference)
 python week4/day2/01_transformers_and_inference/01_tokenization.py
 python week4/day2/01_transformers_and_inference/02_embeddings.py
 python week4/day2/01_transformers_and_inference/03_next_token_prediction.py
-python week4/day2/01_transformers_and_inference/bonus/05_pretrained_inference.py
 streamlit run week4/day2/01_transformers_and_inference/web/app.py
+
+# Day 2 · Class 5 (Prediction Studio; requires the Chapter 3 checkpoint above)
 streamlit run week4/day2/02_prediction_studio_starter/app.py
 ```
 
-For the Class 4 word-level Transformer and autocomplete exercise, see its chapter README. For Class 5, train the Chapter 3 model first, review the inference helper in `day2/02_prediction_studio_starter/vision.py` (and extend `app.py`, `tests/`, and `MODEL_CARD.md`), then launch the Streamlit app.
+For Class 5, run the Chapter 3 command above first so `week4/day1/03_cnns/artifacts/resnet18_cifar10_best.pt` exists, then launch Streamlit and upload any PNG from `week4/day2/02_prediction_studio_starter/sample_images/`. See [day2/02_prediction_studio_starter/README.md](day2/02_prediction_studio_starter/README.md) for the `# TODO` extensions and `MODEL_CARD.md`.
 
 ## Compute and responsible use
 

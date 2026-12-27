@@ -2,6 +2,23 @@
 
 Build a small, reproducible deep-learning model and make its predictions available through a Streamlit interface. Choose either a small PyTorch neural network or a transfer-learning model. The starter uses a pretrained ResNet18 adapted to CIFAR-10 as one example route.
 
+## Quick start (3 steps)
+
+Run from the repository root:
+
+```bash
+# 1. Activate the Week 4 environment
+source week4/.venv/bin/activate        # Windows PowerShell: week4\.venv\Scripts\Activate.ps1
+
+# 2. Generate the checkpoint once (~1 min on CPU; offline CIFAR-10 zip is already bundled)
+python week4/day1/03_cnns/05_mini_cifar10_transfer.py --per-class 10 --epochs 1
+
+# 3. Launch the Streamlit app
+streamlit run week4/day2/02_prediction_studio_starter/app.py
+```
+
+When Streamlit opens, upload any PNG from `week4/day2/02_prediction_studio_starter/sample_images/` (`airplane.png`, `automobile.png`, `bird.png`, `cat.png`, `ship.png`).
+
 ## Files: what to edit and what to run?
 
 | File | Student action | Purpose |
