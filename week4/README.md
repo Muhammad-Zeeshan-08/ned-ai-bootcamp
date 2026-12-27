@@ -27,6 +27,7 @@ The approved detailed checklist is in [DAILY-PLAN.md](DAILY-PLAN.md). Module 4 h
 - `day1/01_neural_networks/`: tensors, layers, forward pass, loss, backpropagation, training loop, MLP mini-project, Streamlit Digit Studio (`web/app.py`), and [lab1_mlp_digits.md](day1/01_neural_networks/lab1_mlp_digits.md).
 - `day1/02_training_and_generalization/`: validation, overfitting, regularization, checkpointing, controlled experiments, Streamlit Optimizer & Regularization Lab (`web/app.py`), and [lab2_controlled_experiment.md](day1/02_training_and_generalization/lab2_controlled_experiment.md).
 - `day1/03_cnns/`: image tensors, convolutions, feature maps, pretrained backbones, image-classifier mini-project, and [lab3_resnet_transfer_learning.md](day1/03_cnns/lab3_resnet_transfer_learning.md).
+- [Student marks recap](day2/00_student_marks/README.md) starts with a linear neuron and explores loss, gradient descent and a tiny CNN edge detector. Hidden layers and the exam predictor are optional.
 - `day2/01_transformers_and_inference/`: tokenization, next-token prediction, embeddings, attention, pretrained inference, and [lab4_attention_and_inference.md](day2/01_transformers_and_inference/lab4_attention_and_inference.md). The autocomplete UI is a learning demonstration for Class 4, not a required Class 5 project component.
 - `day2/02_prediction_studio_starter/`: Class 5 Streamlit image-prediction starter using the Chapter 3 checkpoint.
 - `../playground/dl/index.html`: offline interactive Deep Learning Playground (Neuron & Activations, Backpropagation & Optimizers, CNN Filter & Pooling, and Self-Attention & Sampling).
@@ -63,12 +64,16 @@ streamlit run week4/day1/01_neural_networks/web/app.py
 python week4/day1/02_training_and_generalization/07_mini_experiment.py
 streamlit run week4/day1/02_training_and_generalization/web/app.py
 python week4/day1/03_cnns/05_mini_cifar10_transfer.py
-python week4/day2/01_transformers_and_inference/06_pretrained_inference.py
+python week4/day2/01_transformers_and_inference/web/train_transformer.py
+python week4/day2/01_transformers_and_inference/01_tokenization.py
+python week4/day2/01_transformers_and_inference/02_embeddings.py
+python week4/day2/01_transformers_and_inference/03_next_token_prediction.py
+python week4/day2/01_transformers_and_inference/bonus/05_pretrained_inference.py
 streamlit run week4/day2/01_transformers_and_inference/web/app.py
 streamlit run week4/day2/02_prediction_studio_starter/app.py
 ```
 
-For the Class 4 character-level autocomplete exercise, see its chapter README. For Class 5, train the Chapter 3 model first, review the inference helper in `day2/02_prediction_studio_starter/vision.py` (and extend `app.py`, `tests/`, and `MODEL_CARD.md`), then launch the Streamlit app.
+For the Class 4 word-level Transformer and autocomplete exercise, see its chapter README. For Class 5, train the Chapter 3 model first, review the inference helper in `day2/02_prediction_studio_starter/vision.py` (and extend `app.py`, `tests/`, and `MODEL_CARD.md`), then launch the Streamlit app.
 
 ## Compute and responsible use
 

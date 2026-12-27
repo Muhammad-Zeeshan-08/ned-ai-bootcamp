@@ -1,20 +1,14 @@
 """
-Week 4, Chapter 4 Mini-project: Train a Tiny Next-Character Model
-=================================================================
-PROBLEM STATEMENT:
-Before building LLM apps in Module 5, we want to see how next-token prediction
-works from scratch by training a small neural model to predict the next
-character for a ghost-text autocomplete UI.
+Problem statement
+Can an editor suggest the next character instead of a whole word?
+Train the optional character model on the invented training sentences.
+Stop when validation loss stops improving and save the best model
+and learning curve for the Character GRU option in the Streamlit app.
 
-WHAT WE ARE TRYING TO ACHIEVE:
-- Split the tiny synthetic corpus into training sentences (first 8) and
-  validation sentences (remaining 3).
-- Train a character-level embedding + GRU model with early stopping and save
-  the best validation checkpoint and learning curve for the Streamlit app.
-
-Run from the repository root (with week4/.venv active):
-  python week4/day2/01_transformers_and_inference/web/train.py
+Run from the repository root with the Week 4 environment active.
+python week4/day2/01_transformers_and_inference/web/train.py
 """
+
 from pathlib import Path
 import json
 import random
@@ -23,7 +17,8 @@ import matplotlib.pyplot as plt
 import torch
 from torch.utils.data import DataLoader, TensorDataset
 
-from model import BLOCK_SIZE, CHARS, CORPUS, TinyCharModel, make_context_pairs
+from examples import TRAIN, VALIDATION
+from model import BLOCK_SIZE, CHARS, TinyCharModel, make_context_pairs
 
 
 HERE = Path(__file__).resolve().parent
@@ -58,8 +53,8 @@ def main():
     print("device:", device)
 
     # Split at the sentence level so validation sentences are genuinely unseen during training.
-    training_sentences = CORPUS[:8]
-    validation_sentences = CORPUS[8:]
+    training_sentences = TRAIN
+    validation_sentences = VALIDATION
     train_contexts, train_targets = make_context_pairs(training_sentences)
     validation_contexts, validation_targets = make_context_pairs(validation_sentences)
 
@@ -115,7 +110,7 @@ def main():
         else:
             epochs_without_improvement += 1
 
-        # Stop early if validation loss stops improving to avoid memorizing the 8 training sentences.
+        # Stop early if validation loss stops improving to avoid memorizing the training sentences.
         if epochs_without_improvement >= patience:
             print("Early stopping: validation loss did not improve.")
             break
@@ -162,4 +157,5 @@ def main():
     print("Saved learning curve:", curve_path)
 
 
+# Run the lesson. Put a # before a call to skip that demonstration.
 main()

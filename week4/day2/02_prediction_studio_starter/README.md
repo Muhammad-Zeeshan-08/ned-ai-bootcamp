@@ -23,7 +23,7 @@ python -m pip install -r week4/requirements.txt
 python week4/day1/03_cnns/05_mini_cifar10_transfer.py --per-class 30 --epochs 2
 ```
 
-The first run downloads CIFAR-10 and the pretrained ResNet18 weights. The checkpoint is saved under:
+CIFAR-10 is bundled offline in `week4/day1/03_cnns/data/cifar10_classroom_subset.zip`; the first run only downloads the pretrained ResNet18 weights (~45 MB). The checkpoint is saved under:
 
 ```text
 week4/day1/03_cnns/artifacts/resnet18_cifar10_best.pt
@@ -43,7 +43,9 @@ Read through `vision.py` to understand checkpoint restoration, preprocessing and
 streamlit run week4/day2/02_prediction_studio_starter/app.py
 ```
 
-Upload a PNG or JPEG image. The app validates that it can be decoded, applies the preprocessing paired with the pretrained weights, and displays the predicted class and confidence. The class names correspond to CIFAR-10; unrelated images may receive misleading predictions.
+Upload a PNG or JPEG image (five ready-to-use CIFAR-10 test PNGs are included in `sample_images/`). The app validates that it can be decoded, applies the preprocessing paired with the pretrained weights, and displays the predicted class and confidence. The class names correspond to CIFAR-10; unrelated images may receive misleading predictions.
+
+Optional `# TODO (Class 5 extension)` prompts are included in `app.py` (for example, adding a low-confidence warning banner or inference latency display) and `tests/test_inference_contracts.py` (adding one new contract test).
 
 ## Verify
 
