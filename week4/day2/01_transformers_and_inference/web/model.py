@@ -1,26 +1,18 @@
-"""Shared model definition and tiny teaching corpus for the autocomplete project."""
+"""
+Shared model definition and tiny teaching corpus for the autocomplete project.
+
+This is a helper file. Python loads it when you run the lesson below.
+Run from the repository root with the Week 4 environment active.
+python week4/day2/01_transformers_and_inference/web/train.py
+"""
 
 import torch
 from torch import nn
 
-# This short, synthetic corpus is deliberately small enough to inspect.
-# It is classroom text, not student data or a production language dataset.
-CORPUS = [
-    "machine learning helps people solve problems",
-    "i am interested in machine learning",
-    "machine vision recognises objects in images",
-    "students build useful software with python",
-    "neural networks learn patterns from examples",
-    "attention helps a model use earlier context",
-    "autocomplete predicts what may come next",
-    "write code test ideas and improve the model",
-    "deep learning models learn useful representations",
-    "a small model can still teach a big idea",
-    "practice makes difficult concepts easier to understand",
-]
+from examples import TRAIN
 
 # Build a character vocabulary: every unique character gets a fixed integer ID.
-CHARS = sorted(set("\n".join(CORPUS).lower() + "\n"))
+CHARS = sorted(set("\n".join(TRAIN).lower() + "\n"))
 STOI = {character: index for index, character in enumerate(CHARS)}  # string -> integer ID
 ITOS = {index: character for character, index in STOI.items()}      # integer ID -> string
 # The model reads the previous 24 characters to predict character 25.
@@ -35,6 +27,7 @@ class TinyCharModel(nn.Module):
     # `__init__` (double-underscore "dunder" method) runs once when creating `TinyCharModel(...)`.
     # `self` refers to this specific model instance so we can attach layers to it.
     def __init__(self, vocabulary_size: int):
+        """Create a character lookup, a recurrent layer and a scoring layer."""
         # `super().__init__()` initializes PyTorch's parent `nn.Module` before defining layers.
         super().__init__()
         # Embedding maps each integer character ID into a learned 24-number vector.

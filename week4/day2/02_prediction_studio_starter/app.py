@@ -78,6 +78,9 @@ else:
                 value=top_prediction["class_name"],
                 delta=f"{top_prediction['confidence']:.1%} model score",
             )
+            # TODO (Class 5 extension): add a low-confidence warning banner with
+            # st.warning(...) when top_prediction["confidence"] < 0.50, and/or
+            # measure and display inference latency in milliseconds.
             st.write("Top three model outputs")
             st.dataframe(predictions, hide_index=True, use_container_width=True)
             st.caption(

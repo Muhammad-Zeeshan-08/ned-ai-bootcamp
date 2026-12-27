@@ -34,3 +34,8 @@ def test_image_validation_rejects_images_that_are_too_large():
     """The app rejects dimensions above its documented 2048-pixel limit."""
     oversized_image = Image.new("RGB", (2049, 10))
     assert not validate_image_upload(oversized_image)
+
+
+# TODO (Class 5 extension): add one contract test of your own.
+# For example, verify that a grayscale ("L") image or one sample PNG from
+# week4/day2/02_prediction_studio_starter/sample_images/ passes validate_image_upload().

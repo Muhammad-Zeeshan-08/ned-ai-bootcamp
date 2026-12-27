@@ -588,7 +588,7 @@ After ReLU = max(0, ${rawSum}) = ${reluVal}</div>
   function renderAttentionTab() {
     labTitle.textContent = "4. Self-Attention & Next-Token Sampling";
     labSubtitle.textContent =
-      "Matches Day 2 Class 4 slides (04_attention.py & 05_tiny_transformer.py). Inspect causal self-attention weights and temperature / top-k sampling.";
+      "Matches Day 2 Class 4 slides (bonus/02_attention.py & bonus/04_tiny_transformer.py). Inspect causal self-attention weights and temperature / top-k sampling.";
 
     const rawRow = RAW_SCORES[attnState.queryIndex].map((score, j) =>
       attnState.causalMask && j > attnState.queryIndex ? -Infinity : score,
